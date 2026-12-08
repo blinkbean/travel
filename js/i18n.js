@@ -615,7 +615,8 @@ function apiImageUrl(value, base) {
   if (/^https?:\/\//i.test(safe)) return safe;
   if (safe.charAt(0) === '/') {
     if (base) return base + safe;
-    if (safe.indexOf('/api/') !== 0) return '/api' + safe;
+    // Production nginx already proxies /api/, /uploads/, /admin/ etc.
+    return safe;
   }
   return safe;
 }
