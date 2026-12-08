@@ -3,8 +3,25 @@
    ================================================ */
 
 (function () {
-  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   'use strict';
+
+  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function prefersReducedMotion() {
+    return !!(reduceMotion && reduceMotion.matches);
+  }
+
+  // Responsive srcset for locally stored images that have generated variants.
+  var IMAGE_VARIANTS = {
+    beijing: 1, shanghai: 1, guilin: 1, chengdu: 1,
+    zhangjiajie: 1, tibet: 1, xian: 1, silkroad: 1
+  };
+  function localImageSrcset(url, width, sizes) {
+    var match = /^images\/([A-Za-z0-9_-]+)\.webp$/.exec(String(url || ''));
+    if (!match || !IMAGE_VARIANTS[match[1]]) return '';
+    return ' srcset="images/' + match[1] + '-' + width + '.webp ' + width + 'w" sizes="' + sizes + '"';
+  }
 
   /* ---- Navbar scroll effect ---- */
   const navbar = document.getElementById('navbar');
@@ -31,6 +48,7 @@
   navLinks.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -38,30 +56,104 @@
   document.addEventListener('click', function (e) {
     if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
   /* ---- Hero slide show ---- */
   const slides = document.querySelectorAll('.slide');
   let currentSlide = 0;
+  let heroTimer = null;
+  let heroPausedByUser = false;
+  let heroMotionOverride = false;
 
   function nextSlide() {
+    if (!slides.length) return;
     slides[currentSlide].classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add('active');
   }
 
-  setInterval(nextSlide, 5000);
+  function updateHeroPauseButton() {
+    const btn = document.getElementById('heroPause');
+    if (!btn) return;
+    const t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
+    const paused = !heroTimer;
+    btn.textContent = paused ? '▶' : '❚❚';
+    btn.setAttribute('aria-label', paused
+      ? (t && t.playSlideshow) || 'Play slideshow'
+      : (t && t.pauseSlideshow) || 'Pause slideshow');
+  }
+
+  function startHero() {
+    if (heroTimer || (prefersReducedMotion() && !heroMotionOverride)) return;
+    heroTimer = setInterval(nextSlide, 5000);
+    updateHeroPauseButton();
+  }
+
+  function stopHero() {
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+    updateHeroPauseButton();
+  }
+
+  const heroPauseBtn = document.getElementById('heroPause');
+  if (heroPauseBtn) {
+    heroPauseBtn.addEventListener('click', function () {
+      heroPausedByUser = !heroPausedByUser;
+      if (heroPausedByUser || heroTimer) {
+        stopHero();
+      } else {
+        heroMotionOverride = true;
+        startHero();
+      }
+    });
+  }
+
+  startHero();
+  updateHeroPauseButton();
+
+  // Warm the two non-LCP hero images after the page has loaded.
+  window.addEventListener('load', function () {
+    ['images/tibet.webp', 'images/guilin.webp'].forEach(function (src) {
+      var img = new Image();
+      img.src = src;
+    });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      stopHero();
+    } else if (!heroPausedByUser) {
+      startHero();
+    }
+  });
 
   /* ---- Smooth scrolling for all anchor links ---- */
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
-      const target = document.querySelector(this.getAttribute('href'));
+      const href = this.getAttribute('href');
+      if (!href) return;
+
+      if (href === '#' || href === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        return;
+      }
+
+      let target = null;
+      try {
+        target = document.querySelector(href);
+      } catch (err) {
+        target = null;
+      }
       if (target) {
         e.preventDefault();
         const offset = 72; // navbar height
-        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }
     });
   });
@@ -102,14 +194,26 @@
   const dotsContainer = document.getElementById('revDots');
   const prevBtn = document.getElementById('revPrev');
   const nextBtn = document.getElementById('revNext');
+  const revPauseBtn = document.getElementById('revPause');
+  const revStatus = document.getElementById('revStatus');
 
-  var reviewSliderState = null;
+  var reviewSliderCleanup = null;
+  var reviewsUserPaused = false;
+  var reviewsMotionOverride = false;
 
-  function initReviewsSlider() {
+  function initReviewsSlider(lang) {
+    if (reviewSliderCleanup) {
+      reviewSliderCleanup();
+      reviewSliderCleanup = null;
+    }
+
     var track = document.getElementById('reviewsTrack');
     if (!track) return;
     var cards = track.querySelectorAll('.review-card');
     if (!cards.length) return;
+
+    var sliderEl = document.getElementById('reviewsSlider');
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
 
     function getVisibleCount() {
       if (window.innerWidth <= 768) return 1;
@@ -117,71 +221,98 @@
       return 3;
     }
 
+    function label(key, fallback) {
+      return (t && t[key]) || fallback;
+    }
+
+    function pageLabel(n) {
+      return label('reviewPage', 'Page {n}').replace('{n}', n);
+    }
+
     var visibleCount = getVisibleCount();
     var currentIndex = 0;
     var totalSlides = Math.ceil(cards.length / visibleCount);
     var dots = [];
+    var autoPlayTimer = null;
+    var resizeTimer = null;
+    var touchStartX = 0;
+    var userPaused = reviewsUserPaused;
 
     function buildDots() {
-      dotsContainer.innerHTML = '';
+      dotsContainer.replaceChildren();
       dots = [];
       totalSlides = Math.ceil(cards.length / visibleCount);
       for (var i = 0; i < totalSlides; i++) {
         (function (idx) {
           var dot = document.createElement('button');
+          dot.type = 'button';
           dot.className = 'rev-dot' + (idx === currentIndex ? ' active' : '');
-          dot.setAttribute('aria-label', '第' + (idx + 1) + '页');
-          dot.addEventListener('click', function () { goTo(idx); });
+          dot.setAttribute('aria-label', pageLabel(idx + 1));
+          dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+          dot.addEventListener('click', function () { goTo(idx, true); });
           dotsContainer.appendChild(dot);
           dots.push(dot);
         })(i);
       }
     }
 
-    function goTo(index) {
+    function goTo(index, announce) {
       currentIndex = Math.max(0, Math.min(index, totalSlides - 1));
       var cardWidth = cards[0].offsetWidth + 24;
       track.style.transform = 'translateX(-' + (currentIndex * visibleCount * cardWidth) + 'px)';
       dots.forEach(function (d, i) {
-        d.classList.toggle('active', i === currentIndex);
+        var active = i === currentIndex;
+        d.classList.toggle('active', active);
+        d.setAttribute('aria-current', active ? 'true' : 'false');
       });
+      if (announce && revStatus) {
+        revStatus.textContent = pageLabel(currentIndex + 1);
+      }
     }
 
-    prevBtn.addEventListener('click', function () {
-      goTo(currentIndex - 1 < 0 ? totalSlides - 1 : currentIndex - 1);
-    });
-    nextBtn.addEventListener('click', function () {
-      goTo((currentIndex + 1) % totalSlides);
-    });
+    function updatePauseButton() {
+      if (!revPauseBtn) return;
+      var paused = !autoPlayTimer;
+      revPauseBtn.textContent = paused ? '▶' : '❚❚';
+      revPauseBtn.setAttribute('aria-label', paused
+        ? label('playSlideshow', 'Play slideshow')
+        : label('pauseSlideshow', 'Pause slideshow'));
+    }
 
-    buildDots();
-    goTo(0);
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      updatePauseButton();
+    }
 
-    var autoPlay = setInterval(function () {
-      goTo((currentIndex + 1) % totalSlides);
-    }, 5000);
-
-    var sliderEl = document.getElementById('reviewsSlider');
-    sliderEl.addEventListener('mouseenter', function () { clearInterval(autoPlay); });
-    sliderEl.addEventListener('mouseleave', function () {
-      autoPlay = setInterval(function () {
-        goTo((currentIndex + 1) % totalSlides);
+    function startAutoPlay() {
+      if (userPaused || (prefersReducedMotion() && !reviewsMotionOverride)) {
+        updatePauseButton();
+        return;
+      }
+      stopAutoPlay();
+      autoPlayTimer = setInterval(function () {
+        goTo((currentIndex + 1) % totalSlides, false);
       }, 5000);
-    });
+      updatePauseButton();
+    }
 
-    var touchStartX = 0;
-    sliderEl.addEventListener('touchstart', function (e) {
-      touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    sliderEl.addEventListener('touchend', function (e) {
+    function onPrev() { goTo(currentIndex - 1 < 0 ? totalSlides - 1 : currentIndex - 1, true); }
+    function onNext() { goTo((currentIndex + 1) % totalSlides, true); }
+    function onEnter() { stopAutoPlay(); }
+    function onLeave() { startAutoPlay(); }
+    function onFocusIn() { stopAutoPlay(); }
+    function onFocusOut() { startAutoPlay(); }
+    function onTouchStart(e) { touchStartX = e.changedTouches[0].clientX; }
+    function onTouchEnd(e) {
       var diff = touchStartX - e.changedTouches[0].clientX;
       if (Math.abs(diff) > 40) {
-        goTo(diff > 0 ? (currentIndex + 1) % totalSlides : (currentIndex - 1 + totalSlides) % totalSlides);
+        goTo(diff > 0 ? (currentIndex + 1) % totalSlides : (currentIndex - 1 + totalSlides) % totalSlides, true);
       }
-    }, { passive: true });
-
-    var resizeTimer;
-    window.addEventListener('resize', function () {
+    }
+    function onResize() {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () {
         var newCount = getVisibleCount();
@@ -189,12 +320,55 @@
           visibleCount = newCount;
           currentIndex = 0;
           buildDots();
-          goTo(0);
+          goTo(0, false);
         }
       }, 200);
-    });
+    }
+    function onPauseClick() {
+      userPaused = !userPaused;
+      reviewsUserPaused = userPaused;
+      if (userPaused) {
+        stopAutoPlay();
+        goTo(currentIndex, false);
+      } else {
+        reviewsMotionOverride = true;
+        startAutoPlay();
+      }
+    }
 
-    reviewSliderState = { goTo: goTo, buildDots: buildDots };
+    prevBtn.addEventListener('click', onPrev);
+    nextBtn.addEventListener('click', onNext);
+    if (revPauseBtn) revPauseBtn.addEventListener('click', onPauseClick);
+    if (sliderEl) {
+      sliderEl.addEventListener('mouseenter', onEnter);
+      sliderEl.addEventListener('mouseleave', onLeave);
+      sliderEl.addEventListener('focusin', onFocusIn);
+      sliderEl.addEventListener('focusout', onFocusOut);
+      sliderEl.addEventListener('touchstart', onTouchStart, { passive: true });
+      sliderEl.addEventListener('touchend', onTouchEnd, { passive: true });
+    }
+    window.addEventListener('resize', onResize);
+
+    buildDots();
+    goTo(0, false);
+    startAutoPlay();
+
+    reviewSliderCleanup = function () {
+      stopAutoPlay();
+      prevBtn.removeEventListener('click', onPrev);
+      nextBtn.removeEventListener('click', onNext);
+      if (revPauseBtn) revPauseBtn.removeEventListener('click', onPauseClick);
+      if (sliderEl) {
+        sliderEl.removeEventListener('mouseenter', onEnter);
+        sliderEl.removeEventListener('mouseleave', onLeave);
+        sliderEl.removeEventListener('focusin', onFocusIn);
+        sliderEl.removeEventListener('focusout', onFocusOut);
+        sliderEl.removeEventListener('touchstart', onTouchStart);
+        sliderEl.removeEventListener('touchend', onTouchEnd);
+      }
+      window.removeEventListener('resize', onResize);
+      clearTimeout(resizeTimer);
+    };
   }
 
   /* ---- Scroll reveal animations ---- */
@@ -225,7 +399,7 @@
     backToTop.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
   backToTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 
   /* ---- Notification widget ---- */
@@ -339,8 +513,9 @@
         // 加载失败时，隐藏加载动画，显示默认提示
         if (notifLoading) notifLoading.style.display = 'none';
         if (notifContent) notifContent.style.display = 'block';
-        if (latestNoticeTitle) latestNoticeTitle.textContent = '暂无通知';
-        if (latestNoticeDesc) latestNoticeDesc.textContent = '当前没有最新通知，请稍后再查看。';
+        var tl = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
+        if (latestNoticeTitle) latestNoticeTitle.textContent = (tl && tl.noticeEmptyTitle) || 'No notices';
+        if (latestNoticeDesc) latestNoticeDesc.textContent = (tl && tl.noticeEmptyDesc) || 'There are no notices right now.';
         if (latestNoticeLink) latestNoticeLink.setAttribute('href', 'notices.html');
       });
   }
@@ -354,22 +529,26 @@
       e.preventDefault();
 
       // Basic validation
-      const name = form.querySelector('#name').value.trim();
-      const phone = form.querySelector('#phone').value.trim();
+      const nameInput = form.querySelector('#name');
+      const phoneInput = form.querySelector('#phone');
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
       const t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
       if (!name || !phone) {
-        showFormError(t ? t.errRequired : '请填写姓名和联系电话');
+        showFormError(t ? t.errRequired : '请填写姓名和联系电话', [!name && nameInput, !phone && phoneInput].filter(Boolean));
+        (!name ? nameInput : phoneInput).focus();
         return;
       }
       if (!/^[\d\s\+\-\(\)]{7,20}$/.test(phone)) {
-        showFormError(t ? t.errPhone : '请输入有效的手机号码');
+        showFormError(t ? t.errPhone : '请输入有效的手机号码', [phoneInput]);
+        phoneInput.focus();
         return;
       }
 
       // Submit to Strapi API
       var submitBtn = form.querySelector('button[type="submit"]');
       var originalText = submitBtn.textContent;
-      submitBtn.textContent = '发送中…';
+      submitBtn.textContent = (t && t.sending) || 'Sending…';
       submitBtn.disabled = true;
 
       var email = form.querySelector('#email').value.trim();
@@ -402,12 +581,23 @@
           var tl = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
           var successDiv = document.createElement('div');
           successDiv.className = 'contact-form form-success';
-          successDiv.innerHTML =
-            '<div class="success-icon">✅</div>' +
-            '<h4>' + (tl ? tl.successTitle : '咨询已发送！') + '</h4>' +
-            '<p>' + (tl ? tl.successMsg : '非常感谢您的咨询，<br>我们将在 24 小时内与您联系。') + '</p>';
+          successDiv.setAttribute('role', 'status');
+          successDiv.setAttribute('aria-live', 'polite');
+          successDiv.setAttribute('tabindex', '-1');
+          var icon = document.createElement('div');
+          icon.className = 'success-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = '✅';
+          var heading = document.createElement('h4');
+          heading.textContent = (tl && tl.successTitle) || 'Inquiry sent!';
+          var msg = document.createElement('p');
+          setSafeHtml(msg, (tl && tl.successMsg) || 'Thank you for your inquiry. We will be in touch within 24 hours.');
+          successDiv.appendChild(icon);
+          successDiv.appendChild(heading);
+          successDiv.appendChild(msg);
           formParent.appendChild(successDiv);
           form.style.display = 'none';
+          successDiv.focus();
         }, 400);
       })
       .catch(function () {
@@ -418,15 +608,37 @@
     });
   }
 
-  function showFormError(msg) {
-    const existing = form.querySelector('.form-error');
-    if (existing) existing.remove();
-    const err = document.createElement('p');
-    err.className = 'form-error';
-    err.style.cssText = 'color:#c0392b;font-size:.82rem;margin-bottom:12px;text-align:center;';
+  function showFormError(msg, fields) {
+    let err = document.getElementById('formError');
+    if (!err) {
+      err = document.createElement('p');
+      err.id = 'formError';
+      err.className = 'form-error';
+      err.setAttribute('role', 'alert');
+      form.insertBefore(err, form.querySelector('button[type="submit"]'));
+    }
     err.textContent = msg;
-    form.insertBefore(err, form.querySelector('button[type="submit"]'));
-    setTimeout(function () { err.remove(); }, 4000);
+    err.hidden = false;
+    (fields || []).forEach(function (field) {
+      field.setAttribute('aria-invalid', 'true');
+    });
+    clearTimeout(showFormError.timer);
+    showFormError.timer = setTimeout(function () {
+      err.hidden = true;
+      form.querySelectorAll('[aria-invalid="true"]').forEach(function (field) {
+        field.removeAttribute('aria-invalid');
+      });
+    }, 6000);
+  }
+
+  if (form) {
+    form.addEventListener('input', function (e) {
+      if (e.target && e.target.getAttribute('aria-invalid') === 'true') {
+        e.target.removeAttribute('aria-invalid');
+      }
+      const err = document.getElementById('formError');
+      if (err) err.hidden = true;
+    });
   }
 
   /* ================================================
@@ -436,7 +648,7 @@
   var LANG_KEY = 'mantravel_lang';
   var currentLang = localStorage.getItem(LANG_KEY) || 'es';
 
-  function applyTranslations(lang) {
+  function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     if (!t) return;
 
@@ -482,7 +694,8 @@
     document.documentElement.lang = langMap[lang] || lang;
 
     currentLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
+    if (persist) localStorage.setItem(LANG_KEY, lang);
+    updateHeroPauseButton();
   }
 
   // Language label map
@@ -493,7 +706,9 @@
     var label = document.getElementById('langLabel');
     if (label) label.textContent = LANG_LABELS[lang] || lang;
     document.querySelectorAll('.lang-option').forEach(function (opt) {
-      opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      var active = opt.getAttribute('data-lang') === lang;
+      opt.classList.toggle('active', active);
+      opt.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     var btn = document.getElementById('langDropdownBtn');
     if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -526,7 +741,7 @@
     opt.addEventListener('click', function () {
       var lang = this.getAttribute('data-lang');
       if (lang) {
-        applyTranslations(lang);
+        applyTranslations(lang, true);
         updateLangUI(lang);
         renderTours(lang);
         renderDestinations(lang);
@@ -546,6 +761,18 @@
      ================================================ */
 
   var _toursCache = null;
+  var _toursError = false;
+
+  function showToursError(lang) {
+    var grid = document.getElementById('toursGrid');
+    if (!grid) return;
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
+    grid.replaceChildren();
+    var msg = document.createElement('p');
+    msg.className = 'tours-load-error';
+    msg.textContent = (t && t.toursLoadError) || 'Tours could not be loaded. Please try again later.';
+    grid.appendChild(msg);
+  }
 
   function loadTours() {
     if (_toursCache) {
@@ -555,21 +782,26 @@
     fetch(BASE_URL + '/api/tours?sort=sort_order:asc&pagination[limit]=20')
       .then(function (res) { return res.json(); })
       .then(function (json) {
+        _toursError = false;
         _toursCache = (json.data || []).map(function (item) {
           return item;
         });
         renderTours(currentLang);
       })
       .catch(function () {
-        // API 失败时隐藏骨架屏、保持空白
-        var grid = document.getElementById('toursGrid');
-        if (grid) grid.innerHTML = '';
+        _toursError = true;
+        _toursCache = [];
+        showToursError(currentLang);
       });
   }
 
   function renderTours(lang) {
     var grid = document.getElementById('toursGrid');
     if (!grid || !_toursCache) return;
+    if (_toursError) {
+      showToursError(lang);
+      return;
+    }
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     var badgePopular = t ? t.tourBadgePopular : '最受欢迎';
     var badgeNew = t ? t.tourBadgeNew : '新线路';
@@ -577,75 +809,78 @@
     var pricePer = t ? t.pricePer : '/人';
     var btnDetail = t ? t.btnDetail : '了解详情';
 
+    var fallbackTours = ['beijing.webp', 'guilin.webp', 'tibet.webp', 'chengdu.webp', 'zhangjiajie.webp', 'xian.webp'];
+
     grid.innerHTML = _toursCache.map(function (item, idx) {
       var title = item['title_' + lang] || item.title_zh || '';
       var route = item['route_' + lang] || item.route_zh || '';
       var desc = item['description_' + lang] || item.description_zh || '';
       var duration = item['duration_' + lang] || item.duration_zh || '';
       var highlights = item['highlights_' + lang] || item.highlights_zh || [];
+      var imageUrl = item.image ? String(item.image).trim() : '';
+      var imgSrc = apiImageUrl(imageUrl, BASE_URL);
       var imgClass = '';
-      var imgStyle = '';
 
-      if (item.image) {
-        var imageUrl = String(item.image).trim();
-
-        // 若存的是 unsplash.com/photos/... 页面链接，提示应改为 images.unsplash.com 直链
-        if (/^https?:\/\/unsplash\.com\/photos\//.test(imageUrl)) {
-          console.warn('[travel] 图片字段请存 images.unsplash.com 直链，而非 Unsplash 页面链接：', imageUrl);
-        }
-
-        if (/^https?:\/\//.test(imageUrl)) {
-          imgStyle = ' style="background-image:url(&quot;' + imageUrl + '&quot;)"';
+      if (!imgSrc) {
+        var cls = safeClassName(imageUrl);
+        if (/^tour-img-\d+$/.test(cls)) {
+          var n = parseInt(cls.replace('tour-img-', ''), 10) - 1;
+          imgSrc = 'images/' + (fallbackTours[n] || fallbackTours[idx % fallbackTours.length]);
+        } else if (cls) {
+          imgClass = cls;
         } else {
-          imgClass = imageUrl;
+          imgSrc = 'images/' + fallbackTours[idx % fallbackTours.length];
         }
-      } else {
-        imgClass = 'tour-img-' + (idx + 1);
       }
+
+      // 若存的是 unsplash.com/photos/... 页面链接，提示应改为 images.unsplash.com 直链
+      if (/^https?:\/\/unsplash\.com\/photos\//.test(imageUrl)) {
+        console.warn('[travel] 图片字段请存 images.unsplash.com 直链，而非 Unsplash 页面链接：', imageUrl);
+      }
+
+      var imgHtml = imgSrc
+        ? '<img class="tour-img-media" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async"' +
+          localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
+        : '';
       var badge = item.badge;
       var price = item.price ? '￥' + Number(item.price).toLocaleString() : '';
       var isFeatured = idx === 0;
+      var tourId = encodeURIComponent(item.documentId || item.id || '');
 
       var badgeHtml = '';
-      if (badge === 'popular') badgeHtml = '<span class="tour-badge">' + badgePopular + '</span>';
-      if (badge === 'new') badgeHtml = '<span class="tour-badge tour-badge-new">' + badgeNew + '</span>';
+      if (badge === 'popular') badgeHtml = '<span class="tour-badge">' + escapeHtml(badgePopular) + '</span>';
+      if (badge === 'new') badgeHtml = '<span class="tour-badge tour-badge-new">' + escapeHtml(badgeNew) + '</span>';
 
       var highlightsHtml = (Array.isArray(highlights) ? highlights : []).map(function (h) {
-        return '<li>' + h + '</li>';
+        return '<li>' + escapeHtml(h) + '</li>';
       }).join('');
 
       return '<div class="tour-card' + (isFeatured ? ' featured' : '') + '">' +
-        '<a href="tour.html?id=' + item.documentId + '" class="tour-img-wrap" aria-label="' + title + '">' +
-          '<div class="tour-img' + (imgClass ? ' ' + imgClass : '') + '"' + imgStyle + '>' +
+        '<a href="tour.html?id=' + tourId + '" class="tour-img-wrap" aria-label="' + escapeAttr(title) + '">' +
+          '<div class="tour-img' + (imgClass ? ' ' + escapeAttr(imgClass) : '') + '">' +
+            imgHtml +
             badgeHtml +
-            '<div class="tour-days">' + duration + '</div>' +
+            '<div class="tour-days">' + escapeHtml(duration) + '</div>' +
             '<div class="tour-img-overlay">' +
-              '<h3 class="tour-img-title">' + title + '</h3>' +
-              '<p class="tour-img-route">' + route + '</p>' +
+              '<h3 class="tour-img-title">' + escapeHtml(title) + '</h3>' +
+              '<p class="tour-img-route">' + escapeHtml(route) + '</p>' +
             '</div>' +
           '</div>' +
         '</a>' +
         '<div class="tour-info">' +
-          '<p class="tour-desc">' + desc + '</p>' +
+          '<p class="tour-desc">' + escapeHtml(desc) + '</p>' +
           '<ul class="tour-highlights">' + highlightsHtml + '</ul>' +
           '<div class="tour-footer">' +
             '<div class="tour-price">' +
-              '<span class="price-from">' + priceFrom + '</span>' +
-              '<span class="price-num">' + price + '</span>' +
-              '<span class="price-per">' + pricePer + '</span>' +
+              '<span class="price-from">' + escapeHtml(priceFrom) + '</span>' +
+              '<span class="price-num">' + escapeHtml(price) + '</span>' +
+              '<span class="price-per">' + escapeHtml(pricePer) + '</span>' +
             '</div>' +
-            '<a href="tour.html?id=' + item.documentId + '" class="btn btn-sm" data-tour-title="' + title + '" data-tour-route="' + route + '">' + btnDetail + '</a>' +
+            '<a href="tour.html?id=' + tourId + '" class="btn btn-sm" data-tour-title="' + escapeAttr(title) + '" data-tour-route="' + escapeAttr(route) + '">' + escapeHtml(btnDetail) + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';
     }).join('');
-
-    // 重新绑定了解详情按鈕 —— 直接跳转详情页，无需额外逻辑
-    grid.querySelectorAll('.btn-sm').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        // 允许默认的 href 跳转，不再拦截
-      });
-    });
   }
 
   /* ================================================
@@ -667,8 +902,8 @@
       })
       .catch(function () {
         var grid = document.getElementById('destGrid');
+        _destsCache = [];
         if (grid) grid.innerHTML = getFallbackDestsHtml();
-        bindDestCards();
         _fixDestGridLastCard();
       });
   }
@@ -679,7 +914,6 @@
 
     if (_destsCache.length === 0) {
       grid.innerHTML = getFallbackDestsHtml();
-      bindDestCards();
       _fixDestGridLastCard();
       return;
     }
@@ -691,29 +925,28 @@
       var name = item['name_' + lang] || item.name_zh || '';
       var subtitle = item['subtitle_' + lang] || item.subtitle_zh || '';
       var destValue = item.dest_value || '';
-      var imgStyle = '';
-
-      if (item.image) {
-        var imageUrl = String(item.image).trim();
-        if (/^https?:\/\//.test(imageUrl)) {
-          imgStyle = ' style="background-image:url(\'' + imageUrl + '\')"';
-        }
-      }
+      var safeValue = safeClassName(destValue);
+      var imgSrc = apiImageUrl(item.image, BASE_URL);
 
       // var sizeClass = idx === 0 ? ' dest-large' : '';
       var sizeClass = idx === 0 ? '' : '';
-      var bgClass = imgStyle ? '' : (' dest-' + destValue);
+      var bgClass = (!imgSrc && safeValue) ? (' dest-' + safeValue) : '';
+      var href = 'city.html?slug=' + encodeURIComponent(destValue);
+      var imgHtml = imgSrc
+        ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async"' +
+          localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
+        : '';
 
-      return '<div class="dest-card' + sizeClass + bgClass + '" data-dest-value="' + destValue + '"' + imgStyle + '>' +
+      return '<a class="dest-card' + sizeClass + bgClass + '" href="' + escapeAttr(href) + '" data-dest-value="' + escapeAttr(destValue) + '">' +
+        imgHtml +
         '<div class="dest-overlay">' +
-          '<h3>' + name + '</h3>' +
-          '<p>' + subtitle + '</p>' +
-          '<span class="dest-explore">' + exploreText + '</span>' +
+          '<h3>' + escapeHtml(name) + '</h3>' +
+          '<p>' + escapeHtml(subtitle) + '</p>' +
+          '<span class="dest-explore">' + escapeHtml(exploreText) + '</span>' +
         '</div>' +
-      '</div>';
+      '</a>';
     }).join('');
 
-    bindDestCards();
     _fixDestGridLastCard();
   }
 
@@ -725,36 +958,27 @@
 
   function getFallbackDestsHtml() {
     return [
-      { cls: 'dest-large dest-beijing', value: 'beijing', nameZh: '北京', subZh: '故宫 · 长城 · 胡同', nameEn: 'Beijing', subEn: 'Palace · Great Wall · Hutong', nameEs: 'Pekín', subEs: 'Palacio · Gran Muralla · Hutong' },
-      { cls: 'dest-shanghai', value: 'shanghai', nameZh: '上海', subZh: '外滩 · 弄堂 · 摩登', nameEn: 'Shanghai', subEn: 'Bund · Alleys · Skyline', nameEs: 'Shanghái', subEs: 'Bund · Callejones · Modernidad' },
-      { cls: 'dest-guilin', value: 'guilin', nameZh: '桂林', subZh: '漓江 · 阳朔 · 山水', nameEn: 'Guilin', subEn: 'Li River · Karst · Nature', nameEs: 'Guilin', subEs: 'Río Li · Karst · Naturaleza' },
-      { cls: 'dest-chengdu', value: 'chengdu', nameZh: '成都', subZh: '熊猫 · 火锅 · 茶馆', nameEn: 'Chengdu', subEn: 'Pandas · Hotpot · Teahouse', nameEs: 'Chengdu', subEs: 'Pandas · Hotpot · Casa de Té' },
-      { cls: 'dest-lhasa', value: 'lhasa', nameZh: '拉萨', subZh: '布达拉宫 · 圣湖 · 天空', nameEn: 'Lhasa', subEn: 'Potala · Holy Lake · Sky', nameEs: 'Lhasa', subEs: 'Potala · Lago Sagrado · Cielo' }
+      { cls: 'dest-large', img: 'images/beijing.webp', value: 'beijing', nameZh: '北京', subZh: '故宫 · 长城 · 胡同', nameEn: 'Beijing', subEn: 'Palace · Great Wall · Hutong', nameEs: 'Pekín', subEs: 'Palacio · Gran Muralla · Hutong' },
+      { cls: '', img: 'images/shanghai.webp', value: 'shanghai', nameZh: '上海', subZh: '外滩 · 弄堂 · 摩登', nameEn: 'Shanghai', subEn: 'Bund · Alleys · Skyline', nameEs: 'Shanghái', subEs: 'Bund · Callejones · Modernidad' },
+      { cls: '', img: 'images/guilin.webp', value: 'guilin', nameZh: '桂林', subZh: '漓江 · 阳朔 · 山水', nameEn: 'Guilin', subEn: 'Li River · Karst · Nature', nameEs: 'Guilin', subEs: 'Río Li · Karst · Naturaleza' },
+      { cls: '', img: 'images/chengdu.webp', value: 'chengdu', nameZh: '成都', subZh: '熊猫 · 火锅 · 茶馆', nameEn: 'Chengdu', subEn: 'Pandas · Hotpot · Teahouse', nameEs: 'Chengdu', subEs: 'Pandas · Hotpot · Casa de Té' },
+      { cls: '', img: 'images/tibet.webp', value: 'lhasa', nameZh: '拉萨', subZh: '布达拉宫 · 圣湖 · 天空', nameEn: 'Lhasa', subEn: 'Potala · Holy Lake · Sky', nameEs: 'Lhasa', subEs: 'Potala · Lago Sagrado · Cielo' }
     ].map(function (d) {
       var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
       var exploreText = t ? t.destExplore : '探索 →';
       var name = currentLang === 'en' ? d.nameEn : currentLang === 'es' ? d.nameEs : d.nameZh;
       var sub = currentLang === 'en' ? d.subEn : currentLang === 'es' ? d.subEs : d.subZh;
-      return '<div class="dest-card ' + d.cls + '" data-dest-value="' + d.value + '">' +
+      var href = 'city.html?slug=' + encodeURIComponent(d.value);
+      return '<a class="dest-card ' + d.cls + '" href="' + escapeAttr(href) + '" data-dest-value="' + escapeAttr(d.value) + '">' +
+        '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="" loading="lazy" decoding="async"' +
+          localImageSrcset(d.img, 800, '(max-width: 768px) 100vw, 380px') + ' />' +
         '<div class="dest-overlay">' +
-          '<h3>' + name + '</h3>' +
-          '<p>' + sub + '</p>' +
-          '<span class="dest-explore">' + exploreText + '</span>' +
+          '<h3>' + escapeHtml(name) + '</h3>' +
+          '<p>' + escapeHtml(sub) + '</p>' +
+          '<span class="dest-explore">' + escapeHtml(exploreText) + '</span>' +
         '</div>' +
-      '</div>';
+      '</a>';
     }).join('');
-  }
-
-  function bindDestCards() {
-    document.querySelectorAll('#destGrid .dest-card').forEach(function (card) {
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', function () {
-        var destValue = card.getAttribute('data-dest-value');
-        if (destValue) {
-          window.location.href = 'city.html?slug=' + encodeURIComponent(destValue);
-        }
-      });
-    });
   }
 
   function _bindDestCta() {
@@ -791,6 +1015,8 @@
     var track = document.getElementById('reviewsTrack');
     if (!track) return;
 
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
+    var moreLabel = (t && t.reviewMore) || 'Read full review';
     var data = (!useFallback && _reviewsCache && _reviewsCache.length) ? _reviewsCache : null;
 
     if (!data) {
@@ -802,43 +1028,81 @@
         var stars = Math.min(5, Math.max(1, item.stars || 5));
         var starsHtml = '★'.repeat(stars) + '☆'.repeat(5 - stars);
         var avatarChar = item.avatar_char || (item.author_name ? item.author_name.charAt(0) : '旅');
-        var countryCode = item.country_code ? item.country_code.toLowerCase() : '';
-        var flagClass = countryCode ? ' has-flag' : '';
-        var flagStyle = countryCode ? ' style="--flag-url: url(\'https://flagcdn.com/w640/' + countryCode + '.png\')"' : '';
+        var countryCode = item.country_code ? String(item.country_code).toLowerCase() : '';
+        var hasFlag = /^[a-z]{2}$/.test(countryCode);
+        var flagClass = hasFlag ? ' has-flag' : '';
+        var flagStyle = hasFlag
+          ? ' style="--flag-url: url(\'https://flagcdn.com/w160/' + countryCode + '.png\')"'
+          : '';
 
         return '<div class="review-card' + flagClass + '"' + flagStyle + '>' +
-          '<div class="review-stars">' + starsHtml + '</div>' +
-          '<p class="review-text">"' + text + '"</p>' +
+          '<div class="review-stars" aria-hidden="true">' + starsHtml + '</div>' +
+          '<p class="review-text">"' + escapeHtml(text) + '"</p>' +
           '<div class="review-author">' +
-            '<div class="review-avatar">' + avatarChar + '</div>' +
+            '<div class="review-avatar" aria-hidden="true">' + escapeHtml(avatarChar) + '</div>' +
             '<div>' +
-              '<strong>' + item.author_name + '</strong>' +
-              '<span>' + tourLabel + '</span>' +
+              '<strong>' + escapeHtml(item.author_name || '') + '</strong>' +
+              '<span>' + escapeHtml(tourLabel) + '</span>' +
             '</div>' +
           '</div>' +
+          '<button type="button" class="review-more">' + escapeHtml(moreLabel) + '</button>' +
         '</div>';
       }).join('');
     }
 
-    initReviewsSlider();
-    _bindReviewModal();
+    initReviewsSlider(lang);
   }
 
   function _bindReviewModal() {
-    var overlay = document.getElementById('reviewModalOverlay');
-    if (!overlay) return;
-    document.getElementById('reviewsTrack').addEventListener('click', function (e) {
-      var card = e.target.closest('.review-card');
-      if (!card) return;
-      document.getElementById('reviewModalStars').innerHTML = card.querySelector('.review-stars').innerHTML;
-      document.getElementById('reviewModalText').textContent = card.querySelector('.review-text').textContent;
-      var author = card.querySelector('.review-author');
-      document.getElementById('reviewModalAvatar').textContent = author.querySelector('.review-avatar').textContent;
-      document.getElementById('reviewModalName').textContent = author.querySelector('strong').textContent;
-      document.getElementById('reviewModalTour').textContent = author.querySelector('span').textContent;
-      overlay.classList.add('active');
-    });
-    overlay.addEventListener('click', function () { overlay.classList.remove('active'); });
+    var modal = document.getElementById('reviewModal');
+    if (!modal) return;
+    var track = document.getElementById('reviewsTrack');
+    if (track && track.dataset.modalBound !== '1') {
+      track.dataset.modalBound = '1';
+      track.addEventListener('click', function (e) {
+        var card = e.target.closest('.review-card');
+        if (!card) return;
+        openReviewModal(card);
+      });
+    }
+    var closeBtn = document.getElementById('reviewModalClose');
+    if (closeBtn) closeBtn.addEventListener('click', function () { modal.close(); });
+
+    // Fallback for browsers without `closedby="any"`: click outside closes.
+    if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      var pressedOutside = false;
+      var outside = function (e) {
+        var r = modal.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      modal.addEventListener('pointerdown', function (e) { pressedOutside = outside(e); });
+      modal.addEventListener('pointerup', function (e) {
+        if (pressedOutside && outside(e)) modal.close();
+      });
+    }
+  }
+
+  function openReviewModal(card) {
+    var modal = document.getElementById('reviewModal');
+    if (!modal) return;
+    var starsEl = card.querySelector('.review-stars');
+    var textEl = card.querySelector('.review-text');
+    var author = card.querySelector('.review-author');
+    var avatarEl = author && author.querySelector('.review-avatar');
+    var nameEl = author && author.querySelector('strong');
+    var tourEl = author && author.querySelector('span');
+
+    document.getElementById('reviewModalStars').innerHTML = starsEl ? starsEl.innerHTML : '';
+    document.getElementById('reviewModalText').textContent = textEl ? textEl.textContent : '';
+    document.getElementById('reviewModalAvatar').textContent = avatarEl ? avatarEl.textContent : '';
+    document.getElementById('reviewModalName').textContent = nameEl ? nameEl.textContent : '';
+    document.getElementById('reviewModalTour').textContent = tourEl ? tourEl.textContent : '';
+
+    if (typeof modal.showModal === 'function') {
+      modal.showModal();
+    } else {
+      modal.setAttribute('open', '');
+    }
   }
 
   function getFallbackReviewsHtml(lang) {
@@ -870,23 +1134,28 @@
         tourZh: '中国全景 · 14天', tourEn: 'China Panorama · 14 days', tourEs: 'Panorama de China · 14 días' }
     ];
 
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
+    var moreLabel = (t && t.reviewMore) || 'Read full review';
+
     return fallback.map(function (r) {
       var name = lang === 'en' ? r.nameEn : lang === 'es' ? r.nameEs : r.nameZh;
       var text = lang === 'en' ? r.textEn : lang === 'es' ? r.textEs : r.textZh;
       var tour = lang === 'en' ? r.tourEn : lang === 'es' ? r.tourEs : r.tourZh;
       var flagClass = r.country ? ' has-flag' : '';
-      var flagStyle = r.country ? ' style="--flag-url: url(\'https://flagcdn.com/w640/' + r.country + '.png\')"' : '';
+      var flagStyle = r.country ? ' style="--flag-url: url(\'https://flagcdn.com/w160/' + r.country + '.png\')"' : '';
       return '<div class="review-card' + flagClass + '"' + flagStyle + '>' +
-        '<div class="review-stars">★★★★★</div>' +
-        '<p class="review-text">"' + text + '"</p>' +
+        '<div class="review-stars" aria-hidden="true">★★★★★</div>' +
+        '<p class="review-text">"' + escapeHtml(text) + '"</p>' +
         '<div class="review-author">' +
-          '<div class="review-avatar">' + r.avatar + '</div>' +
-          '<div><strong>' + name + '</strong><span>' + tour + '</span></div>' +
+          '<div class="review-avatar" aria-hidden="true">' + escapeHtml(r.avatar) + '</div>' +
+          '<div><strong>' + escapeHtml(name) + '</strong><span>' + escapeHtml(tour) + '</span></div>' +
         '</div>' +
+        '<button type="button" class="review-more">' + escapeHtml(moreLabel) + '</button>' +
       '</div>';
     }).join('');
   }
 
+  _bindReviewModal();
   loadReviews();
 
   /* ================================================
@@ -924,14 +1193,11 @@
       var name = item['name_' + lang] || item.name_zh || '';
       var imgUrl = '';
       if (item.image && item.image.url) {
-        imgUrl = /^https?:\/\//.test(item.image.url)
-          ? item.image.url
-          : '/api' + item.image.url;
+        imgUrl = apiImageUrl(item.image.url, BASE_URL);
       } else if (typeof item.image === 'string') {
-        imgUrl = item.image;
+        imgUrl = apiImageUrl(item.image, BASE_URL);
       }
-      // 相对路径或绝对 URL 均可
-      var bgStyle = 'background-image:url(\'' + imgUrl + '\')';
+      if (!imgUrl) return '';
       var sizeClass = PW_SIZE_CYCLE[idx] || 'pw-md';
       var rotate = PW_ROTATE[idx] || 0;
       var zidx   = PW_ZINDEX[idx] || 1;
@@ -941,14 +1207,18 @@
       var dateStr = '';
       if (item.taken_at) {
         var d = new Date(item.taken_at);
-        dateStr = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0');
+        if (!isNaN(d.getTime())) {
+          dateStr = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0');
+        }
       }
       var captionText = name + (dateStr ? ' · ' + dateStr : '');
 
-      return '<div class="pw-photo ' + sizeClass + '" style="' + bgStyle +
-        '; left:' + left + '; top:' + top +
+      return '<div class="pw-photo ' + sizeClass + '" style="left:' + left +
+        '; top:' + top +
         '; transform:rotate(' + rotate + 'deg); z-index:' + zidx + '">' +
-        '<span class="pw-caption">' + captionText + '</span>' +
+        '<img src="' + escapeAttr(imgUrl) + '" alt="" loading="lazy" decoding="async"' +
+        localImageSrcset(imgUrl, 480, '(max-width: 768px) 175px, 235px') + ' />' +
+        '<span class="pw-caption">' + escapeHtml(captionText) + '</span>' +
         '</div>';
     }).join('');
   }

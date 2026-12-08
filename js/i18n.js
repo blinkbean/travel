@@ -44,6 +44,7 @@ const TRANSLATIONS = {
     backToHome: '返回首页',
     toursCtaText: '没有找到心仪的线路？',
     toursCtaBtn: '联系我们，量身定制',
+    toursLoadError: '线路暂时无法加载，请稍后重试。',
 
     /* ---- tour cards ---- */
     tour1Days: '11天', tour1Title: '中国经典黄金线路',
@@ -130,6 +131,8 @@ const TRANSLATIONS = {
     contactDesc: '告诉我们您的旅行梦想，我们将在 24 小时内为您提供量身定制的旅行方案，完全免费，无任何隐藏费用。',
     contactEmail: '电子邮件',
     contactPhone: '电话 / 微信',
+    contactSupport: '联系客服',
+    qrTip: '扫码添加 WhatsApp，直接联系客服',
     contactAddr: '办公地址',
     contactAddrVal: '北京市朝阳区建国路 88 号',
     formTitle: '发送咨询',
@@ -142,6 +145,7 @@ const TRANSLATIONS = {
     optLhasa: '拉萨 / 西藏', optDunhuang: '敦煌 / 丝绸之路', optTbd: '尚未确定',
     labelMsg: '旅行想法或特殊需求', placeholderMsg: '告诉我们您的旅行时间、预算范围、特殊偏好或任何问题…',
     submitBtn: '提交咨询 →',
+    sending: '发送中…',
     formNote: '* 我们将在 24 小时内通过电话或邮件与您联系',
     successTitle: '咨询已发送！',
     successMsg: '非常感谢您的咨询，<br>我们将在 24 小时内与您联系。',
@@ -158,6 +162,13 @@ const TRANSLATIONS = {
     footerCopy: '© 2025 漫旅世界·中国 ManTravel. 保留所有权利.',
 
     /* ---- notices ---- */
+    destErrorTitle: '目的地未找到',
+    destErrorDesc: '抱歉，您访问的目的地页面不存在或尚未上线。',
+    backToDestinations: '返回目的地列表',
+    tourErrorTitle: '线路未找到',
+    tourErrorDesc: '抱歉，您访问的线路页面不存在或已下线。',
+    backToTours: '返回线路列表',
+
     noticesPageTitle: '通知公告 - 漫旅世界·中国',
     noticesTitle: '通知公告',
     noticesDesc: '最新活动资讯与重要通知，请及时查阅',
@@ -167,6 +178,25 @@ const TRANSLATIONS = {
     notifHeader: '📢 最新通知',
     notifLoading: '加载中...',
     notifLink: '查看详情 →',
+    noticeEmptyTitle: '暂无通知',
+    noticeEmptyDesc: '当前没有最新通知，请稍后再查看。',
+
+    /* ---- a11y / carousel ---- */
+    skipToContent: '跳到主要内容',
+    backToTop: '回到顶部',
+    viewNotices: '查看通知',
+    minimize: '缩小',
+    closeDialog: '关闭',
+    prevReview: '上一条评价',
+    nextReview: '下一条评价',
+    reviewPage: '第 {n} 页',
+    reviewMore: '阅读全文',
+    reviewDialog: '旅客评价详情',
+    pauseSlideshow: '暂停轮播',
+    playSlideshow: '播放轮播',
+    prevSlide: '上一张',
+    nextSlide: '下一张',
+    tourBack: '返回',
   },
 
   en: {
@@ -204,6 +234,7 @@ const TRANSLATIONS = {
     backToHome: 'Back to Home',
     toursCtaText: 'Can\'t find the perfect tour?',
     toursCtaBtn: 'Contact Us for a Custom Trip',
+    toursLoadError: 'Tours could not be loaded. Please try again later.',
 
     tour1Days: '11 Days', tour1Title: 'China Classic Golden Route',
     tour1Route: 'Beijing → Xi\'an → Guilin → Shanghai',
@@ -285,6 +316,8 @@ const TRANSLATIONS = {
     contactDesc: 'Tell us your travel dreams and we will provide a tailor-made itinerary within 24 hours — completely free with no hidden costs.',
     contactEmail: 'Email',
     contactPhone: 'Phone / WeChat',
+    contactSupport: 'Contact support',
+    qrTip: 'Scan to contact customer service on WhatsApp',
     contactAddr: 'Office Address',
     contactAddrVal: '88 Jianguo Road, Chaoyang District, Beijing',
     formTitle: 'Send Inquiry',
@@ -297,6 +330,7 @@ const TRANSLATIONS = {
     optLhasa: 'Lhasa / Tibet', optDunhuang: 'Dunhuang / Silk Road', optTbd: 'Not decided yet',
     labelMsg: 'Travel Ideas or Special Requirements', placeholderMsg: 'Tell us your travel dates, budget, preferences or any questions…',
     submitBtn: 'Submit Inquiry →',
+    sending: 'Sending…',
     formNote: '* We will contact you by phone or email within 24 hours',
     successTitle: 'Inquiry Sent!',
     successMsg: 'Thank you for your inquiry.<br>We will be in touch within 24 hours.',
@@ -312,6 +346,13 @@ const TRANSLATIONS = {
     footerCopy: '© 2025 ManTravel. All rights reserved.',
 
     /* ---- notices ---- */
+    destErrorTitle: 'Destination not found',
+    destErrorDesc: 'Sorry, the destination page you are looking for does not exist or is not available yet.',
+    backToDestinations: 'Back to destinations',
+    tourErrorTitle: 'Tour not found',
+    tourErrorDesc: 'Sorry, the tour page you are looking for does not exist or has been removed.',
+    backToTours: 'Back to tours',
+
     noticesPageTitle: 'Notices - ManTravel',
     noticesTitle: 'Notices',
     noticesDesc: 'Latest updates and important announcements',
@@ -321,6 +362,25 @@ const TRANSLATIONS = {
     notifHeader: '📢 Latest Notice',
     notifLoading: 'Loading...',
     notifLink: 'View Details →',
+    noticeEmptyTitle: 'No notices',
+    noticeEmptyDesc: 'There are no notices right now. Please check back later.',
+
+    /* ---- a11y / carousel ---- */
+    skipToContent: 'Skip to main content',
+    backToTop: 'Back to top',
+    viewNotices: 'View notices',
+    minimize: 'Minimize',
+    closeDialog: 'Close',
+    prevReview: 'Previous review',
+    nextReview: 'Next review',
+    reviewPage: 'Page {n}',
+    reviewMore: 'Read full review',
+    reviewDialog: 'Traveler review',
+    pauseSlideshow: 'Pause slideshow',
+    playSlideshow: 'Play slideshow',
+    prevSlide: 'Previous slide',
+    nextSlide: 'Next slide',
+    tourBack: 'Back',
   },
 
   es: {
@@ -358,6 +418,7 @@ const TRANSLATIONS = {
     backToHome: 'Volver al Inicio',
     toursCtaText: '¿No encuentras el circuito ideal?',
     toursCtaBtn: 'Contáctanos para un Viaje a Medida',
+    toursLoadError: 'No se pudieron cargar los circuitos. Inténtalo más tarde.',
 
     tour1Days: '11 Días', tour1Title: 'Ruta Dorada Clásica de China',
     tour1Route: 'Pekín → Xi\'an → Guilin → Shanghái',
@@ -439,6 +500,8 @@ const TRANSLATIONS = {
     contactDesc: 'Cuéntanos tu sueño viajero y en 24 horas te ofreceremos un itinerario a medida — completamente gratis, sin cargos ocultos.',
     contactEmail: 'Correo Electrónico',
     contactPhone: 'Teléfono / WeChat',
+    contactSupport: 'Contactar con soporte',
+    qrTip: 'Escanea para contactar al servicio al cliente por WhatsApp',
     contactAddr: 'Dirección',
     contactAddrVal: 'Calle Jianguo 88, Chaoyang, Pekín',
     formTitle: 'Enviar Consulta',
@@ -451,6 +514,7 @@ const TRANSLATIONS = {
     optLhasa: 'Lhasa / Tíbet', optDunhuang: 'Dunhuang / Ruta de la Seda', optTbd: 'Aún sin decidir',
     labelMsg: 'Ideas de Viaje o Necesidades Especiales', placeholderMsg: 'Cuéntanos tus fechas, presupuesto, preferencias o cualquier pregunta…',
     submitBtn: 'Enviar Consulta →',
+    sending: 'Enviando…',
     formNote: '* Te contactaremos por teléfono o email en 24 horas',
     successTitle: '¡Consulta Enviada!',
     successMsg: 'Gracias por tu consulta.<br>Nos pondremos en contacto contigo en 24 horas.',
@@ -466,6 +530,13 @@ const TRANSLATIONS = {
     footerCopy: '© 2025 ManTravel. Todos los derechos reservados.',
 
     /* ---- notices ---- */
+    destErrorTitle: 'Destino no encontrado',
+    destErrorDesc: 'Lo sentimos, la página de destino que buscas no existe o aún no está disponible.',
+    backToDestinations: 'Volver a destinos',
+    tourErrorTitle: 'Circuito no encontrado',
+    tourErrorDesc: 'Lo sentimos, la página del circuito que buscas no existe o ha sido retirada.',
+    backToTours: 'Volver a circuitos',
+
     noticesPageTitle: 'Avisos - ManTravel',
     noticesTitle: 'Avisos',
     noticesDesc: 'Últimas novedades y avisos importantes',
@@ -475,5 +546,147 @@ const TRANSLATIONS = {
     notifHeader: '📢 Último Aviso',
     notifLoading: 'Cargando...',
     notifLink: 'Ver Detalles →',
+    noticeEmptyTitle: 'Sin avisos',
+    noticeEmptyDesc: 'No hay avisos por ahora. Vuelve más tarde.',
+
+    /* ---- a11y / carousel ---- */
+    skipToContent: 'Saltar al contenido principal',
+    backToTop: 'Volver arriba',
+    viewNotices: 'Ver avisos',
+    minimize: 'Minimizar',
+    closeDialog: 'Cerrar',
+    prevReview: 'Opinión anterior',
+    nextReview: 'Siguiente opinión',
+    reviewPage: 'Página {n}',
+    reviewMore: 'Leer opinión completa',
+    reviewDialog: 'Opinión del viajero',
+    pauseSlideshow: 'Pausar presentación',
+    playSlideshow: 'Reproducir presentación',
+    prevSlide: 'Diapositiva anterior',
+    nextSlide: 'Diapositiva siguiente',
+    tourBack: 'Volver',
   }
 };
+
+/* ================================================
+   Shared helpers: escaping + safe HTML insertion
+   ================================================ */
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(value) {
+  return escapeHtml(value);
+}
+
+function safeClassName(value) {
+  var name = String(value == null ? '' : value).trim();
+  return /^[A-Za-z0-9_-]+$/.test(name) ? name : '';
+}
+
+function safeImageUrl(value) {
+  var url = String(value == null ? '' : value).trim();
+  if (!url) return '';
+  if (/^https?:\/\//i.test(url)) return url;
+  if (/^\/[^/]/.test(url)) return url;        // /api/uploads/...
+  if (/^images\/[A-Za-z0-9._/-]+$/.test(url)) return url;
+  return '';
+}
+
+function safeCssImage(url) {
+  var safe = safeImageUrl(url);
+  if (!safe) return '';
+  return 'url("' + safe.replace(/["\\\n\r]/g, function (ch) {
+    return '\\' + ch;
+  }) + '")';
+}
+
+// Resolve a CMS image path for the current environment:
+// localhost talks to Strapi directly; production goes through the /api proxy.
+function apiImageUrl(value, base) {
+  var safe = safeImageUrl(value);
+  if (!safe) return '';
+  if (/^https?:\/\//i.test(safe)) return safe;
+  if (safe.charAt(0) === '/') {
+    if (base) return base + safe;
+    if (safe.indexOf('/api/') !== 0) return '/api' + safe;
+  }
+  return safe;
+}
+
+function safeHref(value) {
+  var url = String(value == null ? '' : value).trim();
+  if (!url || /[\u0000-\u001F\u007F\s]/.test(url)) return '';
+  if (/^(?:javascript|vbscript|data|blob|file):/i.test(url)) return '';
+  if (/^(?:https?:|mailto:|tel:)/i.test(url)) return url;
+  // Relative URL, anchor, query, or path-relative URL: no scheme prefix.
+  if (/^[/.?#]/.test(url) || !/^[a-z][a-z0-9+.-]*:/i.test(url)) return url;
+  return '';
+}
+
+/* Insert HTML from the CMS without allowing script/event-handler injection.
+   Uses the native Sanitizer API where available, with a conservative
+   allowlist fallback for browsers that do not ship Element.setHTML(). */
+function setSafeHtml(el, html) {
+  if (!el) return;
+  if (typeof Element !== 'undefined' && 'setHTML' in Element.prototype) {
+    el.setHTML(String(html == null ? '' : html));
+    return;
+  }
+  el.innerHTML = sanitizeHtmlFallback(String(html == null ? '' : html));
+}
+
+function sanitizeHtmlFallback(html) {
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var allowed = {
+    P: 1, BR: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, S: 1,
+    H2: 1, H3: 1, H4: 1, H5: 1, H6: 1,
+    UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1,
+    A: 1, IMG: 1, HR: 1, CODE: 1, PRE: 1,
+    TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1,
+    DIV: 1, SPAN: 1, FIGURE: 1, FIGCAPTION: 1
+  };
+  var attrs = {
+    A: { href: 1, title: 1, target: 1, rel: 1 },
+    IMG: { src: 1, alt: 1, title: 1, width: 1, height: 1 },
+    TD: { colspan: 1, rowspan: 1 },
+    TH: { colspan: 1, rowspan: 1, scope: 1 }
+  };
+
+  function clean(node) {
+    if (node.nodeType === 1) {
+      var tag = node.tagName;
+      if (!allowed[tag]) {
+        // Keep the text of unknown inline wrappers, drop dangerous containers.
+        if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|SVG|MATH|LINK|META|BASE)$/.test(tag)) {
+          node.remove();
+          return;
+        }
+        while (node.firstChild) node.parentNode.insertBefore(node.firstChild, node);
+        node.remove();
+        return;
+      }
+      var allowedAttrs = attrs[tag] || {};
+      Array.prototype.slice.call(node.attributes).forEach(function (attr) {
+        var name = attr.name.toLowerCase();
+        if (!allowedAttrs[name]) { node.removeAttribute(attr.name); return; }
+        if (name === 'href' || name === 'src') {
+          if (!safeHref(attr.value)) node.removeAttribute(attr.name);
+        }
+      });
+      if (tag === 'A' && node.getAttribute('target') === '_blank') {
+        node.setAttribute('rel', 'noopener noreferrer');
+      }
+    }
+    Array.prototype.slice.call(node.childNodes).forEach(clean);
+  }
+
+  Array.prototype.slice.call(doc.body.childNodes).forEach(clean);
+  return doc.body.innerHTML;
+}

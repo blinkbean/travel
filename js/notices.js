@@ -4,6 +4,8 @@
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   var listEl = document.getElementById('noticeList');
   var emptyEl = document.getElementById('noticeEmpty');
+  var _noticesCache = [];
+  var _noticesLoaded = false;
 
   function normalizeNoticeEntity(item) {
     if (!item) return null;
@@ -42,8 +44,8 @@
 
   function imgUrl(img) {
     if (!img) return null;
-    var url = img.url || '';
-    return url.startsWith('http') ? url : BASE_URL + url;
+    var url = apiImageUrl(img.url || '', BASE_URL);
+    return url || null;
   }
 
   function buildNoticeCard(notice, idx) {
@@ -59,25 +61,26 @@
     var contentHtml = renderMarkdown(notice.content || '');
     var mainImg = imgUrl(notice.img);
     var qrImg = imgUrl(notice.qr_img);
+    var qrAlt = (t && t.noticesQrTip) || 'Scan to join the group';
 
     var qrHtml = qrImg ?
       '<div class="notice-qr-wrap">' +
-        '<img class="notice-qr" src="' + qrImg + '" alt="群二维码" />' +
-        '<p class="notice-qr-tip">' + ((t && t.noticesQrTip) || '扫码加入活动群') + '</p>' +
+        '<img class="notice-qr" src="' + escapeAttr(qrImg) + '" alt="' + escapeAttr(qrAlt) + '" width="140" height="140" loading="lazy" decoding="async" />' +
+        '<p class="notice-qr-tip">' + escapeHtml(qrAlt) + '</p>' +
       '</div>' : '';
 
     if (mainImg) {
       card.className += ' notice-card-banner';
       card.innerHTML =
-        '<img class="notice-banner-image" src="' + mainImg + '" alt="' + title + '" />' +
+        '<img class="notice-banner-image" src="' + escapeAttr(mainImg) + '" alt="' + escapeAttr(title) + '" loading="lazy" decoding="async" />' +
         '<div class="notice-banner-body">' +
           '<div class="notice-banner-text">' +
             '<div class="notice-card-head">' +
               '<span class="notice-index">#' + String(idx + 1).padStart(2, '0') + '</span>' +
-              (time ? '<span class="notice-time">' + time + '</span>' : '') +
+              (time ? '<span class="notice-time">' + escapeHtml(time) + '</span>' : '') +
             '</div>' +
-            '<h3 class="notice-title">' + title + '</h3>' +
-            (subtitle ? '<p class="notice-subtitle">' + subtitle + '</p>' : '') +
+            '<h2 class="notice-title">' + escapeHtml(title) + '</h2>' +
+            (subtitle ? '<p class="notice-subtitle">' + escapeHtml(subtitle) + '</p>' : '') +
           '</div>' +
           qrHtml +
         '</div>' +
@@ -86,10 +89,10 @@
       card.innerHTML =
         '<div class="notice-card-head">' +
           '<span class="notice-index">#' + String(idx + 1).padStart(2, '0') + '</span>' +
-          (time ? '<span class="notice-time">' + time + '</span>' : '') +
+          (time ? '<span class="notice-time">' + escapeHtml(time) + '</span>' : '') +
         '</div>' +
-        '<h3 class="notice-title">' + title + '</h3>' +
-        (subtitle ? '<p class="notice-subtitle">' + subtitle + '</p>' : '') +
+        '<h2 class="notice-title">' + escapeHtml(title) + '</h2>' +
+        (subtitle ? '<p class="notice-subtitle">' + escapeHtml(subtitle) + '</p>' : '') +
         (contentHtml ? '<div class="notice-content">' + contentHtml + '</div>' : '') +
         qrHtml;
     }
@@ -99,13 +102,15 @@
 
   function renderList(rawList) {
     var list = (rawList || []).map(normalizeNoticeEntity).filter(Boolean);
+    _noticesCache = list;
+    _noticesLoaded = true;
     if (!list.length) {
-      listEl.innerHTML = '';
+      listEl.replaceChildren();
       emptyEl.style.display = 'block';
       return;
     }
     emptyEl.style.display = 'none';
-    listEl.innerHTML = '';
+    listEl.replaceChildren();
     list.forEach(function (item, idx) { listEl.appendChild(buildNoticeCard(item, idx)); });
   }
 
@@ -120,6 +125,10 @@
           .catch(function () { renderList([]); });
       });
   }
+
+  window.__mantravelRenderNotices = function () {
+    if (_noticesLoaded) renderList(_noticesCache);
+  };
 
   loadNotices();
 })();

@@ -4,18 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="noticesPageTitle">通知公告 - 漫旅世界·中国</title>
+  <meta name="description" content="漫旅世界·中国 ManTravel 通知公告 — 最新活动资讯与重要通知。" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/notice.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('mantravel_lang') || 'es';
+      document.documentElement.lang = { zh: 'zh-CN', en: 'en', es: 'es' }[lang] || lang;
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
 
   <!-- ===== 导航栏 ===== -->
   <header class="navbar scrolled" id="navbar">
     <div class="nav-inner">
       <a href="index.html" class="logo">
-        <span class="logo-icon">&#9772;</span>
+        <span class="logo-icon" aria-hidden="true">&#9772;</span>
         <span class="logo-text" data-i18n="logoText">漫旅世界·中国</span>
       </a>
       <nav class="nav-links" id="navLinks">
@@ -26,8 +37,8 @@
         <a href="index.html#contact" class="btn-nav" data-i18n="navContact">定制行程</a>
       </nav>
       <div class="lang-dropdown" id="langSwitcher">
-        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
-          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langOptions">
+          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.2"/>
             <ellipse cx="10" cy="10" rx="3.5" ry="8.5" stroke="currentColor" stroke-width="1.2"/>
             <line x1="1.5" y1="7" x2="18.5" y2="7" stroke="currentColor" stroke-width="1.2"/>
@@ -35,17 +46,19 @@
           </svg>
           <span id="langLabel">中文</span>
         </button>
-        <ul class="lang-options" id="langOptions" role="listbox">
-          <li class="lang-option active" data-lang="zh" role="option">中文</li>
-          <li class="lang-option" data-lang="en" role="option">English</li>
-          <li class="lang-option" data-lang="es" role="option">Español</li>
+        <ul class="lang-options" id="langOptions" role="listbox" aria-label="Language">
+          <li class="lang-option active" data-lang="zh" role="option" tabindex="-1" aria-selected="false">中文</li>
+          <li class="lang-option" data-lang="en" role="option" tabindex="-1" aria-selected="false">English</li>
+          <li class="lang-option" data-lang="es" role="option" tabindex="-1" aria-selected="true">Español</li>
         </ul>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu">
+      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- ===== 页面 Hero ===== -->
   <section class="notice-hero">
@@ -77,24 +90,21 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ===== 页脚 ===== -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="logo-icon">&#9772;</span>
+        <span class="logo-icon" aria-hidden="true">&#9772;</span>
         <span class="footer-logo-text" data-i18n="logoText">漫旅世界·中国</span>
         <p data-i18n-html="footerBrand">让每一次旅行<br>都成为生命中最美的故事</p>
       </div>
       <div class="footer-contact">
-        <h4 data-i18n="footerContactTitle">联系方式</h4>
+        <h3 data-i18n="footerContactTitle">联系方式</h3>
         <p>travel@mantravel.cn</p>
         <p>+86 138 0000 1234</p>
         <p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p>
-        <div class="footer-social">
-          <a href="#" aria-label="微信">微信</a>
-          <a href="#" aria-label="微博">微博</a>
-          <a href="#" aria-label="抖音">抖音</a>
-        </div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -102,7 +112,7 @@
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部" data-i18n-aria="backToTop">↑</button>
 
   <script src="js/i18n.js"></script>
   <script src="js/notices.js"></script>
@@ -113,24 +123,36 @@
       navbar.classList.toggle('scrolled', window.scrollY > 50);
     });
     // 移动端菜单
-    document.getElementById('navToggle').addEventListener('click', function () {
-      document.getElementById('navLinks').classList.toggle('open');
+    var navToggle = document.getElementById('navToggle');
+    var navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
     });
     // 回到顶部
     var btn = document.getElementById('backToTop');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     window.addEventListener('scroll', function () {
       btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     });
-    btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   </script>
   <script>
     // i18n for notices page
     (function () {
       var LANG_KEY = 'mantravel_lang';
-      var currentLang = localStorage.getItem(LANG_KEY) || 'zh';
+      var currentLang = localStorage.getItem(LANG_KEY) || 'es';
       var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
 
-      function applyTranslations(lang) {
+      function applyTranslations(lang, persist) {
         var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
         if (!t) return;
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -149,14 +171,16 @@
         var langMap = { zh: 'zh-CN', en: 'en', es: 'es' };
         document.documentElement.lang = langMap[lang] || lang;
         currentLang = lang;
-        localStorage.setItem(LANG_KEY, lang);
+        if (persist) localStorage.setItem(LANG_KEY, lang);
       }
 
       function updateLangUI(lang) {
         var label = document.getElementById('langLabel');
         if (label) label.textContent = LANG_LABELS[lang] || lang;
         document.querySelectorAll('.lang-option').forEach(function (opt) {
-          opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+          var active = opt.getAttribute('data-lang') === lang;
+          opt.classList.toggle('active', active);
+          opt.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         var btn = document.getElementById('langDropdownBtn');
         if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -164,9 +188,10 @@
         if (dropdown) dropdown.classList.remove('open');
       }
 
-      function setLang(lang) {
-        applyTranslations(lang);
+      function setLang(lang, persist) {
+        applyTranslations(lang, persist);
         updateLangUI(lang);
+        if (window.__mantravelRenderNotices) window.__mantravelRenderNotices();
       }
 
       var langBtn = document.getElementById('langDropdownBtn');
@@ -177,7 +202,7 @@
         langBtn.setAttribute('aria-expanded', String(expanded));
       });
       document.querySelectorAll('.lang-option').forEach(function (opt) {
-        opt.addEventListener('click', function () { setLang(opt.getAttribute('data-lang')); });
+        opt.addEventListener('click', function () { setLang(opt.getAttribute('data-lang'), true); });
       });
       document.addEventListener('click', function () {
         var sw = document.getElementById('langSwitcher');
@@ -187,5 +212,6 @@
       setLang(currentLang);
     })();
   </script>
+  <script src="js/lang-menu.js"></script>
 </body>
 </html>

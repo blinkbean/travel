@@ -3,8 +3,9 @@
    ================================================ */
 
 (function () {
-  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   'use strict';
+
+  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
 
   /* ---- 读取 URL 参数 ---- */
   function getParam(name) {
@@ -36,20 +37,34 @@
   navLinks.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     });
   });
   document.addEventListener('click', function (e) {
     if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     }
   });
+
+  /* ---- Back to top ---- */
+  var backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    window.addEventListener('scroll', function () {
+      backToTop.classList.toggle('visible', window.scrollY > 500);
+    }, { passive: true });
+    backToTop.addEventListener('click', function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
 
   /* ---- i18n ---- */
   var LANG_KEY = 'mantravel_lang';
   var currentLang = localStorage.getItem(LANG_KEY) || 'es';
   var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
 
-  function applyTranslations(lang) {
+  function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     if (!t) return;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -68,14 +83,16 @@
     var langMap = { zh: 'zh-CN', en: 'en', es: 'es' };
     document.documentElement.lang = langMap[lang] || lang;
     currentLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
+    if (persist) localStorage.setItem(LANG_KEY, lang);
   }
 
   function updateLangUI(lang) {
     var label = document.getElementById('langLabel');
     if (label) label.textContent = LANG_LABELS[lang] || lang;
     document.querySelectorAll('.lang-option').forEach(function (opt) {
-      opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      var active = opt.getAttribute('data-lang') === lang;
+      opt.classList.toggle('active', active);
+      opt.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     var btn = document.getElementById('langDropdownBtn');
     if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -103,7 +120,7 @@
     opt.addEventListener('click', function () {
       var lang = this.getAttribute('data-lang');
       if (lang) {
-        applyTranslations(lang);
+        applyTranslations(lang, true);
         updateLangUI(lang);
         renderDestDetail(lang);
       }
@@ -143,9 +160,10 @@
     var subtitle = _destData['subtitle_' + lang] || _destData.subtitle_zh || '';
     var imageUrl = _destData.image || '';
     var mdContent = _destData['content_' + lang] || _destData.content_zh || '';
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
 
     // 更新页面标题
-    document.title = name + ' — 漫旅世界·中国 ManTravel';
+    document.title = name + ' — ' + ((t && t.siteTitle) || 'ManTravel');
 
     // 更新 Hero 区域
     var heroName = document.getElementById('destHeroName');
@@ -155,10 +173,11 @@
     if (heroName) heroName.textContent = name;
     if (heroSubtitle) heroSubtitle.textContent = subtitle;
 
-    if (heroBg && imageUrl && /^https?:\/\//.test(imageUrl)) {
-      heroBg.style.backgroundImage = 'url("' + imageUrl + '")';
+    var heroImage = safeCssImage(apiImageUrl(imageUrl, BASE_URL));
+    if (heroBg && heroImage) {
+      heroBg.style.backgroundImage = heroImage;
     } else if (heroBg) {
-      heroBg.className = 'dest-detail-hero-bg dest-hero-bg-' + slug;
+      heroBg.className = 'dest-detail-hero-bg dest-hero-bg-' + safeClassName(slug);
     }
 
     // 渲染 Markdown 内容
@@ -170,11 +189,10 @@
 
     if (mdContent && mdContent.trim()) {
       if (body) {
-        // 使用 marked.js 渲染，开启安全模式
         var rendered = (typeof marked !== 'undefined')
           ? marked.parse(mdContent, { breaks: true })
-          : mdContent.replace(/\n/g, '<br>');
-        body.innerHTML = rendered;
+          : escapeHtml(mdContent).replace(/\n/g, '<br>');
+        setSafeHtml(body, rendered);
         body.style.display = 'block';
       }
       if (empty) empty.style.display = 'none';

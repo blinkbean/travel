@@ -3,8 +3,9 @@
    ================================================ */
 
 (function () {
-  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   'use strict';
+
+  var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
 
   var tourId = new URLSearchParams(window.location.search).get('id');
 
@@ -24,11 +25,15 @@
     navToggle.setAttribute('aria-expanded', navLinks.classList.contains('open'));
   });
   navLinks.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () { navLinks.classList.remove('open'); });
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
   });
   document.addEventListener('click', function (e) {
     if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
       navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -38,7 +43,8 @@
     backToTop.classList.toggle('visible', window.scrollY > 500);
   }, { passive: true });
   backToTop.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   });
 
   /* ---- i18n ---- */
@@ -46,12 +52,16 @@
   var currentLang = localStorage.getItem(LANG_KEY) || 'es';
   var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
 
-  function applyTranslations(lang) {
+  function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     if (!t) return;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
       if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-aria');
@@ -60,14 +70,17 @@
     var langMap = { zh: 'zh-CN', en: 'en', es: 'es' };
     document.documentElement.lang = langMap[lang] || lang;
     currentLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
+    if (persist) localStorage.setItem(LANG_KEY, lang);
+    if (!_tourData && t.siteTitle) document.title = t.siteTitle;
   }
 
   function updateLangUI(lang) {
     var label = document.getElementById('langLabel');
     if (label) label.textContent = LANG_LABELS[lang] || lang;
     document.querySelectorAll('.lang-option').forEach(function (opt) {
-      opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+      var active = opt.getAttribute('data-lang') === lang;
+      opt.classList.toggle('active', active);
+      opt.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     var btn = document.getElementById('langDropdownBtn');
     if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -94,10 +107,10 @@
   document.querySelectorAll('.lang-option').forEach(function (opt) {
     opt.addEventListener('click', function () {
       var lang = this.getAttribute('data-lang');
-      if (lang && _tourData) {
-        applyTranslations(lang);
+      if (lang) {
+        applyTranslations(lang, true);
         updateLangUI(lang);
-        renderTourDetail(lang);
+        if (_tourData) renderTourDetail(lang);
       }
     });
   });
@@ -131,50 +144,48 @@
     var detail = d['detail_' + lang] || d.detail_zh || '';
     var price = d.price ? '￥' + Number(d.price).toLocaleString() : '';
     var imageUrl = d.image || '';
-
-    document.title = title + ' — 漫旅世界·中国 ManTravel';
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
 
     /* ---- 背景 ---- */
     var bgStyle = '';
     var bgClass = '';
-    if (imageUrl && /^https?:\/\//.test(imageUrl)) {
-      bgStyle = 'style="background-image:url(\'' + imageUrl + '\')"';
+    var bgImage = safeCssImage(apiImageUrl(imageUrl, BASE_URL));
+    if (bgImage) {
+      bgStyle = 'style="background-image:' + escapeAttr(bgImage) + '"';
     } else {
-      bgClass = imageUrl || ('tour-img-default');
+      bgClass = safeClassName(imageUrl) || 'tour-img-default';
     }
 
     /* ---- badge ---- */
     var badgeHtml = '';
-    if (d.badge === 'popular') badgeHtml = '<span class="tour-detail-badge">最受欢迎</span>';
-    if (d.badge === 'new')     badgeHtml = '<span class="tour-detail-badge tour-detail-badge-new">新线路</span>';
+    if (d.badge === 'popular') badgeHtml = '<span class="tour-detail-badge">' + escapeHtml((t && t.tourBadgePopular) || 'Most Popular') + '</span>';
+    if (d.badge === 'new') badgeHtml = '<span class="tour-detail-badge tour-detail-badge-new">' + escapeHtml((t && t.tourBadgeNew) || 'New') + '</span>';
 
     /* ---- highlights ---- */
     var hlHtml = (Array.isArray(highlights) ? highlights : []).map(function (h) {
-      return '<li><span class="hl-dot"></span>' + h + '</li>';
+      return '<li><span class="hl-dot"></span>' + escapeHtml(h) + '</li>';
     }).join('');
 
     /* ---- price label ---- */
-    var priceLabel = lang === 'en' ? 'From' : lang === 'es' ? 'Desde' : '起价';
-    var perLabel   = lang === 'en' ? '/person' : lang === 'es' ? '/persona' : '/人';
-    var ctaLabel   = lang === 'en' ? 'Book This Tour' : lang === 'es' ? 'Reservar ahora' : '立即预订此线路';
-    var routeLabel = lang === 'en' ? 'Route' : lang === 'es' ? 'Ruta' : '路线';
-    var hlLabel    = lang === 'en' ? 'Highlights' : lang === 'es' ? 'Destacados' : '行程亮点';
+    var priceLabel = (t && t.priceFrom) || (lang === 'en' ? 'From' : lang === 'es' ? 'Desde' : '起价');
+    var perLabel = (t && t.pricePer) || (lang === 'en' ? '/person' : lang === 'es' ? '/persona' : '/人');
+    var ctaLabel = lang === 'en' ? 'Book This Tour' : lang === 'es' ? 'Reservar ahora' : '立即预订此线路';
+    var backLabel = (t && t.tourBack) || (lang === 'en' ? 'Back' : lang === 'es' ? 'Volver' : '返回');
+    var qrTip = (t && t.qrTip) || (lang === 'en' ? 'Scan to contact customer service on WhatsApp' : lang === 'es' ? 'Escanea para contactar al servicio al cliente por WhatsApp' : '扫码添加 WhatsApp，直接联系客服');
+    var supportLabel = (t && t.contactSupport) || (lang === 'en' ? 'Contact support' : lang === 'es' ? 'Contactar con soporte' : '联系客服');
+    var closeLabel = (t && t.closeDialog) || (lang === 'en' ? 'Close' : lang === 'es' ? 'Cerrar' : '关闭');
 
     var html =
       /* Hero */
       '<section class="tour-detail-hero">' +
-        '<div class="tour-detail-hero-bg ' + bgClass + '" ' + bgStyle + '></div>' +
+        '<div class="tour-detail-hero-bg ' + escapeAttr(bgClass) + '" ' + bgStyle + '></div>' +
         '<div class="tour-detail-hero-overlay"></div>' +
         '<div class="tour-detail-hero-content">' +
-          // '<div class="tour-detail-meta-row">' +
-          //   badgeHtml +
-          //   '<span class="tour-detail-duration-tag">' + duration + '</span>' +
-          // '</div>' +
           '<h1 class="tour-detail-title" style="display: flex; align-items: center;">' +
-            '<a href="javascript:void(0)" onclick="window.history.back()" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background-color: rgba(255,255,255,0.2); margin-right: 16px; cursor: pointer;">' +
-              '<svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</a>' +
-            title +
+            '<button type="button" id="tourBackBtn" class="tour-detail-back" aria-label="' + escapeAttr(backLabel) + '" style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; border: none; background-color: rgba(255,255,255,0.2); color: inherit; margin-right: 16px; cursor: pointer;">' +
+              '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</button>' +
+            escapeHtml(title) +
           '</h1>' +
         '</div>' +
       '</section>' +
@@ -184,35 +195,31 @@
 
         /* Left: main content */
         '<div class="tour-detail-main">' +
-          '<p class="tour-detail-desc">' + desc + '</p>' +
-          // '<div class="tour-detail-highlights">' +
-          //   '<h3 class="tour-detail-section-title">' + hlLabel + '</h3>' +
-          //   '<ul class="tour-hl-list">' + hlHtml + '</ul>' +
-          // '</div>' +
-          (detail ? '<div class="tour-detail-markdown">' + (typeof marked !== 'undefined' ? marked.parse(detail) : detail) + '</div>' : '') +
+          '<p class="tour-detail-desc">' + escapeHtml(desc) + '</p>' +
+          (detail ? '<div class="tour-detail-markdown" id="tourDetailMarkdown"></div>' : '') +
         '</div>' +
 
         /* Right: sidebar */
         '<aside class="tour-detail-sidebar" id="tourSidebar">' +
           '<div class="tour-sidebar-card">' +
-            '<button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="关闭">✕</button>' +
+            '<button class="sidebar-close-btn" id="sidebarCloseBtn" type="button" aria-label="' + escapeAttr(closeLabel) + '">✕</button>' +
             '<div class="tour-sidebar-qr">' +
-              '<img src="images/app.png" alt="扫码联系客服" class="tour-sidebar-qr-img" />' +
-              '<p class="tour-sidebar-qr-tip">' + (lang === 'en' ? 'Scan to contact customer service' : lang === 'es' ? 'Escanear para contactar al servicio al cliente' : '扫码添加微信，直接联系客服') + '</p>' +
+              '<img src="images/app.webp" alt="' + escapeAttr(qrTip) + '" class="tour-sidebar-qr-img" width="340" height="340" loading="lazy" decoding="async" />' +
+              '<p class="tour-sidebar-qr-tip">' + escapeHtml(qrTip) + '</p>' +
             '</div>' +
           '</div>' +
         '</aside>' +
-        '<button class="sidebar-fab" id="sidebarFab" aria-label="联系客服">💬</button>' +
+        '<button class="sidebar-fab" id="sidebarFab" type="button" aria-label="' + escapeAttr(supportLabel) + '">💬</button>' +
 
       '</div>' +
 
       /* CTA footer */
       '<section class="dest-detail-cta">' +
         '<div class="container dest-detail-cta-inner">' +
-          '<h2 class="dest-detail-cta-title">' + (lang === 'en' ? 'Ready to explore China?' : lang === 'es' ? '¿Listo para explorar China?' : '准备好踏上旅途了吗？') + '</h2>' +
-          '<p class="dest-detail-cta-desc">' + (lang === 'en' ? 'Tell us your travel dream and we\'ll create a tailor-made itinerary for you.' : lang === 'es' ? 'Cuéntanos tu sueño de viaje y crearemos un itinerario a medida.' : '告诉我们您的旅行梦想，我们将在 24 小时内为您量身定制专属行程') + '</p>' +
-          '</br>' +
-          '<a href="index.html#contact" class="btn btn-primary">' + (lang === 'en' ? 'Customize My Trip' : lang === 'es' ? 'Personalizar mi viaje' : '立即定制行程') + '</a>' +
+          '<h2 class="dest-detail-cta-title">' + escapeHtml(lang === 'en' ? 'Ready to explore China?' : lang === 'es' ? '¿Listo para explorar China?' : '准备好踏上旅途了吗？') + '</h2>' +
+          '<p class="dest-detail-cta-desc">' + escapeHtml(lang === 'en' ? 'Tell us your travel dream and we\'ll create a tailor-made itinerary for you.' : lang === 'es' ? 'Cuéntanos tu sueño de viaje y crearemos un itinerario a medida.' : '告诉我们您的旅行梦想，我们将在 24 小时内为您量身定制专属行程') + '</p>' +
+          '<br>' +
+          '<a href="index.html#contact" class="btn btn-primary">' + escapeHtml(ctaLabel) + '</a>' +
         '</div>' +
       '</section>' +
 
@@ -220,7 +227,7 @@
       '<footer class="footer">' +
         '<div class="container footer-inner">' +
           '<div class="footer-brand">' +
-            '<span class="logo-icon">&#9772;</span>' +
+            '<span class="logo-icon" aria-hidden="true">&#9772;</span>' +
             '<span class="footer-logo-text" data-i18n="logoText">漫旅世界·中国</span>' +
             '<p data-i18n-html="footerBrand">让每一次旅行<br>都成为生命中最美的故事</p>' +
           '</div>' +
@@ -229,11 +236,6 @@
             '<p>travel@mantravel.cn</p>' +
             '<p>+86 138 0000 1234</p>' +
             '<p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p>' +
-            '<div class="footer-social">' +
-              '<a href="#" aria-label="微信">微信</a>' +
-              '<a href="#" aria-label="微博">微博</a>' +
-              '<a href="#" aria-label="抖音">抖音</a>' +
-            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
@@ -245,7 +247,29 @@
     container.innerHTML = html;
     container.style.display = 'block';
 
+    // Fill the Markdown block through the sanitizer, not raw innerHTML.
+    var mdEl = document.getElementById('tourDetailMarkdown');
+    if (mdEl && detail) {
+      var rendered = (typeof marked !== 'undefined') ? marked.parse(detail) : escapeHtml(detail).replace(/\n/g, '<br>');
+      setSafeHtml(mdEl, rendered);
+    }
+
+    // Translate the freshly injected footer/sidebar strings.
+    applyTranslations(lang);
+    document.title = title + ' — ' + ((t && t.siteTitle) || 'ManTravel');
+
     document.getElementById('tourLoading').style.display = 'none';
+
+    var backBtn = document.getElementById('tourBackBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'index.html#tours';
+        }
+      });
+    }
 
     /* ---- 手机端 sidebar 浮窗交互 ---- */
     var sidebar = document.getElementById('tourSidebar');

@@ -63,10 +63,14 @@
   var navToggle = document.getElementById('navToggle');
   var navLinks  = document.getElementById('navLinks');
   navToggle.addEventListener('click', function () {
-    navLinks.classList.toggle('open');
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
   });
   document.addEventListener('click', function (e) {
-    if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) navLinks.classList.remove('open');
+    if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
   });
 
   /* ---- i18n ---- */
@@ -76,7 +80,12 @@
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     if (!t) return;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      if (t[el.getAttribute('data-i18n')]) el.textContent = t[el.getAttribute('data-i18n')];
+      var key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
     });
     if (t.siteTitle) document.title = t.siteTitle;
     document.documentElement.lang = { zh: 'zh-CN', en: 'en', es: 'es' }[lang] || lang;
@@ -87,7 +96,9 @@
     localStorage.setItem(LANG_KEY, lang);
     document.getElementById('langLabel').textContent = LANG_LABELS[lang] || lang;
     document.querySelectorAll('.lang-option').forEach(function (o) {
-      o.classList.toggle('active', o.getAttribute('data-lang') === lang);
+      var active = o.getAttribute('data-lang') === lang;
+      o.classList.toggle('active', active);
+      o.setAttribute('aria-selected', active ? 'true' : 'false');
     });
     applyTranslations(lang);
     renderPage();
@@ -115,11 +126,13 @@
     var sub  = city.sub[currentLang] || city.sub.zh;
 
     // Hero
-    document.getElementById('cityHero').style.backgroundImage = 'url(' + city.img + ')';
+    var heroImage = safeCssImage(city.img);
+    document.getElementById('cityHero').style.backgroundImage = heroImage;
     document.getElementById('cityName').textContent = name;
     document.getElementById('citySub').textContent  = sub;
     var bc = document.getElementById('breadcrumbCity'); if (bc) bc.textContent = name;
-    document.title = name + ' · 漫旅世界·中国';
+    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
+    document.title = name + ' · ' + ((t && t.siteTitle) || 'ManTravel');
 
     // Tours
     var tours = TOURS_DATA[slug] || [];
@@ -135,7 +148,7 @@
     if (tags.length <= 2) { container.style.display = 'none'; return; }
     container.innerHTML = tags.map(function (tag) {
       var label = (labels[tag] && labels[tag][currentLang]) || tag;
-      return '<button class="city-filter-btn' + (tag === activeTag ? ' active' : '') + '" data-tag="' + tag + '">' + label + '</button>';
+      return '<button class="city-filter-btn' + (tag === activeTag ? ' active' : '') + '" data-tag="' + escapeAttr(tag) + '">' + escapeHtml(label) + '</button>';
     }).join('');
     container.querySelectorAll('.city-filter-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -153,7 +166,7 @@
     var grid  = document.getElementById('cityToursGrid');
     var empty = document.getElementById('cityEmpty');
     if (!filtered.length) {
-      grid.innerHTML = '';
+      grid.replaceChildren();
       empty.style.display = '';
       return;
     }
@@ -165,19 +178,20 @@
       var title = tour.title[currentLang] || tour.title.zh;
       var route = tour.route[currentLang] || tour.route.zh;
       var desc  = tour.desc[currentLang]  || tour.desc.zh;
-      var badge = tour.badge ? '<span class="city-tour-badge">' + tour.badge + '</span>' : '';
-      var highlights = tour.highlights.map(function (h) { return '<span>' + h + '</span>'; }).join('');
+      var badge = tour.badge ? '<span class="city-tour-badge">' + escapeHtml(tour.badge) + '</span>' : '';
+      var highlights = tour.highlights.map(function (h) { return '<span>' + escapeHtml(h) + '</span>'; }).join('');
+      var img = safeCssImage(tour.image || (CITY_DATA[slug] ? CITY_DATA[slug].img : ''));
       return '<div class="city-tour-card">' +
-        '<div class="city-tour-img" style="background-image:url(' + (tour.image || (CITY_DATA[slug] ? CITY_DATA[slug].img : '')) + ')">' + badge + '</div>' +
+        '<div class="city-tour-img"' + (img ? ' style="background-image:' + escapeAttr(img) + '"' : '') + '>' + badge + '</div>' +
         '<div class="city-tour-body">' +
-          '<div class="city-tour-meta"><span>🗓 ' + tour.days + ({ zh: '天', en: ' days', es: ' días' }[currentLang] || '天') + '</span></div>' +
-          '<div class="city-tour-title">' + title + '</div>' +
-          // '<div class="city-tour-route">' + route + '</div>' +
-          '<div class="city-tour-desc">' + desc + '</div>' +
+          '<div class="city-tour-meta"><span>🗓 ' + escapeHtml(String(tour.days)) + escapeHtml({ zh: '天', en: ' days', es: ' días' }[currentLang] || '天') + '</span></div>' +
+          '<div class="city-tour-title">' + escapeHtml(title) + '</div>' +
+          // '<div class="city-tour-route">' + escapeHtml(route) + '</div>' +
+          '<div class="city-tour-desc">' + escapeHtml(desc) + '</div>' +
           // '<div class="city-tour-highlights">' + highlights + '</div>' +
           '<div class="city-tour-footer">' +
-            '<div class="city-tour-price"><span class="from">' + priceLabel + '</span> <span class="amount">¥' + tour.price.toLocaleString() + '</span><span class="per">' + perLabel + '</span></div>' +
-            '<a href="tour.html?id=' + tour.id + '" class="btn btn-sm">' + detailLabel + '</a>' +
+            '<div class="city-tour-price"><span class="from">' + escapeHtml(priceLabel) + '</span> <span class="amount">¥' + escapeHtml(Number(tour.price || 0).toLocaleString()) + '</span><span class="per">' + escapeHtml(perLabel) + '</span></div>' +
+            '<a href="tour.html?id=' + encodeURIComponent(tour.id) + '" class="btn btn-sm">' + escapeHtml(detailLabel) + '</a>' +
           '</div>' +
         '</div>' +
       '</div>';

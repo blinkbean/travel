@@ -4,18 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="siteTitle">漫旅世界·中国 · ManTravel</title>
+  <meta name="description" content="漫旅世界·中国 ManTravel — 为中国入境旅行者提供定制线路、双语导游与私人司机服务。Beijing, Xi'an, Guilin, Tibet and more." />
+  <meta property="og:title" content="ManTravel · Discover China" />
+  <meta property="og:description" content="Tailor-made China tours with bilingual guides, private drivers and 24/7 support." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="images/beijing.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/beijing-960.webp" media="(max-width: 768px)" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" /></noscript>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('mantravel_lang') || 'es';
+      document.documentElement.lang = { zh: 'zh-CN', en: 'en', es: 'es' }[lang] || lang;
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
 
   <!-- ===== 导航栏 ===== -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
-      <a href="#" class="logo">
-        <span class="logo-icon">&#9772;</span>
+      <a href="#top" class="logo">
+        <span class="logo-icon" aria-hidden="true">&#9772;</span>
         <span class="logo-text" data-i18n="logoText">漫旅世界·中国</span>
       </a>
       <nav class="nav-links" id="navLinks">
@@ -26,8 +41,8 @@
         <a href="#contact" class="btn-nav" data-i18n="navContact">定制行程</a>
       </nav>
       <div class="lang-dropdown" id="langSwitcher">
-        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
-          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langOptions">
+          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>
             <ellipse cx="10" cy="10" rx="3.5" ry="8.5" stroke="currentColor" stroke-width="1.4"/>
             <line x1="1.5" y1="7" x2="18.5" y2="7" stroke="currentColor" stroke-width="1.4"/>
@@ -38,17 +53,19 @@
             <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <ul class="lang-options" id="langOptions" role="listbox">
-          <li class="lang-option active" data-lang="zh" role="option">中文</li>
-          <li class="lang-option" data-lang="en" role="option">English</li>
-          <li class="lang-option" data-lang="es" role="option">Español</li>
+        <ul class="lang-options" id="langOptions" role="listbox" aria-label="Language">
+          <li class="lang-option active" data-lang="zh" role="option" tabindex="-1" aria-selected="false">中文</li>
+          <li class="lang-option" data-lang="en" role="option" tabindex="-1" aria-selected="false">English</li>
+          <li class="lang-option" data-lang="es" role="option" tabindex="-1" aria-selected="true">Español</li>
         </ul>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu">
+      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- ===== Hero 区域 ===== -->
   <section class="hero">
@@ -73,6 +90,7 @@
       <span data-i18n="heroScrollHint">向下滚动</span>
       <div class="scroll-arrow"></div>
     </div>
+    <button class="hero-pause" id="heroPause" type="button" aria-label="暂停轮播" data-i18n-aria="pauseSlideshow">❚❚</button>
   </section>
 
   <!-- ===== 数据亮点 ===== -->
@@ -127,7 +145,7 @@
         <p class="section-desc" data-i18n="toursDesc">每条线路经过精心设计，融合经典景点与深度文化体验</p>
       </div>
       <div class="tours-grid" id="toursGrid">
-        <--pretty 内容由 JS 动态加载 -->
+        <!-- 内容由 JS 动态加载 -->
         <div class="tour-skeleton"></div>
         <div class="tour-skeleton"></div>
         <div class="tour-skeleton"></div>
@@ -217,8 +235,8 @@
           </a>
         </div> -->
         <div class="contact-qr">
-          <img src="images/app.png" alt="扫码联系客服" class="contact-qr-img" />
-          <p class="contact-qr-tip">扫码添加微信，直接联系客服</p>
+          <img src="images/app.webp" alt="WhatsApp 客服二维码" class="contact-qr-img" width="340" height="340" loading="lazy" decoding="async" />
+          <p class="contact-qr-tip">扫码添加 WhatsApp，直接联系客服</p>
         </div>
       </div>
       <form class="contact-form" id="contactForm">
@@ -226,16 +244,16 @@
         <div class="form-row">
           <div class="form-group">
             <label for="name" data-i18n="labelName">您的姓名 *</label>
-            <input type="text" id="name" name="name" data-i18n-placeholder="placeholderName" placeholder="请输入姓名" required />
+            <input type="text" id="name" name="name" autocomplete="name" data-i18n-placeholder="placeholderName" placeholder="请输入姓名" required />
           </div>
           <div class="form-group">
             <label for="phone" data-i18n="labelPhone">联系电话 *</label>
-            <input type="tel" id="phone" name="phone" data-i18n-placeholder="placeholderPhone" placeholder="请输入手机号" required />
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" data-i18n-placeholder="placeholderPhone" placeholder="请输入手机号" required />
           </div>
         </div>
         <div class="form-group">
           <label for="email" data-i18n="labelEmail">电子邮件</label>
-          <input type="email" id="email" name="email" data-i18n-placeholder="placeholderEmail" placeholder="请输入邮箱地址" />
+          <input type="email" id="email" name="email" autocomplete="email" data-i18n-placeholder="placeholderEmail" placeholder="请输入邮箱地址" />
         </div>
         <div class="form-row">
           <div class="form-group">
@@ -268,6 +286,7 @@
           <label for="message" data-i18n="labelMsg">旅行想法或特殊需求</label>
           <textarea id="message" name="message" rows="4" data-i18n-placeholder="placeholderMsg" placeholder="告诉我们您的旅行时间、预算范围、特殊偏好或任何问题…"></textarea>
         </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary btn-full" data-i18n="submitBtn">提交咨询 →</button>
         <p class="form-note" data-i18n="formNote">* 我们将在 24 小时内通过电话或邮件与您联系</p>
       </form>
@@ -303,24 +322,28 @@
         </div>
       </div>
       <div class="reviews-nav">
-        <button class="rev-btn" id="revPrev">&#8592;</button>
+        <button class="rev-btn" id="revPrev" type="button" aria-label="上一条评价" data-i18n-aria="prevReview">&#8592;</button>
         <div class="rev-dots" id="revDots"></div>
-        <button class="rev-btn" id="revNext">&#8594;</button>
+        <button class="rev-btn" id="revNext" type="button" aria-label="下一条评价" data-i18n-aria="nextReview">&#8594;</button>
+        <button class="rev-btn rev-pause" id="revPause" type="button" aria-label="暂停轮播">❚❚</button>
       </div>
+      <p class="visually-hidden" id="revStatus" role="status" aria-live="polite"></p>
     </div>
   </section>
 
+  </main>
+
   <!-- 评论浮窗 -->
-  <div class="review-modal-overlay" id="reviewModalOverlay">
-    <div class="review-modal" id="reviewModal">
-      <div class="review-stars" id="reviewModalStars"></div>
-      <p class="review-text" id="reviewModalText"></p>
-      <div class="review-author">
-        <div class="review-avatar" id="reviewModalAvatar"></div>
-        <div><strong id="reviewModalName"></strong><span id="reviewModalTour"></span></div>
-      </div>
+  <dialog class="review-modal" id="reviewModal" aria-labelledby="reviewModalTitle" closedby="any">
+    <button class="review-modal-close" id="reviewModalClose" type="button" aria-label="关闭" data-i18n-aria="closeDialog">✕</button>
+    <h2 class="visually-hidden" id="reviewModalTitle" data-i18n="reviewDialog">旅客评价详情</h2>
+    <div class="review-stars" id="reviewModalStars" aria-hidden="true"></div>
+    <p class="review-text" id="reviewModalText"></p>
+    <div class="review-author">
+      <div class="review-avatar" id="reviewModalAvatar" aria-hidden="true"></div>
+      <div><strong id="reviewModalName"></strong><span id="reviewModalTour"></span></div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ===== 页脚 ===== -->
   <footer class="footer">
@@ -351,12 +374,12 @@
         <h4 data-i18n="footerContactTitle">联系方式</h4>
         <p>travel@mantravel.cn</p>
         <p>+86 138 0000 1234</p>
-        <p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p>
-        <div class="footer-social">
+        <!-- <p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p> -->
+        <!-- <div class="footer-social">
           <a href="#" aria-label="微信">微信</a>
           <a href="#" aria-label="微博">微博</a>
           <a href="#" aria-label="抖音">抖音</a>
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="footer-bottom">
@@ -365,11 +388,11 @@
   </footer>
 
   <!-- 回到顶部 -->
-  <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部" data-i18n-aria="backToTop">↑</button>
 
   <!-- 通知浮窗缩小按钮 -->
-  <button class="notif-fab" id="notifFab" aria-label="查看通知">
-    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+  <button class="notif-fab" id="notifFab" aria-label="查看通知" data-i18n-aria="viewNotices">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
   </button>
 
   <!-- 手机遮罩 -->
@@ -377,7 +400,7 @@
 
   <!-- 通知浮窗 -->
   <div class="notif-widget" id="notifWidget">
-    <button class="notif-close" id="notifClose" aria-label="缩小">－</button>
+    <button class="notif-close" id="notifClose" aria-label="缩小" data-i18n-aria="minimize">－</button>
     <div class="notif-header" data-i18n="notifHeader">📢 最新通知</div>
     <div class="notif-body">
       <!-- 加载状态 -->
@@ -396,5 +419,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/lang-menu.js"></script>
 </body>
 </html>

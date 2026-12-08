@@ -4,18 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>城市线路 · 漫旅世界·中国</title>
+  <meta name="description" content="漫旅世界·中国 ManTravel 城市线路 — 北京、上海、桂林、成都、张家界、拉萨、西安精选线路。" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/city.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('mantravel_lang') || 'es';
+      document.documentElement.lang = { zh: 'zh-CN', en: 'en', es: 'es' }[lang] || lang;
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
 
   <!-- ===== 导航栏 ===== -->
   <header class="navbar scrolled" id="navbar">
     <div class="nav-inner">
       <a href="index.html" class="logo">
-        <span class="logo-icon">&#9772;</span>
+        <span class="logo-icon" aria-hidden="true">&#9772;</span>
         <span class="logo-text" data-i18n="logoText">漫旅世界·中国</span>
       </a>
       <nav class="nav-links" id="navLinks">
@@ -26,8 +37,8 @@
         <a href="index.html#contact" class="btn-nav" data-i18n="navContact">定制行程</a>
       </nav>
       <div class="lang-dropdown" id="langSwitcher">
-        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
-          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langOptions">
+          <svg class="lang-globe-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>
             <ellipse cx="10" cy="10" rx="3.5" ry="8.5" stroke="currentColor" stroke-width="1.4"/>
             <line x1="1.5" y1="7" x2="18.5" y2="7" stroke="currentColor" stroke-width="1.4"/>
@@ -38,17 +49,19 @@
             <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <ul class="lang-options" id="langOptions" role="listbox">
-          <li class="lang-option active" data-lang="zh" role="option">中文</li>
-          <li class="lang-option" data-lang="en" role="option">English</li>
-          <li class="lang-option" data-lang="es" role="option">Español</li>
+        <ul class="lang-options" id="langOptions" role="listbox" aria-label="Language">
+          <li class="lang-option active" data-lang="zh" role="option" tabindex="-1" aria-selected="false">中文</li>
+          <li class="lang-option" data-lang="en" role="option" tabindex="-1" aria-selected="false">English</li>
+          <li class="lang-option" data-lang="es" role="option" tabindex="-1" aria-selected="true">Español</li>
         </ul>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+
+  <main id="main-content" tabindex="-1">
 
   <!-- ===== 城市 Hero ===== -->
   <section class="city-hero" id="cityHero">
@@ -103,6 +116,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ===== Footer ===== -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -116,5 +131,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/city.js"></script>
+  <script src="js/lang-menu.js"></script>
 </body>
 </html>

@@ -115,7 +115,8 @@
   font-size: .82rem;
   color: var(--gray);
 }
-.notice-card h3 {
+.notice-card h3,
+.notice-card h2 {
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 700;
