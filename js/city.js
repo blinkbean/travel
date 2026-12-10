@@ -174,17 +174,19 @@
     var priceLabel = { zh: '起价', en: 'From', es: 'Desde' }[currentLang] || '起价';
     var perLabel   = { zh: '/人', en: '/pax', es: '/pax' }[currentLang] || '/人';
     var detailLabel = { zh: '了解详情', en: 'View Details', es: 'Ver Detalles' }[currentLang] || '了解详情';
+    var durationUnit = { zh: '天', en: ' days', es: ' días' }[currentLang] || '天';
     grid.innerHTML = filtered.map(function (tour) {
       var title = tour.title[currentLang] || tour.title.zh;
       var route = tour.route[currentLang] || tour.route.zh;
       var desc  = tour.desc[currentLang]  || tour.desc.zh;
+      var durationText = (tour.duration && tour.duration[currentLang]) || (String(tour.days) + durationUnit);
       var badge = tour.badge ? '<span class="city-tour-badge">' + escapeHtml(tour.badge) + '</span>' : '';
-      var highlights = tour.highlights.map(function (h) { return '<span>' + escapeHtml(h) + '</span>'; }).join('');
+      var highlights = (tour.highlights || []).map(function (h) { return '<span>' + escapeHtml(h) + '</span>'; }).join('');
       var img = safeCssImage(tour.image || (CITY_DATA[slug] ? CITY_DATA[slug].img : ''));
       return '<div class="city-tour-card">' +
         '<div class="city-tour-img"' + (img ? ' style="background-image:' + escapeAttr(img) + '"' : '') + '>' + badge + '</div>' +
         '<div class="city-tour-body">' +
-          '<div class="city-tour-meta"><span>🗓 ' + escapeHtml(String(tour.days)) + escapeHtml({ zh: '天', en: ' days', es: ' días' }[currentLang] || '天') + '</span></div>' +
+          '<div class="city-tour-meta"><span>🗓 ' + escapeHtml(durationText) + '</span></div>' +
           '<div class="city-tour-title">' + escapeHtml(title) + '</div>' +
           // '<div class="city-tour-route">' + escapeHtml(route) + '</div>' +
           '<div class="city-tour-desc">' + escapeHtml(desc) + '</div>' +
@@ -198,30 +200,52 @@
     }).join('');
   }
 
-  /* ---- 尝试从 API 加载线路 ---- */
+  /* ---- 尝试从 API 加载线路（三种 locale 一次拉取，合并成多语言对象） ---- */
   function loadFromAPI() {
-    fetch(BASE_URL + '/api/tours?filters[destinations][dest_value][$eq]=' + encodeURIComponent(slug) + '&sort=sort_order:asc&pagination[limit]=20')
-      .then(function (r) { return r.json(); })
-      .then(function (json) {
-        if (json.data && json.data.length) {
-          TOURS_DATA[slug] = json.data.map(function (item) {
-            return {
-              id: item.documentId || item.id,
-              days: item.days || 7,
+    var langs = ['zh', 'en', 'es'];
+    Promise.all(langs.map(function (lang) {
+      return fetch(localizedApiUrl(BASE_URL + '/api/tours?filters[destinations][dest_value][$eq]=' + encodeURIComponent(slug) + '&sort=sort_order:asc&pagination[limit]=20', lang))
+        .then(function (r) { return r.json(); })
+        .then(function (json) { return { lang: lang, data: json.data || [] }; })
+        .catch(function () { return { lang: lang, data: [] }; });
+    })).then(function (results) {
+      var byId = {};
+      results.forEach(function (result) {
+        result.data.forEach(function (item) {
+          var id = item.documentId || item.id;
+          var tour = byId[id];
+          if (!tour) {
+            tour = byId[id] = {
+              id: id,
+              days: 7,
               badge: item.badge || '',
-              title: { zh: item.title_zh || '', en: item.title_en || '', es: item.title_es || '' },
-              route: { zh: item.route_zh || '', en: item.route_en || '', es: item.route_es || '' },
-              desc:  { zh: item.description_zh || '', en: item.description_en || '', es: item.description_es || '' },
-              highlights: item.highlights_zh || item.highlights || [],
+              title: {},
+              route: {},
+              desc: {},
+              duration: {},
+              highlights: [],
               price: item.price || 0,
               image: item.image || '',
               tag: item.tag || ''
             };
-          });
-          renderPage();
-        }
-      })
-      .catch(function () { /* 使用静态数据 */ });
+          }
+          tour.title[result.lang] = pickLocalized(item, 'title', result.lang);
+          tour.route[result.lang] = pickLocalized(item, 'route', result.lang);
+          tour.desc[result.lang] = pickLocalized(item, 'description', result.lang);
+          tour.duration[result.lang] = pickLocalized(item, 'duration', result.lang);
+          tour.highlights = pickLocalizedArray(item, 'highlights', result.lang);
+          tour.badge = item.badge || '';
+          tour.price = item.price || tour.price;
+          tour.image = item.image || tour.image;
+          tour.tag = item.tag || '';
+        });
+      });
+      var merged = Object.keys(byId).map(function (key) { return byId[key]; });
+      if (merged.length) {
+        TOURS_DATA[slug] = merged;
+        renderPage();
+      }
+    });
   }
 
   /* ---- 初始化 ---- */

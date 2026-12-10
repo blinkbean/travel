@@ -130,36 +130,42 @@
   updateLangUI(currentLang);
 
   /* ---- 加载目的地详情 ---- */
-  var _destData = null;
+  var _destVersions = null;
 
   function loadDestDetail() {
     if (!slug) {
       showError();
       return;
     }
-    fetch(BASE_URL + '/api/destinations?filters[dest_value][$eq]=' + encodeURIComponent(slug) + '&pagination[limit]=1')
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        var items = json.data || [];
-        if (items.length === 0) {
-          showError();
-          return;
-        }
-        _destData = items[0];
-        renderDestDetail(currentLang);
-      })
-      .catch(function () {
-        showError();
+    var langs = ['zh', 'en', 'es'];
+    Promise.all(langs.map(function (lang) {
+      return fetch(localizedApiUrl(BASE_URL + '/api/destinations?filters[dest_value][$eq]=' + encodeURIComponent(slug) + '&pagination[limit]=1', lang))
+        .then(function (res) { return res.json(); })
+        .then(function (json) { return { lang: lang, data: (json.data && json.data[0]) || null }; })
+        .catch(function () { return { lang: lang, data: null }; });
+    })).then(function (results) {
+      var versions = {};
+      results.forEach(function (result) {
+        if (result.data) versions[result.lang] = result.data;
       });
+      if (!versions.zh && !versions.en && !versions.es) {
+        showError();
+        return;
+      }
+      _destVersions = versions;
+      renderDestDetail(currentLang);
+    });
   }
 
   function renderDestDetail(lang) {
-    if (!_destData) return;
+    if (!_destVersions) return;
 
-    var name = _destData['name_' + lang] || _destData.name_zh || '';
-    var subtitle = _destData['subtitle_' + lang] || _destData.subtitle_zh || '';
-    var imageUrl = _destData.image || '';
-    var mdContent = _destData['content_' + lang] || _destData.content_zh || '';
+    var d = _destVersions[lang] || _destVersions.zh || _destVersions.en || _destVersions.es;
+    if (!d) return;
+    var name = pickLocalized(d, 'name', lang);
+    var subtitle = pickLocalized(d, 'subtitle', lang);
+    var imageUrl = d.image || '';
+    var mdContent = pickLocalized(d, 'content', lang);
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
 
     // 更新页面标题

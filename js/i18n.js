@@ -691,3 +691,36 @@ function sanitizeHtmlFallback(html) {
   Array.prototype.slice.call(doc.body.childNodes).forEach(clean);
   return doc.body.innerHTML;
 }
+
+/* ================================================
+   Strapi i18n helpers
+   The app language codes are zh/en/es; Strapi uses zh-Hans/en/es.
+   New API responses contain localized fields (title/name/text/...).
+   Keep a fallback to the legacy _zh/_en/_es fields for staged rollout.
+   ================================================ */
+var STRAPI_LOCALE_MAP = { zh: 'zh-Hans', en: 'en', es: 'es' };
+
+function strapiLocale(lang) {
+  return STRAPI_LOCALE_MAP[lang] || lang;
+}
+
+function pickLocalized(item, field, lang) {
+  if (!item) return '';
+  var value = item[field];
+  if (value !== undefined && value !== null && value !== '') return value;
+  var suffix = lang === 'zh' ? 'zh' : lang;
+  return item[field + '_' + suffix] || item[field + '_zh'] || '';
+}
+
+function pickLocalizedArray(item, field, lang) {
+  if (!item) return [];
+  if (Array.isArray(item[field]) && item[field].length) return item[field];
+  var suffix = lang === 'zh' ? 'zh' : lang;
+  var value = item[field + '_' + suffix] || item[field + '_zh'];
+  return Array.isArray(value) ? value : [];
+}
+
+function localizedApiUrl(path, lang) {
+  var sep = path.indexOf('?') === -1 ? '?' : '&';
+  return path + sep + 'locale=' + encodeURIComponent(strapiLocale(lang));
+}

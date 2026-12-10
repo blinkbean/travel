@@ -4,8 +4,8 @@
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   var listEl = document.getElementById('noticeList');
   var emptyEl = document.getElementById('noticeEmpty');
-  var _noticesCache = [];
-  var _noticesLoaded = false;
+  var _noticesCache = {};
+  var _noticesLoaded = {};
 
   function normalizeNoticeEntity(item) {
     if (!item) return null;
@@ -48,17 +48,16 @@
     return url || null;
   }
 
-  function buildNoticeCard(notice, idx) {
+  function buildNoticeCard(notice, idx, lang) {
     var card = document.createElement('article');
     card.className = 'notice-card';
 
-    var lang = localStorage.getItem('mantravel_lang') || 'es';
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     var fallback = (t && t.noticesFallbackTitle) || '通知';
-    var title = notice.title || (fallback + ' #' + (idx + 1));
-    var subtitle = notice.subtitle || '';
+    var title = pickLocalized(notice, 'title', lang) || (fallback + ' #' + (idx + 1));
+    var subtitle = pickLocalized(notice, 'subtitle', lang);
     var time = formatTime(notice.time || notice.publishedAt || notice.createdAt);
-    var contentHtml = renderMarkdown(notice.content || '');
+    var contentHtml = renderMarkdown(pickLocalized(notice, 'content', lang));
     var mainImg = imgUrl(notice.img);
     var qrImg = imgUrl(notice.qr_img);
     var qrAlt = (t && t.noticesQrTip) || 'Scan to join the group';
@@ -100,10 +99,10 @@
     return card;
   }
 
-  function renderList(rawList) {
+  function renderList(rawList, lang) {
     var list = (rawList || []).map(normalizeNoticeEntity).filter(Boolean);
-    _noticesCache = list;
-    _noticesLoaded = true;
+    _noticesCache[lang] = list;
+    _noticesLoaded[lang] = true;
     if (!list.length) {
       listEl.replaceChildren();
       emptyEl.style.display = 'block';
@@ -111,24 +110,33 @@
     }
     emptyEl.style.display = 'none';
     listEl.replaceChildren();
-    list.forEach(function (item, idx) { listEl.appendChild(buildNoticeCard(item, idx)); });
+    list.forEach(function (item, idx) { listEl.appendChild(buildNoticeCard(item, idx, lang)); });
   }
 
-  function loadNotices() {
-    fetch(BASE_URL + '/api/notices/list')
+  function loadNotices(lang) {
+    var requestedLang = lang || localStorage.getItem('mantravel_lang') || 'es';
+    fetch(localizedApiUrl(BASE_URL + '/api/notices/list', requestedLang))
       .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
-      .then(function (json) { renderList(json && json.data); })
+      .then(function (json) {
+        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+        renderList(json && json.data, requestedLang);
+      })
       .catch(function () {
-        fetch(BASE_URL + '/api/notices?sort[0]=time:desc&sort[1]=sort_order:asc&sort[2]=createdAt:desc&populate=img,qr_img')
+        fetch(localizedApiUrl(BASE_URL + '/api/notices?sort[0]=time:desc&sort[1]=sort_order:asc&sort[2]=createdAt:desc&populate=img,qr_img', requestedLang))
           .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
-          .then(function (json) { renderList(json && json.data); })
-          .catch(function () { renderList([]); });
+          .then(function (json) {
+            if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+            renderList(json && json.data, requestedLang);
+          })
+          .catch(function () { renderList([], requestedLang); });
       });
   }
 
   window.__mantravelRenderNotices = function () {
-    if (_noticesLoaded) renderList(_noticesCache);
+    var lang = localStorage.getItem('mantravel_lang') || 'es';
+    if (_noticesLoaded[lang]) renderList(_noticesCache[lang], lang);
+    else loadNotices(lang);
   };
 
-  loadNotices();
+  loadNotices(localStorage.getItem('mantravel_lang') || 'es');
 })();

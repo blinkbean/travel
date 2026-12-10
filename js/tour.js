@@ -71,7 +71,7 @@
     document.documentElement.lang = langMap[lang] || lang;
     currentLang = lang;
     if (persist) localStorage.setItem(LANG_KEY, lang);
-    if (!_tourData && t.siteTitle) document.title = t.siteTitle;
+    if (!_tourVersions && t.siteTitle) document.title = t.siteTitle;
   }
 
   function updateLangUI(lang) {
@@ -110,7 +110,7 @@
       if (lang) {
         applyTranslations(lang, true);
         updateLangUI(lang);
-        if (_tourData) renderTourDetail(lang);
+        if (_tourVersions) renderTourDetail(lang);
       }
     });
   });
@@ -118,30 +118,38 @@
   updateLangUI(currentLang);
 
   /* ---- 加载线路数据 ---- */
-  var _tourData = null;
+  var _tourVersions = null;
 
   function loadTourDetail() {
     if (!tourId) { showError(); return; }
-    fetch(BASE_URL + '/api/tours/' + encodeURIComponent(tourId))
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        if (!json.data) { showError(); return; }
-        _tourData = json.data;
-        renderTourDetail(currentLang);
-      })
-      .catch(function () { showError(); });
+    var langs = ['zh', 'en', 'es'];
+    Promise.all(langs.map(function (lang) {
+      return fetch(localizedApiUrl(BASE_URL + '/api/tours/' + encodeURIComponent(tourId), lang))
+        .then(function (res) { return res.json(); })
+        .then(function (json) { return { lang: lang, data: json.data || null }; })
+        .catch(function () { return { lang: lang, data: null }; });
+    })).then(function (results) {
+      var versions = {};
+      results.forEach(function (result) {
+        if (result.data) versions[result.lang] = result.data;
+      });
+      if (!versions.zh && !versions.en && !versions.es) { showError(); return; }
+      _tourVersions = versions;
+      renderTourDetail(currentLang);
+    });
   }
 
   function renderTourDetail(lang) {
-    if (!_tourData) return;
+    if (!_tourVersions) return;
 
-    var d = _tourData;
-    var title    = d['title_'    + lang] || d.title_zh    || '';
-    var route    = d['route_'    + lang] || d.route_zh    || '';
-    var desc     = d['description_' + lang] || d.description_zh || '';
-    var duration = d['duration_' + lang] || d.duration_zh || '';
-    var highlights = d['highlights_' + lang] || d.highlights_zh || [];
-    var detail = d['detail_' + lang] || d.detail_zh || '';
+    var d = _tourVersions[lang] || _tourVersions.zh || _tourVersions.en || _tourVersions.es;
+    if (!d) return;
+    var title    = pickLocalized(d, 'title', lang);
+    var route    = pickLocalized(d, 'route', lang);
+    var desc     = pickLocalized(d, 'description', lang);
+    var duration = pickLocalized(d, 'duration', lang);
+    var highlights = pickLocalizedArray(d, 'highlights', lang);
+    var detail = pickLocalized(d, 'detail', lang);
     var price = d.price ? '￥' + Number(d.price).toLocaleString() : '';
     var imageUrl = d.image || '';
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];

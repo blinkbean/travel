@@ -486,25 +486,28 @@
     if (notifContent) notifContent.style.display = 'block';
   }
 
-  function loadLatestNotice() {
-    fetch(BASE_URL + '/api/notices/latest')
+  function loadLatestNotice(lang) {
+    var requestedLang = lang || localStorage.getItem('mantravel_lang') || 'es';
+    fetch(localizedApiUrl(BASE_URL + '/api/notices/latest', requestedLang))
       .then(function (res) {
         if (!res.ok) throw new Error('latest request failed');
         return res.json();
       })
       .then(function (json) {
+        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
         var latest = normalizeNoticeEntity(json && json.data);
         if (latest) {
           setLatestNoticeView(latest);
           return;
         }
 
-        return fetch(BASE_URL + '/api/notices/list')
+        return fetch(localizedApiUrl(BASE_URL + '/api/notices/list', requestedLang))
           .then(function (res) {
             if (!res.ok) throw new Error('list request failed');
             return res.json();
           })
           .then(function (listJson) {
+            if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
             var first = normalizeNoticeEntity(listJson && listJson.data && listJson.data[0]);
             if (first) setLatestNoticeView(first);
           });
@@ -743,10 +746,11 @@
       if (lang) {
         applyTranslations(lang, true);
         updateLangUI(lang);
-        renderTours(lang);
-        renderDestinations(lang);
-        renderReviews(lang);
-        renderMoments(lang);
+        loadTours(lang);
+        loadDestinations(lang);
+        loadReviews(lang);
+        loadMoments(lang);
+        loadLatestNotice(lang);
       }
     });
   });
@@ -754,14 +758,14 @@
   // Apply saved or default language on load
   applyTranslations(currentLang);
   updateLangUI(currentLang);
-  loadTours();
+  loadTours(currentLang);
 
   /* ================================================
      Tours 动态加载
      ================================================ */
 
-  var _toursCache = null;
-  var _toursError = false;
+  var _toursCache = {};
+  var _toursError = {};
 
   function showToursError(lang) {
     var grid = document.getElementById('toursGrid');
@@ -774,31 +778,32 @@
     grid.appendChild(msg);
   }
 
-  function loadTours() {
-    if (_toursCache) {
-      renderTours(currentLang);
+  function loadTours(lang) {
+    if (!_toursCache) _toursCache = {};
+    if (!_toursError) _toursError = {};
+    if (_toursCache[lang]) {
+      renderTours(lang);
       return;
     }
-    fetch(BASE_URL + '/api/tours?sort=sort_order:asc&pagination[limit]=20')
+    fetch(localizedApiUrl(BASE_URL + '/api/tours?sort=sort_order:asc&pagination[limit]=20', lang))
       .then(function (res) { return res.json(); })
       .then(function (json) {
-        _toursError = false;
-        _toursCache = (json.data || []).map(function (item) {
-          return item;
-        });
-        renderTours(currentLang);
+        _toursError[lang] = false;
+        _toursCache[lang] = json.data || [];
+        if (currentLang === lang) renderTours(lang);
       })
       .catch(function () {
-        _toursError = true;
-        _toursCache = [];
-        showToursError(currentLang);
+        _toursError[lang] = true;
+        _toursCache[lang] = [];
+        if (currentLang === lang) showToursError(lang);
       });
   }
 
   function renderTours(lang) {
     var grid = document.getElementById('toursGrid');
-    if (!grid || !_toursCache) return;
-    if (_toursError) {
+    var data = _toursCache[lang];
+    if (!grid || !data) return;
+    if (_toursError[lang]) {
       showToursError(lang);
       return;
     }
@@ -811,12 +816,12 @@
 
     var fallbackTours = ['beijing.webp', 'guilin.webp', 'tibet.webp', 'chengdu.webp', 'zhangjiajie.webp', 'xian.webp'];
 
-    grid.innerHTML = _toursCache.map(function (item, idx) {
-      var title = item['title_' + lang] || item.title_zh || '';
-      var route = item['route_' + lang] || item.route_zh || '';
-      var desc = item['description_' + lang] || item.description_zh || '';
-      var duration = item['duration_' + lang] || item.duration_zh || '';
-      var highlights = item['highlights_' + lang] || item.highlights_zh || [];
+    grid.innerHTML = data.map(function (item, idx) {
+      var title = pickLocalized(item, 'title', lang);
+      var route = pickLocalized(item, 'route', lang);
+      var desc = pickLocalized(item, 'description', lang);
+      var duration = pickLocalized(item, 'duration', lang);
+      var highlights = pickLocalizedArray(item, 'highlights', lang);
       var imageUrl = item.image ? String(item.image).trim() : '';
       var imgSrc = apiImageUrl(imageUrl, BASE_URL);
       var imgClass = '';
@@ -887,32 +892,36 @@
      Destinations 动态加载
      ================================================ */
 
-  var _destsCache = null;
+  var _destsCache = {};
 
-  function loadDestinations() {
-    if (_destsCache) {
-      renderDestinations(currentLang);
+  function loadDestinations(lang) {
+    if (!_destsCache) _destsCache = {};
+    if (_destsCache[lang]) {
+      renderDestinations(lang);
       return;
     }
-    fetch(BASE_URL + '/api/destinations?sort=sort_order:asc&pagination[limit]=20')
+    fetch(localizedApiUrl(BASE_URL + '/api/destinations?sort=sort_order:asc&pagination[limit]=20', lang))
       .then(function (res) { return res.json(); })
       .then(function (json) {
-        _destsCache = json.data || [];
-        renderDestinations(currentLang);
+        _destsCache[lang] = json.data || [];
+        if (currentLang === lang) renderDestinations(lang);
       })
       .catch(function () {
-        var grid = document.getElementById('destGrid');
-        _destsCache = [];
-        if (grid) grid.innerHTML = getFallbackDestsHtml();
-        _fixDestGridLastCard();
+        _destsCache[lang] = [];
+        if (currentLang === lang) {
+          var grid = document.getElementById('destGrid');
+          if (grid) grid.innerHTML = getFallbackDestsHtml();
+          _fixDestGridLastCard();
+        }
       });
   }
 
   function renderDestinations(lang) {
     var grid = document.getElementById('destGrid');
-    if (!grid || !_destsCache) return;
+    var data = _destsCache[lang];
+    if (!grid || !data) return;
 
-    if (_destsCache.length === 0) {
+    if (data.length === 0) {
       grid.innerHTML = getFallbackDestsHtml();
       _fixDestGridLastCard();
       return;
@@ -921,9 +930,9 @@
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     var exploreText = t ? t.destExplore : '探索 →';
 
-    grid.innerHTML = _destsCache.map(function (item, idx) {
-      var name = item['name_' + lang] || item.name_zh || '';
-      var subtitle = item['subtitle_' + lang] || item.subtitle_zh || '';
+    grid.innerHTML = data.map(function (item, idx) {
+      var name = pickLocalized(item, 'name', lang);
+      var subtitle = pickLocalized(item, 'subtitle', lang);
       var destValue = item.dest_value || '';
       var safeValue = safeClassName(destValue);
       var imgSrc = apiImageUrl(item.image, BASE_URL);
@@ -987,27 +996,29 @@
   }
 
   _bindDestCta();
-  loadDestinations();
+  loadDestinations(currentLang);
 
   /* ================================================
      Reviews 动态加载
      ================================================ */
 
-  var _reviewsCache = null;
+  var _reviewsCache = {};
 
-  function loadReviews() {
-    if (_reviewsCache) {
-      renderReviews(currentLang);
+  function loadReviews(lang) {
+    if (!_reviewsCache) _reviewsCache = {};
+    if (_reviewsCache[lang]) {
+      renderReviews(lang);
       return;
     }
-    fetch(BASE_URL + '/api/reviews?sort=sort_order:asc&pagination[limit]=20')
+    fetch(localizedApiUrl(BASE_URL + '/api/reviews?sort=sort_order:asc&pagination[limit]=20', lang))
       .then(function (res) { return res.json(); })
       .then(function (json) {
-        _reviewsCache = json.data || [];
-        renderReviews(currentLang);
+        _reviewsCache[lang] = json.data || [];
+        if (currentLang === lang) renderReviews(lang);
       })
       .catch(function () {
-        renderReviews(currentLang, true);
+        _reviewsCache[lang] = [];
+        if (currentLang === lang) renderReviews(lang, true);
       });
   }
 
@@ -1017,14 +1028,15 @@
 
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
     var moreLabel = (t && t.reviewMore) || 'Read full review';
-    var data = (!useFallback && _reviewsCache && _reviewsCache.length) ? _reviewsCache : null;
+    var cached = _reviewsCache[lang];
+    var data = (!useFallback && cached && cached.length) ? cached : null;
 
     if (!data) {
       track.innerHTML = getFallbackReviewsHtml(lang);
     } else {
       track.innerHTML = data.map(function (item) {
-        var text = item['text_' + lang] || item.text_zh || '';
-        var tourLabel = item['tour_label_' + lang] || item.tour_label_zh || '';
+        var text = pickLocalized(item, 'text', lang);
+        var tourLabel = pickLocalized(item, 'tour_label', lang);
         var stars = Math.min(5, Math.max(1, item.stars || 5));
         var starsHtml = '★'.repeat(stars) + '☆'.repeat(5 - stars);
         var avatarChar = item.avatar_char || (item.author_name ? item.author_name.charAt(0) : '旅');
@@ -1156,13 +1168,13 @@
   }
 
   _bindReviewModal();
-  loadReviews();
+  loadReviews(currentLang);
 
   /* ================================================
      旅途瞬间 动态加载
      ================================================ */
 
-  var _momentsCache = null;
+  var _momentsCache = {};
 
   // 静态兜底数据（与 index.html 硬编码一致）
   var FALLBACK_MOMENTS = [
@@ -1187,10 +1199,11 @@
     var scatter = document.querySelector('.pw-scatter');
     if (!scatter) return;
 
-    var data = (_momentsCache && _momentsCache.length) ? _momentsCache : FALLBACK_MOMENTS;
+    var cached = _momentsCache[lang];
+    var data = (cached && cached.length) ? cached : FALLBACK_MOMENTS;
 
     scatter.innerHTML = data.slice(0, 16).map(function (item, idx) {
-      var name = item['name_' + lang] || item.name_zh || '';
+      var name = pickLocalized(item, 'name', lang);
       var imgUrl = '';
       if (item.image && item.image.url) {
         imgUrl = apiImageUrl(item.image.url, BASE_URL);
@@ -1223,19 +1236,21 @@
     }).join('');
   }
 
-  function loadMoments() {
-    fetch(BASE_URL + '/api/moments?sort=sort_order:asc&pagination[limit]=20&populate=image')
+  function loadMoments(lang) {
+    if (!_momentsCache) _momentsCache = {};
+    fetch(localizedApiUrl(BASE_URL + '/api/moments?sort=sort_order:asc&pagination[limit]=20&populate=image', lang))
       .then(function (res) { return res.json(); })
       .then(function (json) {
         var data = json.data || [];
-        _momentsCache = data.length ? data : null;
-        renderMoments(currentLang);
+        _momentsCache[lang] = data.length ? data : null;
+        if (currentLang === lang) renderMoments(lang);
       })
       .catch(function () {
-        renderMoments(currentLang);
+        _momentsCache[lang] = null;
+        if (currentLang === lang) renderMoments(lang);
       });
   }
 
-  loadMoments();
+  loadMoments(currentLang);
 
 })();
