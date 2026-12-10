@@ -9,9 +9,10 @@
   <meta property="og:description" content="Tailor-made China tours with bilingual guides, private drivers and 24/7 support." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="images/beijing.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/beijing.webp" media="(min-width: 1921px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/beijing-1600.webp" media="(min-width: 769px) and (max-width: 1920px)" fetchpriority="high" />
   <link rel="preload" as="image" href="images/beijing-960.webp" media="(max-width: 768px)" fetchpriority="high" />
-  <link rel="stylesheet" href="css/style.css?v=20261208180428" />
+  <link rel="stylesheet" href="css/style.css?v=20261210b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -398,18 +399,12 @@
   <!-- 手机遮罩 -->
   <div class="notif-overlay" id="notifOverlay"></div>
 
-  <!-- 通知浮窗 -->
-  <div class="notif-widget" id="notifWidget">
+  <!-- 通知浮窗：默认隐藏，拿到数据后才显示 -->
+  <div class="notif-widget notif-hidden" id="notifWidget" aria-hidden="true">
     <button class="notif-close" id="notifClose" aria-label="缩小" data-i18n-aria="minimize">－</button>
     <div class="notif-header" data-i18n="notifHeader">📢 最新通知</div>
     <div class="notif-body">
-      <!-- 加载状态 -->
-      <div class="notif-loading" id="notifLoading">
-        <div class="loading-spinner"></div>
-        <p data-i18n="notifLoading">加载中...</p>
-      </div>
-      <!-- 数据内容 -->
-      <div class="notif-content" id="notifContent" style="display: none;">
+      <div class="notif-content" id="notifContent">
         <p class="notif-title" id="latestNoticeTitle"></p>
         <p class="notif-desc" id="latestNoticeDesc"></p>
         <a href="notices.html" class="notif-link" id="latestNoticeLink" data-i18n="notifLink">查看详情 →</a>
@@ -418,7 +413,7 @@
   </div>
 
   <script src="js/i18n.js?v=20261210"></script>
-  <script src="js/main.js?v=20261210"></script>
+  <script src="js/main.js?v=20261210b"></script>
   <script src="js/lang-menu.js?v=20261208180428"></script>
 </body>
 </html>

@@ -20,7 +20,12 @@
   function localImageSrcset(url, width, sizes) {
     var match = /^images\/([A-Za-z0-9_-]+)\.webp$/.exec(String(url || ''));
     if (!match || !IMAGE_VARIANTS[match[1]]) return '';
-    return ' srcset="images/' + match[1] + '-' + width + '.webp ' + width + 'w" sizes="' + sizes + '"';
+    var widths = [480, 800];
+    if (width && widths.indexOf(width) === -1) widths.push(width);
+    widths.sort(function (a, b) { return a - b; });
+    return ' srcset="' + widths.map(function (w) {
+      return 'images/' + match[1] + '-' + w + '.webp ' + w + 'w';
+    }).join(', ') + '" sizes="' + sizes + '"';
   }
 
   /* ---- Navbar scroll effect ---- */
@@ -72,6 +77,7 @@
     slides[currentSlide].classList.remove('active');
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add('active');
+    warmNextHeroSlide();
   }
 
   function updateHeroPauseButton() {
@@ -115,13 +121,45 @@
   startHero();
   updateHeroPauseButton();
 
-  // Warm the two non-LCP hero images after the page has loaded.
-  window.addEventListener('load', function () {
-    ['images/tibet.webp', 'images/guilin.webp'].forEach(function (src) {
+  // 首屏只加载第一张 hero；其余图片在空闲时预热下一张，
+  // 避免和首屏 API/图片抢带宽。宽屏用 1600 变体，手机用 960。
+  function heroImageFor(index) {
+    var width = window.innerWidth;
+    var mobile = width <= 768;
+    if (index === 0) {
+      if (mobile) return 'images/beijing-960.webp';
+      return width <= 1920 ? 'images/beijing-1600.webp' : 'images/beijing.webp';
+    }
+    if (index === 1) {
+      if (mobile) return 'images/tibet-960.webp';
+      return width <= 1920 ? 'images/tibet-1600.webp' : 'images/tibet.webp';
+    }
+    if (mobile || width <= 1920) return 'images/guilin-960.webp';
+    return 'images/guilin.webp';
+  }
+
+  function warmHeroImage(index) {
+    try {
       var img = new Image();
-      img.src = src;
-    });
-  });
+      img.decoding = 'async';
+      img.src = heroImageFor(index);
+    } catch (err) {
+      // 预热失败不影响正常轮播。
+    }
+  }
+
+  function warmNextHeroSlide() {
+    if (slides.length) warmHeroImage((currentSlide + 1) % slides.length);
+  }
+
+  window.addEventListener('load', function () {
+    var startWarmup = function () { setTimeout(warmNextHeroSlide, 800); };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startWarmup, { timeout: 2500 });
+    } else {
+      startWarmup();
+    }
+  }, { once: true });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
@@ -407,20 +445,29 @@
   const notifClose = document.getElementById('notifClose');
   const notifFab = document.getElementById('notifFab');
   const notifOverlay = document.getElementById('notifOverlay');
-  const notifLoading = document.getElementById('notifLoading');
-  const notifContent = document.getElementById('notifContent');
   const latestNoticeTitle = document.getElementById('latestNoticeTitle');
   const latestNoticeDesc = document.getElementById('latestNoticeDesc');
   const latestNoticeLink = document.getElementById('latestNoticeLink');
 
-  function isMobile() { return window.innerWidth < 768; }
+  // 同一个通知只自动弹出一次；用户关闭后只能点 FAB 重新打开。
+  // 通知 ID 变化（发布新公告）时会重新自动弹出一次。
+  var NOTICE_AUTOSHOW_KEY = 'mantravel_notice_autoshow_id';
+  var noticeReady = false;
+  var noticeAutoShownThisLoad = false;
 
-  // 手机端自动显示遮罩
-  if (isMobile()) notifOverlay.classList.add('active');
+  function isMobile() { return window.innerWidth <= 768; }
 
   function getFabCenter() {
     var r = notifFab.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function getAutoShownId() {
+    try { return localStorage.getItem(NOTICE_AUTOSHOW_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function markAutoShown(id) {
+    try { localStorage.setItem(NOTICE_AUTOSHOW_KEY, id); } catch (e) { /* storage unavailable */ }
   }
 
   function hideWidget() {
@@ -434,11 +481,20 @@
     notifWidget.style.transition = '';
     notifWidget.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(0)';
     notifWidget.classList.add('notif-hidden');
+    notifWidget.setAttribute('aria-hidden', 'true');
     notifOverlay.classList.remove('active');
     notifFab.classList.add('visible');
   }
 
   function showWidget() {
+    if (!noticeReady) return;
+
+    // Already open: only keep the mobile overlay in sync.
+    if (!notifWidget.classList.contains('notif-hidden')) {
+      if (isMobile()) notifOverlay.classList.add('active');
+      return;
+    }
+
     var fab = getFabCenter();
     var wr = notifWidget.getBoundingClientRect();
     var wx = wr.left + wr.width / 2, wy = wr.top + wr.height / 2;
@@ -446,6 +502,7 @@
     notifWidget.style.transition = 'none';
     notifWidget.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(0)';
     notifWidget.classList.remove('notif-hidden');
+    notifWidget.setAttribute('aria-hidden', 'false');
     notifFab.classList.remove('visible');
     notifWidget.getBoundingClientRect(); // force reflow
     requestAnimationFrame(function() {
@@ -455,9 +512,23 @@
     });
   }
 
+  function hideUnavailableNotice() {
+    noticeReady = false;
+    notifWidget.classList.add('notif-hidden');
+    notifWidget.setAttribute('aria-hidden', 'true');
+    notifFab.classList.remove('visible');
+    notifOverlay.classList.remove('active');
+  }
+
   notifClose.addEventListener('click', hideWidget);
   notifFab.addEventListener('click', showWidget);
   notifOverlay.addEventListener('click', hideWidget);
+
+  // 视口从桌面切到手机（或反向）时，保证遮罩状态正确。
+  window.addEventListener('resize', function () {
+    if (notifWidget.classList.contains('notif-hidden')) return;
+    notifOverlay.classList.toggle('active', isMobile());
+  });
 
   function normalizeNoticeEntity(item) {
     if (!item) return null;
@@ -471,6 +542,10 @@
     return String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
+  function getNoticeId(notice) {
+    return String(notice && (notice.documentId || notice.id || notice.title) || '');
+  }
+
   function setLatestNoticeView(notice) {
     if (!notice) return;
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
@@ -480,10 +555,23 @@
     if (latestNoticeTitle) latestNoticeTitle.textContent = title;
     if (latestNoticeDesc) latestNoticeDesc.textContent = desc.length > 80 ? desc.slice(0, 80) + '...' : desc;
     if (latestNoticeLink) latestNoticeLink.setAttribute('href', 'notices.html');
-    
-    // 隐藏加载状态，显示数据内容
-    if (notifLoading) notifLoading.style.display = 'none';
-    if (notifContent) notifContent.style.display = 'block';
+  }
+
+  function revealNotice(notice) {
+    var id = getNoticeId(notice);
+    setLatestNoticeView(notice);
+    noticeReady = true;
+
+    // 用户已经打开着浮窗时（例如切换语言），只更新内容，不重复弹。
+    if (!notifWidget.classList.contains('notif-hidden')) return;
+
+    if (!noticeAutoShownThisLoad && id && getAutoShownId() !== id) {
+      noticeAutoShownThisLoad = true;
+      markAutoShown(id);
+      showWidget();
+    } else {
+      notifFab.classList.add('visible');
+    }
   }
 
   function loadLatestNotice(lang) {
@@ -497,7 +585,7 @@
         if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
         var latest = normalizeNoticeEntity(json && json.data);
         if (latest) {
-          setLatestNoticeView(latest);
+          revealNotice(latest);
           return;
         }
 
@@ -509,21 +597,19 @@
           .then(function (listJson) {
             if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
             var first = normalizeNoticeEntity(listJson && listJson.data && listJson.data[0]);
-            if (first) setLatestNoticeView(first);
+            if (first) {
+              revealNotice(first);
+            } else if (!noticeReady) {
+              hideUnavailableNotice();
+            }
           });
       })
       .catch(function () {
-        // 加载失败时，隐藏加载动画，显示默认提示
-        if (notifLoading) notifLoading.style.display = 'none';
-        if (notifContent) notifContent.style.display = 'block';
-        var tl = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
-        if (latestNoticeTitle) latestNoticeTitle.textContent = (tl && tl.noticeEmptyTitle) || 'No notices';
-        if (latestNoticeDesc) latestNoticeDesc.textContent = (tl && tl.noticeEmptyDesc) || 'There are no notices right now.';
-        if (latestNoticeLink) latestNoticeLink.setAttribute('href', 'notices.html');
+        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+        // 首次加载失败时保持隐藏；若已有内容（如切换语言失败），保留旧内容。
+        if (!noticeReady) hideUnavailableNotice();
       });
   }
-
-  loadLatestNotice();
 
   /* ---- Contact form handling ---- */
   const form = document.getElementById('contactForm');
@@ -844,7 +930,7 @@
       }
 
       var imgHtml = imgSrc
-        ? '<img class="tour-img-media" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async"' +
+        ? '<img class="tour-img-media" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
         : '';
       var badge = item.badge;
@@ -942,7 +1028,7 @@
       var bgClass = (!imgSrc && safeValue) ? (' dest-' + safeValue) : '';
       var href = 'city.html?slug=' + encodeURIComponent(destValue);
       var imgHtml = imgSrc
-        ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async"' +
+        ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
         : '';
 
@@ -979,7 +1065,7 @@
       var sub = currentLang === 'en' ? d.subEn : currentLang === 'es' ? d.subEs : d.subZh;
       var href = 'city.html?slug=' + encodeURIComponent(d.value);
       return '<a class="dest-card ' + d.cls + '" href="' + escapeAttr(href) + '" data-dest-value="' + escapeAttr(d.value) + '">' +
-        '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="" loading="lazy" decoding="async"' +
+        '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(d.img, 800, '(max-width: 768px) 100vw, 380px') + ' />' +
         '<div class="dest-overlay">' +
           '<h3>' + escapeHtml(name) + '</h3>' +
@@ -1206,7 +1292,10 @@
       var name = pickLocalized(item, 'name', lang);
       var imgUrl = '';
       if (item.image && item.image.url) {
-        imgUrl = apiImageUrl(item.image.url, BASE_URL);
+        // 优先使用 Strapi 生成的 medium/small 尺寸，避免下载数 MB 的原图。
+        var imageFormats = item.image.formats || {};
+        var preferred = imageFormats.medium || imageFormats.small || imageFormats.thumbnail;
+        imgUrl = apiImageUrl((preferred && preferred.url) || item.image.url, BASE_URL);
       } else if (typeof item.image === 'string') {
         imgUrl = apiImageUrl(item.image, BASE_URL);
       }
@@ -1229,7 +1318,7 @@
       return '<div class="pw-photo ' + sizeClass + '" style="left:' + left +
         '; top:' + top +
         '; transform:rotate(' + rotate + 'deg); z-index:' + zidx + '">' +
-        '<img src="' + escapeAttr(imgUrl) + '" alt="" loading="lazy" decoding="async"' +
+        '<img src="' + escapeAttr(imgUrl) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
         localImageSrcset(imgUrl, 480, '(max-width: 768px) 175px, 235px') + ' />' +
         '<span class="pw-caption">' + escapeHtml(captionText) + '</span>' +
         '</div>';
@@ -1252,5 +1341,6 @@
   }
 
   loadMoments(currentLang);
+  loadLatestNotice(currentLang);
 
 })();

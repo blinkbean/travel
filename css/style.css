@@ -434,6 +434,25 @@ ul { list-style: none; }
     url('../images/guilin.webp');
 }
 
+/* 桌面/平板使用 1600 变体，减少首屏 hero 下载量（手机见下方 960 变体）。 */
+@media (min-width: 769px) and (max-width: 1920px) {
+  .slide-1 {
+    background-image:
+      linear-gradient(135deg, rgba(139,0,0,.65) 0%, rgba(26,26,26,.55) 50%, rgba(0,60,60,.6) 100%),
+      url('../images/beijing-1600.webp');
+  }
+  .slide-2.active {
+    background-image:
+      linear-gradient(135deg, rgba(26,26,26,.6) 0%, rgba(100,0,0,.5) 100%),
+      url('../images/tibet-1600.webp');
+  }
+  .slide-3.active {
+    background-image:
+      linear-gradient(135deg, rgba(0,40,80,.65) 0%, rgba(26,26,26,.55) 100%),
+      url('../images/guilin-960.webp');
+  }
+}
+
 @media (max-width: 768px) {
   .slide-1 {
     background-image:
@@ -664,24 +683,24 @@ ul { list-style: none; }
   color: var(--gold-light);
 }
 
-/* Tour image backgrounds */
+/* Tour image backgrounds — 800px is enough for 3-column cards and cuts the payload. */
 .tour-img-1 {
-  background-image: url('../images/beijing.webp');
+  background-image: url('../images/beijing-800.webp');
 }
 .tour-img-2 {
-  background-image: url('../images/guilin.webp');
+  background-image: url('../images/guilin-800.webp');
 }
 .tour-img-3 {
-  background-image: url('../images/tibet.webp');
+  background-image: url('../images/tibet-800.webp');
 }
 .tour-img-4 {
-  background-image: url('../images/chengdu.webp');
+  background-image: url('../images/chengdu-800.webp');
 }
 .tour-img-5 {
-  background-image: url('../images/zhangjiajie.webp');
+  background-image: url('../images/zhangjiajie-800.webp');
 }
 .tour-img-6 {
-  background-image: url('../images/xian.webp');
+  background-image: url('../images/xian-800.webp');
 }
 
 /* Tour image clickable link overlay */
@@ -889,14 +908,14 @@ ul { list-style: none; }
 }
 .dest-card:hover .dest-explore { opacity: 1; }
 
-/* Destination backgrounds */
-.dest-beijing  { background-image: url('../images/beijing.webp'); }
-.dest-shanghai { background-image: url('../images/shanghai.webp'); }
-.dest-guilin   { background-image: url('../images/guilin.webp'); }
-.dest-chengdu  { background-image: url('../images/chengdu.webp'); }
-.dest-zhangjiajie { background-image: url('../images/zhangjiajie.webp'); }
-.dest-lhasa    { background-image: url('../images/tibet.webp'); }
-.dest-xian    { background-image: url('../images/xian.webp'); }
+/* Destination backgrounds — use the 800px variants instead of full-size originals. */
+.dest-beijing  { background-image: url('../images/beijing-800.webp'); }
+.dest-shanghai { background-image: url('../images/shanghai-800.webp'); }
+.dest-guilin   { background-image: url('../images/guilin-800.webp'); }
+.dest-chengdu  { background-image: url('../images/chengdu-800.webp'); }
+.dest-zhangjiajie { background-image: url('../images/zhangjiajie-800.webp'); }
+.dest-lhasa    { background-image: url('../images/tibet-800.webp'); }
+.dest-xian    { background-image: url('../images/xian-800.webp'); }
 
 /* Destination skeleton */
 .dest-skeleton {
