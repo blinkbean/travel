@@ -8,6 +8,7 @@
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
 
   var tourId = new URLSearchParams(window.location.search).get('id');
+  if (tourId) setPageCanonical('/tour.html?id=' + encodeURIComponent(tourId));
 
   /* ---- Navbar scroll ---- */
   var navbar = document.getElementById('navbar');
@@ -139,6 +140,51 @@
     });
   }
 
+  function updateTourSeo(d, lang, title, desc, imageUrl) {
+    var plainDesc = String(desc || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta && plainDesc) meta.setAttribute('content', plainDesc.slice(0, 160));
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle && title) ogTitle.setAttribute('content', title);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc && plainDesc) ogDesc.setAttribute('content', plainDesc.slice(0, 160));
+
+    var url = SITE_ORIGIN + '/tour.html?id=' + encodeURIComponent(tourId);
+    var image = apiImageUrl(imageUrl, BASE_URL) || '/images/beijing-1600.webp';
+    if (!/^https?:\/\//i.test(image)) image = SITE_ORIGIN + image;
+
+    var schema = {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: title,
+      description: plainDesc,
+      url: url,
+      image: image,
+      inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
+      provider: {
+        '@type': 'TravelAgency',
+        name: 'ManTravel',
+        url: SITE_ORIGIN + '/'
+      }
+    };
+    if (d.price) {
+      schema.offers = {
+        '@type': 'Offer',
+        price: Number(d.price),
+        priceCurrency: 'CNY',
+        availability: 'https://schema.org/InStock'
+      };
+    }
+
+    var old = document.getElementById('tour-schema');
+    if (old) old.remove();
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'tour-schema';
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+  }
+
   function renderTourDetail(lang) {
     if (!_tourVersions) return;
 
@@ -153,6 +199,8 @@
     var price = d.price ? '￥' + Number(d.price).toLocaleString() : '';
     var imageUrl = d.image || '';
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
+
+    updateTourSeo(d, lang, title, desc, imageUrl);
 
     /* ---- 背景 ---- */
     var bgStyle = '';

@@ -384,7 +384,7 @@ const TRANSLATIONS = {
   },
 
   es: {
-    siteTitle: 'ManTravel · Descubre China',
+    siteTitle: 'ManTravel · Viajes a China a medida',
     logoText: 'ManTravel',
 
     navTours: 'Circuitos',
@@ -723,4 +723,22 @@ function pickLocalizedArray(item, field, lang) {
 function localizedApiUrl(path, lang) {
   var sep = path.indexOf('?') === -1 ? '?' : '&';
   return path + sep + 'locale=' + encodeURIComponent(strapiLocale(lang));
+}
+
+// Keep the canonical/og:url in sync for query-string detail pages.
+var SITE_ORIGIN = 'https://worldtravelgo.cn';
+
+function setPageCanonical(path) {
+  if (!path) return;
+  var url = /^https?:\/\//i.test(path) ? path : SITE_ORIGIN + path;
+  var canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute('href', url);
+
+  var ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute('content', url);
 }

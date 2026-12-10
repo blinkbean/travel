@@ -930,7 +930,7 @@
       }
 
       var imgHtml = imgSrc
-        ? '<img class="tour-img-media" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
+        ? '<img class="tour-img-media" src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(title) + '" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
         : '';
       var badge = item.badge;
@@ -1028,7 +1028,7 @@
       var bgClass = (!imgSrc && safeValue) ? (' dest-' + safeValue) : '';
       var href = 'city.html?slug=' + encodeURIComponent(destValue);
       var imgHtml = imgSrc
-        ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
+        ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(name) + '" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
         : '';
 
@@ -1065,7 +1065,7 @@
       var sub = currentLang === 'en' ? d.subEn : currentLang === 'es' ? d.subEs : d.subZh;
       var href = 'city.html?slug=' + encodeURIComponent(d.value);
       return '<a class="dest-card ' + d.cls + '" href="' + escapeAttr(href) + '" data-dest-value="' + escapeAttr(d.value) + '">' +
-        '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
+        '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="' + escapeAttr(name) + '" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(d.img, 800, '(max-width: 768px) 100vw, 380px') + ' />' +
         '<div class="dest-overlay">' +
           '<h3>' + escapeHtml(name) + '</h3>' +
@@ -1318,7 +1318,7 @@
       return '<div class="pw-photo ' + sizeClass + '" style="left:' + left +
         '; top:' + top +
         '; transform:rotate(' + rotate + 'deg); z-index:' + zidx + '">' +
-        '<img src="' + escapeAttr(imgUrl) + '" alt="" loading="lazy" decoding="async" fetchpriority="low"' +
+        '<img src="' + escapeAttr(imgUrl) + '" alt="' + escapeAttr(captionText) + '" loading="lazy" decoding="async" fetchpriority="low"' +
         localImageSrcset(imgUrl, 480, '(max-width: 768px) 175px, 235px') + ' />' +
         '<span class="pw-caption">' + escapeHtml(captionText) + '</span>' +
         '</div>';

@@ -52,6 +52,7 @@
 
   /* ---- URL 参数 ---- */
   var slug = new URLSearchParams(location.search).get('slug') || 'beijing';
+  setPageCanonical('/city.html?slug=' + encodeURIComponent(slug));
 
   /* ---- Navbar ---- */
   var navbar = document.getElementById('navbar');
@@ -133,6 +134,15 @@
     var bc = document.getElementById('breadcrumbCity'); if (bc) bc.textContent = name;
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
     document.title = name + ' · ' + ((t && t.siteTitle) || 'ManTravel');
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      var metaText = currentLang === 'es'
+        ? 'Circuitos privados en ' + name + ': ' + sub + '. Itinerarios a medida con guía bilingüe y conductor privado.'
+        : currentLang === 'en'
+          ? 'Private tours in ' + name + ': ' + sub + '. Tailor-made itineraries with a bilingual guide and private driver.'
+          : name + '私人定制线路：' + sub + '。双语导游与私人司机，行程按需定制。';
+      meta.setAttribute('content', metaText);
+    }
 
     // Tours
     var tours = TOURS_DATA[slug] || [];

@@ -13,6 +13,7 @@
   }
 
   var slug = getParam('slug');
+  if (slug) setPageCanonical('/destination.html?slug=' + encodeURIComponent(slug));
 
   /* ---- Navbar scroll effect ---- */
   var navbar = document.getElementById('navbar');
@@ -170,6 +171,16 @@
 
     // 更新页面标题
     document.title = name + ' — ' + ((t && t.siteTitle) || 'ManTravel');
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      var plain = String(subtitle || mdContent || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      var metaText = lang === 'es'
+        ? 'Guía de viaje de ' + name + ': ' + plain + '. Descubre qué ver, cuándo viajar y circuitos recomendados.'
+        : lang === 'en'
+          ? 'Travel guide to ' + name + ': ' + plain + '. Discover what to see, when to go and recommended tours.'
+          : name + '旅行指南：' + plain + '。了解景点、最佳旅行时间和推荐线路。';
+      meta.setAttribute('content', metaText.slice(0, 160));
+    }
 
     // 更新 Hero 区域
     var heroName = document.getElementById('destHeroName');
