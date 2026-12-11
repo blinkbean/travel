@@ -33,6 +33,7 @@ const CITY_SLUGS = [
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/blog/', changefreq: 'weekly', priority: '0.7' },
+  { path: '/privacy/', changefreq: 'yearly', priority: '0.3' },
   { path: '/notices.html', changefreq: 'weekly', priority: '0.5' },
 ];
 

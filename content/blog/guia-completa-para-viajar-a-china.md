@@ -21,6 +21,10 @@ China es uno de esos destinos que impresionan antes de llegar: la Gran Muralla, 
 
 Esta guía está pensada para viajeros hispanohablantes que van a **viajar a China por primera vez**. No es una lista de lugares bonitos: es una guía práctica para decidir cuándo ir, cuántos días necesitas, cómo moverte, cómo pagar, qué apps instalar y qué errores evitar.
 
+![Gran Muralla china entre montañas de otoño](/images/beijing-1600.webp)
+
+*La Gran Muralla en otoño, uno de los paisajes más reconocibles de China.*
+
 ## Índice
 
 - [Antes de viajar: visado y requisitos](#antes-de-viajar-visado-y-requisitos)
@@ -121,6 +125,10 @@ Si quieres una ruta privada adaptada a tus fechas, en ManTravel diseñamos itine
 
 Capital imperial, con la Ciudad Prohibida, la Plaza de Tiananmen, el Templo del Cielo y la Gran Muralla a poca distancia. Es la mejor introducción a la historia china.
 
+![Ciudad Prohibida de Pekín vista desde la plaza](/images/tibet-800.webp)
+
+*La Ciudad Prohibida, el corazón imperial de Pekín.*
+
 [Ver guía de Pekín](https://worldtravelgo.cn/city.html?slug=beijing)
 
 ### Xi'an
@@ -133,11 +141,19 @@ Antigua capital de la Ruta de la Seda y hogar de los guerreros de terracota. Su 
 
 La China moderna: el Bund, Pudong, el jardín Yuyuan y los barrios de Xintiandi o Tianzifang. Muy fácil de recorrer en metro.
 
+![Skyline de Shanghái de noche con la Torre Perla Oriental](/images/shanghai-800.webp)
+
+*El skyline de Pudong desde el Bund, una de las vistas nocturnas más famosas de China.*
+
 [Ver guía de Shanghái](https://worldtravelgo.cn/city.html?slug=shanghai)
 
 ### Guilin y Yangshuo
 
 Paisajes kársticos, el río Li y el campo alrededor de Yangshuo. Ideal para combinar con Pekín o Shanghái en un viaje de dos semanas.
+
+![Balsa de bambú en el río Li con montañas kársticas al fondo](/images/guilin-800.webp)
+
+*Una balsa tradicional en el río Li, cerca de Yangshuo.*
 
 [Ver guía de Guilin](https://worldtravelgo.cn/city.html?slug=guilin)
 
@@ -145,11 +161,19 @@ Paisajes kársticos, el río Li y el campo alrededor de Yangshuo. Ideal para com
 
 Pandas, cocina picante y una cultura de té y calma. Una parada muy recomendable para viajeros que quieren bajar el ritmo.
 
+![Panda gigante descansando en un árbol en Chengdu](/images/chengdu-800.webp)
+
+*Un panda gigante en Chengdu, uno de los grandes atractivos de la ciudad.*
+
 [Ver guía de Chengdu](https://worldtravelgo.cn/city.html?slug=chengdu)
 
 ### Zhangjiajie
 
 Las montañas que inspiraron *Avatar*: pilares de piedra, niebla y rutas de senderismo. Requiere buen tiempo y algo de flexibilidad.
+
+![Pilares de piedra y bosque en Zhangjiajie](/images/zhangjiajie-800.webp)
+
+*Los pilares de arenisca de Zhangjiajie, entre la niebla.*
 
 [Ver guía de Zhangjiajie](https://worldtravelgo.cn/city.html?slug=zhangjiajie)
 

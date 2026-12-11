@@ -83,6 +83,17 @@ function slugify(value) {
     .replace(/^-+|-+$/g, '');
 }
 
+function enhanceImages(html) {
+  let index = 0;
+  return html.replace(/<img\b([^>]*)>/g, (match, attrs) => {
+    index += 1;
+    if (index === 1) {
+      return `<img${attrs} fetchpriority="high" decoding="async">`;
+    }
+    return `<img${attrs} loading="lazy" decoding="async">`;
+  });
+}
+
 function addHeadingIds(html) {
   const seen = new Map();
   return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (whole, level, inner) => {
@@ -189,7 +200,7 @@ async function main() {
     const h1Match = /^#\s+(.+)$/m.exec(body);
     const h1 = h1Match ? h1Match[1].trim() : data.title;
     const markdown = h1Match ? body.replace(h1Match[0], '') : body;
-    const html = addHeadingIds(marked.parse(markdown));
+    const html = addHeadingIds(enhanceImages(marked.parse(markdown)));
     const description = data.description || '';
     const author = data.author || 'Equipo editorial de ManTravel';
     const dateIso = data.last_updated || new Date().toISOString().slice(0, 10);
