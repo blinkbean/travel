@@ -86,7 +86,7 @@ Hay dos fechas que conviene mirar con atención:
 - **Año Nuevo Chino:** la fecha cambia cada año y provoca un movimiento masivo de personas. Los trenes y vuelos se llenan y algunos comercios cierran.
 - **Golden Week (1–7 de octubre):** una de las semanas de mayor turismo interno del año. Si puedes, evita viajar entre esas fechas o reserva con mucha antelación.
 
-Para elegir el mejor mes según tu ruta, consulta nuestra guía [Mejor época para viajar a China](https://worldtravelgo.cn/#tours) cuando esté publicada, o pide una recomendación según tus fechas.
+Para elegir el mejor mes según tu ruta, consulta nuestra guía [Mejor época para viajar a China](https://worldtravelgo.cn/blog/mejor-epoca-para-viajar-a-china/), o pide una recomendación según tus fechas.
 
 ## Cómo llegar a China
 
