@@ -119,7 +119,7 @@ Para una primera toma de contacto, combina **Pekín + Shanghái** o **Pekín + X
 
 La ruta más equilibrada para una primera visita es **Pekín (4 noches) + Xi'an (2 noches) + Shanghái (3 noches)**. Permite ver lo esencial sin pasar demasiado tiempo en trenes.
 
-Tienes el itinerario detallado en [Itinerario China 10 días: Pekín, Xi'an y Shanghái](https://worldtravelgo.cn/#tours) cuando esté publicado.
+Tienes el itinerario detallado en [Itinerario China 10 días: Pekín, Xi'an y Shanghái](https://worldtravelgo.cn/blog/itinerario-china-10-dias/).
 
 ### China en 14 días
 
