@@ -15,7 +15,7 @@ Estas reglas aplican a todos los artículos de `content/blog/`.
 
 - Todo dato volátil (visado, precios, horarios, políticas, temporadas, apertura de atracciones) debe comprobarse con una fuente oficial y llevar fecha de actualización.
 - Si no se puede verificar, se omite o se marca claramente como “verificar antes de reservar”. No inventar cifras, hoteles, restaurantes, reseñas ni anécdotas.
-- Los rangos de precio son orientativos; indicar qué incluyen y qué no.
+- Los rangos de precio deben marcarse como “estimación editorial, no una cotización”, explicar que varían según temporada, disponibilidad y operador, e incluir un enlace a la consulta de precio actual (`/#contact-qr`). Indicar qué incluyen y qué no.
 - Las fechas de festivos chinos cambian cada año: no escribirlas como si fueran fijas.
 - Las recomendaciones médicas, de seguridad o legales deben ser generales y remitir a fuentes oficiales.
 - Guardar las fuentes al final del artículo.

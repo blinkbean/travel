@@ -145,7 +145,9 @@ Los trenes de alta velocidad llegan a Guilin North, Guilin West y Yangshuo. Comp
 
 Evita la **Golden Week** de octubre, el Año Nuevo Chino y los puentes festivos si quieres menos aglomeraciones. El nivel del río y el estado de las carreteras pueden cambiar la ruta; mantén cierta flexibilidad.
 
-## Presupuesto orientativo
+## Presupuesto estimado (no es una cotización)
+
+Las cifras siguientes son **estimaciones editoriales**, no tarifas oficiales. Son rangos por persona, sin vuelos internacionales; pueden cambiar según temporada, disponibilidad, tipo de cambio y operador.
 
 | Partida | Económico | Cómodo | Premium |
 | --- | --- | --- | --- |
@@ -154,7 +156,12 @@ Evita la **Golden Week** de octubre, el Año Nuevo Chino y los puentes festivos 
 | Transporte y excursiones | 20–50 € | 50–100 € | 150 €+ |
 | Crucero y entradas | 40–80 € | 80–130 € | 180 €+ |
 
-Son rangos orientativos por persona, sin vuelos internacionales. El crucero, el teleférico y las balsas pueden variar mucho según el operador y la temporada.
+**Precios estimados, no una cotización.** El crucero, el teleférico y las balsas pueden variar mucho según el operador, la temporada y el nivel del río. Confirma el importe antes de reservar.
+
+<div class="price-note">
+  <p><strong>¿Quieres el precio real para tus fechas?</strong> Escríbenos y un guía te confirma disponibilidad y precio actualizado, sin compromiso.</p>
+  <a class="btn btn-primary" href="https://worldtravelgo.cn/#contact-qr">Consultar precios actuales</a>
+</div>
 
 ## Preguntas frecuentes
 

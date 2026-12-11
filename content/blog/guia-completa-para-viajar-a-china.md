@@ -46,7 +46,7 @@ Esta guía está pensada para viajeros hispanohablantes que van a **viajar a Chi
 - [Comida china: qué probar y cómo pedir](#comida-china-que-probar-y-como-pedir)
 - [Idioma y cultura](#idioma-y-cultura)
 - [Seguridad, salud y seguro de viaje](#seguridad-salud-y-seguro-de-viaje)
-- [Presupuesto: cuánto cuesta viajar a China](#presupuesto-cuanto-cuesta-viajar-a-china)
+- [Presupuesto estimado: cuánto cuesta viajar a China](#presupuesto-estimado-cuanto-cuesta-viajar-a-china)
 - [10 errores comunes al viajar a China](#10-errores-comunes-al-viajar-a-china)
 - [Preguntas frecuentes](#preguntas-frecuentes)
 
@@ -288,11 +288,11 @@ China es un país generalmente seguro en cuanto a delincuencia violenta. Los rie
 - En zonas de altura (Tíbet, partes de Yunnan o Sichuan), aclimatación y ritmo lento.
 - Números de emergencia: **110** policía, **120** ambulancia, **119** bomberos.
 
-## Presupuesto: cuánto cuesta viajar a China
+## Presupuesto estimado: cuánto cuesta viajar a China
 
-El presupuesto depende mucho de la temporada, la ciudad y el estilo de viaje. Como orientación, por persona y día (sin vuelos internacionales):
+El presupuesto depende mucho de la temporada, la ciudad y el estilo de viaje. La siguiente tabla es una **estimación editorial**, no una cotización ni una tarifa oficial. Cifras por persona y día, sin vuelos internacionales:
 
-| Estilo | Alojamiento | Comida | Transporte + entradas | Total orientativo |
+| Estilo | Alojamiento | Comida | Transporte + entradas | Total estimado |
 | --- | --- | --- | --- | --- |
 | Económico | Hostal u hotel sencillo | Comida local | Metro y alguna entrada | 50–90 €/día |
 | Cómodo | Hotel 3–4 estrellas | Restaurantes locales y alguno turístico | Taxi/DiDi y entradas | 100–180 €/día |
@@ -305,7 +305,12 @@ Añade aparte:
 - Visado, seguro y eSIM.
 - Compras y propinas puntuales.
 
-Los precios cambian; usa esta tabla como referencia y pide un presupuesto actualizado antes de reservar.
+**Precios estimados, no una cotización.** Los importes son rangos aproximados y pueden cambiar según temporada, ciudad, tipo de cambio, disponibilidad y operador. No son tarifas oficiales. El precio final se confirma al reservar.
+
+<div class="price-note">
+  <p><strong>¿Quieres el precio real para tus fechas?</strong> Escríbenos y un guía te confirma disponibilidad y precio actualizado, sin compromiso.</p>
+  <a class="btn btn-primary" href="https://worldtravelgo.cn/#contact-qr">Consultar precios actuales</a>
+</div>
 
 ## 10 errores comunes al viajar a China
 
@@ -332,7 +337,7 @@ Sí. En hoteles, aeropuertos y zonas turísticas hay inglés, y las apps de trad
 
 ### ¿Cuánto dinero necesito para viajar a China?
 
-Depende del estilo. Como referencia, 50–90 € al día en estilo económico, 100–180 € en estilo cómodo y 250 € o más en premium, sin vuelos internacionales. Añade trenes, visado y seguro.
+Depende del estilo. Como referencia estimada, 50–90 € al día en estilo económico, 100–180 € en estilo cómodo y 250 € o más en premium, sin vuelos internacionales. No es una cotización: los precios varían según temporada y disponibilidad. Añade trenes, visado y seguro.
 
 ### ¿Cuál es la mejor época para viajar a China?
 

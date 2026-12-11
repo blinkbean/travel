@@ -164,7 +164,9 @@ Compra los billetes con 12306 o Trip.com. En la estación necesitarás el pasapo
 
 No reservo hoteles concretos aquí porque la oferta cambia y no quiero recomendar algo que no haya comprobado. Usa las zonas como referencia y lee reseñas recientes.
 
-## Presupuesto orientativo
+## Presupuesto estimado (no es una cotización)
+
+Las cifras siguientes son **estimaciones editoriales**, no tarifas oficiales. Son rangos por persona, sin vuelos internacionales ni trenes entre ciudades; pueden cambiar según temporada, disponibilidad, tipo de cambio y operador.
 
 | Partida | Económico | Cómodo | Premium |
 | --- | --- | --- | --- |
@@ -173,7 +175,12 @@ No reservo hoteles concretos aquí porque la oferta cambia y no quiero recomenda
 | Transporte urbano | 5–10 € | 10–20 € | 40 €+ |
 | Entradas y guías | 20–40 € | 40–70 € | 100 €+ |
 
-Son rangos orientativos por persona, sin vuelos internacionales ni trenes entre ciudades. Los precios varían por temporada y ciudad.
+**Precios estimados, no una cotización.** El importe final depende de tus fechas, el número de personas y el tipo de alojamiento o servicio. Confírmalo antes de reservar.
+
+<div class="price-note">
+  <p><strong>¿Quieres el precio real para tus fechas?</strong> Escríbenos y un guía te confirma disponibilidad y precio actualizado, sin compromiso.</p>
+  <a class="btn btn-primary" href="https://worldtravelgo.cn/#contact-qr">Consultar precios actuales</a>
+</div>
 
 ## Variantes del itinerario
 
@@ -194,7 +201,7 @@ La primera ruta añade historia y los Guerreros de Terracota. La segunda es más
 
 ### ¿Cuánto cuesta este itinerario?
 
-No hay un precio único: depende del hotel, la temporada, el número de personas y los vuelos. Pide un presupuesto actualizado con las fechas concretas.
+No hay un precio único: depende del hotel, la temporada, el número de personas y los vuelos. Los importes de esta guía son estimaciones, no una cotización. Pide un presupuesto actualizado con las fechas concretas.
 
 ### ¿Se puede hacer sin guía?
 

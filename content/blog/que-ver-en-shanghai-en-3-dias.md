@@ -141,7 +141,9 @@ No hace falta reservar en todos los sitios: los locales con menú en chino y cli
 - En verano, lleva agua y evita las horas centrales del día.
 - Si llueve, cambia el paseo por el Bund por un museo o un centro comercial.
 
-## Presupuesto orientativo
+## Presupuesto estimado (no es una cotización)
+
+Las cifras siguientes son **estimaciones editoriales**, no tarifas oficiales. Son rangos por persona y día, sin vuelos; pueden cambiar según temporada, zona, disponibilidad, tipo de cambio y operador.
 
 | Partida | Económico | Cómodo | Premium |
 | --- | --- | --- | --- |
@@ -150,7 +152,12 @@ No hace falta reservar en todos los sitios: los locales con menú en chino y cli
 | Transporte urbano | 5–10 € | 10–20 € | 40 €+ |
 | Entradas y miradores | 15–35 € | 35–60 € | 100 €+ |
 
-Son rangos orientativos por persona y día, sin vuelos. Los precios varían por temporada y zona.
+**Precios estimados, no una cotización.** El coste real depende de tus fechas, el barrio elegido y la disponibilidad. Confírmalo antes de reservar.
+
+<div class="price-note">
+  <p><strong>¿Quieres el precio real para tus fechas?</strong> Escríbenos y un guía te confirma disponibilidad y precio actualizado, sin compromiso.</p>
+  <a class="btn btn-primary" href="https://worldtravelgo.cn/#contact-qr">Consultar precios actuales</a>
+</div>
 
 ## Preguntas frecuentes
 
