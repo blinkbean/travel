@@ -662,6 +662,12 @@
         return res.json();
       })
       .then(function () {
+        try {
+          window.dispatchEvent(new CustomEvent('travel:contact-submit'));
+        } catch (err) {
+          // Analytics must not block the success state.
+        }
+
         var formParent = form.parentNode;
         form.style.opacity = '0';
         form.style.transform = 'translateY(10px)';
