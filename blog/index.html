@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guías de viaje a China | ManTravel</title>
+  <meta name="description" content="Guías prácticas para viajar a China: visado, mejor época, itinerarios, transporte, pagos y consejos para viajeros hispanohablantes." />
+  <link rel="canonical" href="https://worldtravelgo.cn/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Guías de viaje a China | ManTravel" />
+  <meta property="og:description" content="Guías prácticas para viajar a China: visado, mejor época, itinerarios, transporte, pagos y consejos." />
+  <meta property="og:url" content="https://worldtravelgo.cn/blog/" />
+  <meta property="og:image" content="https://worldtravelgo.cn/images/beijing-1600.webp" />
+  <meta property="og:locale" content="es_ES" />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/css/style.css?v=20261210b" />
+  <link rel="stylesheet" href="/css/blog.css?v=20261211" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon" aria-hidden="true">&#9772;</span>
+        <span class="logo-text">漫旅世界·中国</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/#tours">Circuitos</a>
+        <a href="/#destinations">Destinos</a>
+        <a href="/#about">Nosotros</a>
+        <a href="/#reviews">Opiniones</a>
+        <a href="/blog/" class="active">Guías</a>
+        <a href="/#contact" class="btn-nav">Viaje a medida</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menú" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="blog-index-hero">
+      <div class="container">
+        <p class="section-tag">GUÍAS DE VIAJE</p>
+        <h1>Guías para viajar a China</h1>
+        <p>Información práctica para hispanohablantes: visado, mejor época, itinerarios, transporte, pagos y consejos reales.</p>
+      </div>
+    </section>
+
+    <section class="blog-index-list">
+      <div class="container">
+        <div class="blog-grid">
+        <a class="blog-card" href="/blog/guia-completa-para-viajar-a-china/">
+          <p class="section-tag">GUÍA DE VIAJE</p>
+          <h2>Guía completa para viajar a China: todo lo que necesitas saber</h2>
+          <p>Visado, mejor época, itinerarios, transporte, pagos, internet, comida y consejos prácticos para viajar a China por primera vez. Guía para hispanohablantes.</p>
+          <span class="blog-card-meta">Leer guía · 14 min →</span>
+        </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">&#9772;</span>
+        <span class="footer-logo-text">漫旅世界·中国</span>
+        <p>Viajes a China a medida.<br />Guías bilingües, conductores privados y atención 24/7.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p><a href="mailto:travel@mantravel.cn">travel@mantravel.cn</a></p>
+        <p><a href="/#contact">Solicitar itinerario</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ManTravel · 漫旅世界·中国. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+          var open = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

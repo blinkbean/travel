@@ -158,6 +158,7 @@ const TRANSLATIONS = {
     footerNav: '快速导航',
     footerDests: '热门目的地',
     footerContactTitle: '联系方式',
+    footerGuides: '旅行攻略',
     footerAddr: '北京市朝阳区建国路 88 号',
     footerCopy: '© 2025 漫旅世界·中国 ManTravel. 保留所有权利.',
 
@@ -342,6 +343,7 @@ const TRANSLATIONS = {
     footerNav: 'Quick Links',
     footerDests: 'Top Destinations',
     footerContactTitle: 'Contact',
+    footerGuides: 'Travel guides',
     footerAddr: '88 Jianguo Road, Chaoyang, Beijing',
     footerCopy: '© 2025 ManTravel. All rights reserved.',
 
@@ -526,6 +528,7 @@ const TRANSLATIONS = {
     footerNav: 'Navegación',
     footerDests: 'Destinos Populares',
     footerContactTitle: 'Contacto',
+    footerGuides: 'Guías de viaje',
     footerAddr: 'Calle Jianguo 88, Chaoyang, Pekín',
     footerCopy: '© 2025 ManTravel. Todos los derechos reservados.',
 

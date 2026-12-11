@@ -9,7 +9,7 @@
  * Run this before deploying whenever tours/destinations change.
  */
 
-import { writeFile } from 'node:fs/promises';
+import { readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
 
@@ -18,6 +18,7 @@ const API_URL = (process.env.API_URL || SITE_URL).replace(/\/+$/, '');
 const OUTPUT = process.env.SITEMAP_OUTPUT
   ? path.resolve(process.env.SITEMAP_OUTPUT)
   : path.resolve(process.cwd(), 'sitemap.xml');
+const BLOG_DIR = path.resolve(process.cwd(), 'blog');
 
 const CITY_SLUGS = [
   'beijing',
@@ -31,8 +32,34 @@ const CITY_SLUGS = [
 
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/blog/', changefreq: 'weekly', priority: '0.7' },
   { path: '/notices.html', changefreq: 'weekly', priority: '0.5' },
 ];
+
+async function addBlogPages(list, seen) {
+  let entries;
+  try {
+    entries = await readdir(BLOG_DIR, { withFileTypes: true });
+  } catch {
+    return;
+  }
+
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const file = path.join(BLOG_DIR, entry.name, 'index.html');
+    try {
+      const info = await stat(file);
+      addUrl(list, seen, {
+        path: `/blog/${entry.name}/`,
+        lastmod: lastmod(info.mtime),
+        changefreq: 'monthly',
+        priority: '0.7',
+      });
+    } catch {
+      // Skip directories that do not contain a generated article.
+    }
+  }
+}
 
 function xmlEscape(value) {
   return String(value)
@@ -99,6 +126,8 @@ async function main() {
       priority: page.priority,
     });
   }
+
+  await addBlogPages(entries, seen);
 
   for (const slug of CITY_SLUGS) {
     addUrl(entries, seen, {
