@@ -191,15 +191,31 @@
     const align = function () {
       target.scrollIntoView({ block: 'start', behavior: 'auto' });
     };
+    const stop = function () {
+      if (hashAlignTimer) {
+        window.clearInterval(hashAlignTimer);
+        hashAlignTimer = null;
+      }
+    };
+
+    if (hashAlignTimer) window.clearInterval(hashAlignTimer);
+    align();
     window.setTimeout(align, 80);
     window.setTimeout(align, 500);
     window.setTimeout(align, 1500);
+    hashAlignTimer = window.setInterval(align, 500);
+    window.setTimeout(stop, 4000);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (eventName) {
+      window.addEventListener(eventName, stop, { once: true, passive: true });
+    });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { window.setTimeout(align, 0); }).catch(function () {});
     }
   }
 
-  window.addEventListener('load', scrollToHashOnLoad, { once: true });
+  let hashAlignTimer = null;
+  window.addEventListener('DOMContentLoaded', scrollToHashOnLoad);
+  window.addEventListener('load', scrollToHashOnLoad);
   window.addEventListener('pageshow', scrollToHashOnLoad);
 
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
