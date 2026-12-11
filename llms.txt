@@ -1,0 +1,34 @@
+# ManTravel · Viajes a China a medida
+
+> Circuitos privados por China con guía bilingüe y conductor privado.
+> Contenido editorial en español sobre destinos, itinerarios y consejos prácticos.
+> Sitio: https://worldtravelgo.cn/
+
+## Guías de ciudad
+
+- [Pekín](https://worldtravelgo.cn/city/beijing/): Ciudad Prohibida, Gran Muralla, hutongs y circuitos privados.
+- [Shanghái](https://worldtravelgo.cn/city/shanghai/): el Bund, Yuyuan, Pudong y circuitos por la ciudad.
+- [Guilin](https://worldtravelgo.cn/city/guilin/): río Li, Yangshuo, arrozales de Longji.
+- [Chengdu](https://worldtravelgo.cn/city/chengdu/): pandas, gastronomía y cultura de Sichuan.
+- [Zhangjiajie](https://worldtravelgo.cn/city/zhangjiajie/): montañas de Avatar, Tianmen y puente de cristal.
+- [Lhasa](https://worldtravelgo.cn/city/lhasa/): Potala, Jokhang y rutas por el Tíbet.
+- [Xi'an](https://worldtravelgo.cn/city/xian/): Guerreros de Terracota, muralla y barrio musulmán.
+
+## Guías de viaje
+
+- [Guía completa para viajar a China](https://worldtravelgo.cn/blog/guia-completa-para-viajar-a-china/)
+- [Mejor época para viajar a China](https://worldtravelgo.cn/blog/mejor-epoca-para-viajar-a-china/)
+- [Itinerario China 10 días: Pekín, Xi'an y Shanghái](https://worldtravelgo.cn/blog/itinerario-china-10-dias/)
+- [Qué ver en Pekín: 12 imprescindibles](https://worldtravelgo.cn/blog/que-ver-en-pekin/)
+- [Qué ver en Shanghái en 3 días](https://worldtravelgo.cn/blog/que-ver-en-shanghai-en-3-dias/)
+- [Guilin y el río Li: ruta de 4 días](https://worldtravelgo.cn/blog/guilin-y-rio-li-4-dias/)
+- [Qué ver en Xi'an: guerreros de terracota y muralla](https://worldtravelgo.cn/blog/que-ver-en-xian/)
+- [Cómo visitar el Tíbet: permisos y ruta](https://worldtravelgo.cn/blog/como-visitar-el-tibet/)
+- [Zhangjiajie: las montañas de Avatar](https://worldtravelgo.cn/blog/zhangjiajie-montanas-de-avatar/)
+- [Ruta de la Seda: itinerario de 14 días](https://worldtravelgo.cn/blog/ruta-de-la-seda-14-dias/)
+- [Visa para China: requisitos por nacionalidad](https://worldtravelgo.cn/blog/visa-para-china-requisitos/)
+- [China práctica: pagos, VPN y tren bala](https://worldtravelgo.cn/blog/china-practica-pagos-vpn-tren-bala/)
+
+## Contacto
+
+- [Consulta de viaje](https://worldtravelgo.cn/#contact-qr)

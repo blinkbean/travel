@@ -1,0 +1,32 @@
+[Unit]
+Description=ManTravel AI bot renderer (city pages)
+After=network-online.target travel-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=suhang
+Group=suhang
+WorkingDirectory=/var/www/travel
+
+# Server has Node 18.20.4 at /usr/bin/node (fetch + vm + fs/promises).
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=1338
+Environment=SITE_ROOT=/var/www/travel
+Environment=API_BASE=http://127.0.0.1:1337
+Environment=SITE_ORIGIN=https://worldtravelgo.cn
+ExecStart=/usr/bin/node /var/www/travel/scripts/bot-render-server.mjs
+
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadOnlyPaths=/var/www/travel
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

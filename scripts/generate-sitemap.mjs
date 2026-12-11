@@ -136,6 +136,13 @@ async function main() {
       changefreq: 'weekly',
       priority: '0.8',
     });
+    // AI-facing clean URL: fully rendered HTML for crawlers that do not
+    // execute JS. Googlebot/Bingbot are disallowed from /city/ in robots.txt.
+    addUrl(entries, seen, {
+      path: `/city/${encodeURIComponent(slug)}/`,
+      changefreq: 'weekly',
+      priority: '0.6',
+    });
   }
 
   for (const tour of tours) {
