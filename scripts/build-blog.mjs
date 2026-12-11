@@ -106,6 +106,14 @@ function addHeadingIds(html) {
   });
 }
 
+function extractFirstImage(markdown) {
+  const match = /!\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/.exec(markdown);
+  if (!match) return null;
+  const src = match[1];
+  if (/^https?:\/\//.test(src)) return src;
+  return `${SITE_URL}${src.startsWith('/') ? '' : '/'}${src}`;
+}
+
 function extractFaqs(markdown) {
   const start = markdown.indexOf('## Preguntas frecuentes');
   if (start === -1) return [];
@@ -125,14 +133,14 @@ function extractFaqs(markdown) {
     .filter((item) => item.question && item.answer);
 }
 
-function renderJsonLd({ title, description, h1, slug, dateIso, author, faqs }) {
+function renderJsonLd({ title, description, h1, slug, dateIso, author, faqs, image }) {
   const canonical = `${SITE_URL}/blog/${slug}/`;
   const graph = [
     {
       '@type': 'Article',
       headline: h1,
       description,
-      image: [OG_IMAGE],
+      image: [image || OG_IMAGE],
       datePublished: dateIso,
       dateModified: dateIso,
       inLanguage: 'es',
@@ -215,12 +223,13 @@ async function main() {
     const readTime = Math.max(1, Math.ceil(wordCount / 220));
     const faqs = extractFaqs(markdown);
     const canonical = `${SITE_URL}/blog/${slug}/`;
+    const ogImage = extractFirstImage(markdown) || OG_IMAGE;
 
     const page = fillTemplate(articleTemplate, {
       TITLE: escapeHtml(data.title || h1),
       DESCRIPTION: escapeHtml(description),
       CANONICAL: canonical,
-      OG_IMAGE,
+      OG_IMAGE: escapeHtml(ogImage),
       DATE_ISO: dateIso,
       DATE_TEXT: escapeHtml(dateText),
       AUTHOR: escapeHtml(author),
@@ -235,6 +244,7 @@ async function main() {
         dateIso,
         author,
         faqs,
+        image: ogImage,
       }),
     });
 
