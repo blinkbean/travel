@@ -5,6 +5,12 @@
 (function () {
   'use strict';
 
+  // We align hash targets ourselves so the fixed navbar and late-loading
+  // fonts/images cannot leave the target under or above the viewport.
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -187,6 +193,7 @@
     };
     window.setTimeout(align, 80);
     window.setTimeout(align, 500);
+    window.setTimeout(align, 1500);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { window.setTimeout(align, 0); }).catch(function () {});
     }
