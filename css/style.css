@@ -1379,7 +1379,8 @@ ul { list-style: none; }
 }
 .contact-item strong { display: block; font-size: .92rem; color: var(--dark); margin-bottom: 2px; }
 .contact-item p { font-size: .88rem; color: var(--gray); }
-.contact-qr { margin-top: 12px; text-align: center; }
+.contact-qr { margin-top: 12px; text-align: center; scroll-margin-top: 100px; }
+#contact { scroll-margin-top: 90px; }
 .contact-qr-img { display: block; margin: 0 auto; width: 100%; max-width: 340px; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid rgba(0,0,0,.1); }
 .contact-qr-tip { font-size: .82rem; color: var(--gray); margin-top: 8px; }
 

@@ -170,6 +170,31 @@
   });
 
   /* ---- Smooth scrolling for all anchor links ---- */
+  function scrollToHashOnLoad() {
+    if (!location.hash) return;
+    let target = null;
+    try {
+      target = document.querySelector(location.hash);
+    } catch (err) {
+      return;
+    }
+    if (!target) return;
+
+    // Correct the fixed-navbar offset after native anchor jumps and after
+    // fonts/images have finished changing the layout.
+    const align = function () {
+      target.scrollIntoView({ block: 'start', behavior: 'auto' });
+    };
+    window.setTimeout(align, 80);
+    window.setTimeout(align, 500);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { window.setTimeout(align, 0); }).catch(function () {});
+    }
+  }
+
+  window.addEventListener('load', scrollToHashOnLoad, { once: true });
+  window.addEventListener('pageshow', scrollToHashOnLoad);
+
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');

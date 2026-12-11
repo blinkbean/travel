@@ -275,7 +275,7 @@
           '<h2 class="dest-detail-cta-title">' + escapeHtml(lang === 'en' ? 'Ready to explore China?' : lang === 'es' ? '¿Listo para explorar China?' : '准备好踏上旅途了吗？') + '</h2>' +
           '<p class="dest-detail-cta-desc">' + escapeHtml(lang === 'en' ? 'Tell us your travel dream and we\'ll create a tailor-made itinerary for you.' : lang === 'es' ? 'Cuéntanos tu sueño de viaje y crearemos un itinerario a medida.' : '告诉我们您的旅行梦想，我们将在 24 小时内为您量身定制专属行程') + '</p>' +
           '<br>' +
-          '<a href="index.html#contact" class="btn btn-primary">' + escapeHtml(ctaLabel) + '</a>' +
+          '<a href="index.html#contact-qr" class="btn btn-primary">' + escapeHtml(ctaLabel) + '</a>' +
         '</div>' +
       '</section>' +
 

@@ -117,7 +117,7 @@ Tienes el itinerario detallado en [Itinerario China 10 días: Pekín, Xi'an y Sh
 
 Con dos semanas puedes añadir **Guilin y el río Li**, **Chengdu y los pandas**, **Zhangjiajie** o una extensión al **Tíbet**. También puedes plantearte la **Ruta de la Seda**, pero requiere más vuelos internos o trayectos largos.
 
-Si quieres una ruta privada adaptada a tus fechas, en ManTravel diseñamos itinerarios a medida; puedes contarnos tu idea [aquí](https://worldtravelgo.cn/#contact).
+Si quieres una ruta privada adaptada a tus fechas, en ManTravel diseñamos itinerarios a medida; puedes contarnos tu idea [aquí](https://worldtravelgo.cn/#contact-qr).
 
 ## Las ciudades imprescindibles
 
@@ -352,7 +352,7 @@ Viajar a China por primera vez es más fácil cuando entiendes cuatro cosas: **v
 
 Si quieres convertir esta guía en un viaje real, cuéntanos tus fechas, tu presupuesto y el tipo de experiencia que buscas. En ManTravel preparamos itinerarios privados por China con guías bilingües, conductores y atención en español.
 
-[**Solicita tu itinerario a medida**](https://worldtravelgo.cn/#contact) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
+[**Solicita tu itinerario a medida**](https://worldtravelgo.cn/#contact-qr) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
 
 ---
 

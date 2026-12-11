@@ -192,7 +192,7 @@ No hay una única mejor época para viajar a China: hay una mejor época **para 
 
 En ManTravel diseñamos itinerarios privados por China con guías bilingües y conductores. Cuéntanos tus fechas y te ayudamos a elegir la mejor ruta según el clima, tu presupuesto y el ritmo que buscas.
 
-[**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
+[**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
 
 ---
 
