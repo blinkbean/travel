@@ -21,6 +21,14 @@ China es uno de esos destinos que impresionan antes de llegar: la Gran Muralla, 
 
 Esta guía está pensada para viajeros hispanohablantes que van a **viajar a China por primera vez**. No es una lista de lugares bonitos: es una guía práctica para decidir cuándo ir, cuántos días necesitas, cómo moverte, cómo pagar, qué apps instalar y qué errores evitar.
 
+> **Lo esencial en 30 segundos**
+>
+> - **Cuándo ir:** primavera (marzo–mayo) u otoño (septiembre–noviembre), evitando el Año Nuevo Chino y la Golden Week.
+> - **Cuántos días:** 10 días permiten ver Pekín, Xi'an y Shanghái con un ritmo razonable; 14 días permiten añadir Guilin o Chengdu.
+> - **Visado:** depende de tu nacionalidad. Confirma el régimen vigente en la embajada o consulado de China antes de comprar el vuelo.
+> - **Pagos:** configura Alipay o WeChat Pay antes de salir y lleva algo de efectivo.
+> - **Trenes:** compra con 12306 o Trip.com y lleva el pasaporte; las estaciones son grandes y hay controles de seguridad.
+
 ![Gran Muralla china entre montañas de otoño](/images/beijing-1600.webp)
 
 *La Gran Muralla en otoño, uno de los paisajes más reconocibles de China.*

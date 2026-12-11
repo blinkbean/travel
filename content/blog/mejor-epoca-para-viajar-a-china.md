@@ -22,6 +22,14 @@ Dicho esto, si buscas una respuesta rápida: **primavera (marzo a mayo) y otoño
 
 Pero hay matices. En esta guía verás qué esperar mes a mes, qué destinos funcionan mejor en cada temporada y qué fechas conviene evitar si no quieres multitudes.
 
+> **Lo esencial**
+>
+> - **Mejor clima:** primavera y otoño para la mayoría de rutas.
+> - **Evitar:** Año Nuevo Chino y Golden Week (1–7 de octubre) si no quieres multitudes.
+> - **Norte:** abril–mayo y septiembre–octubre.
+> - **Sur:** primavera y otoño, evitando las lluvias fuertes del verano.
+> - **Tíbet:** mayo–octubre, con permiso y aclimatación.
+
 ![Paisaje kárstico y río en Guilin](/images/guilin-800.webp)
 
 *Guilin y el río Li, uno de los paisajes que más cambian según la época del año.*
@@ -37,77 +45,91 @@ Pero hay matices. En esta guía verás qué esperar mes a mes, qué destinos fun
 
 ## China mes a mes
 
+No todos los meses funcionan igual en todas las regiones. Esta es la lectura rápida de cada mes, con lo que suele encontrar el viajero.
+
 ### Enero
 
-En el norte hace frío, especialmente en Pekín y en la Gran Muralla; en el sur el clima es más suave, aunque puede haber lluvias. Enero es temporada baja en muchas zonas, salvo que el Año Nuevo Chino caiga en este mes o en febrero.
-
-Si viajas en enero, lleva ropa de invierno para el norte, calzado cómodo y guantes. Es una buena época para museos, ciudades y comida, pero no para playas ni para rutas de senderismo en zonas altas.
+- **Clima:** frío en el norte, más suave en el sur.
+- **Multitudes:** temporada baja, salvo que el Año Nuevo Chino caiga en enero.
+- **Ideal para:** ciudades, museos, comida y rutas culturales.
+- **Ojo con:** la ropa de invierno si vas a Pekín o a la Gran Muralla.
 
 ### Febrero
 
-Febrero suele estar marcado por el **Año Nuevo Chino**, cuya fecha cambia cada año. Durante las celebraciones hay mucho movimiento interno: trenes y vuelos se llenan, algunos comercios cierran y los precios suben.
-
-Si quieres ver las celebraciones, es una experiencia increíble; si buscas tranquilidad, evita las dos semanas alrededor del Año Nuevo Chino. En el sur, Hainan y las zonas tropicales pueden ser una opción más agradable que el norte.
+- **Clima:** todavía invierno en el norte; el sur sigue más templado.
+- **Multitudes:** el Año Nuevo Chino puede llenar trenes, vuelos y atracciones.
+- **Ideal para:** ver las celebraciones si te interesa la experiencia.
+- **Ojo con:** evitar las dos semanas centrales del Año Nuevo Chino si buscas tranquilidad.
 
 ### Marzo
 
-Marzo es el inicio de la primavera. En el sur empieza a haber más lluvia, mientras que en el norte las temperaturas aún pueden ser frías, sobre todo por la noche.
-
-Es un mes interesante para viajar con menos gente y precios más contenidos, pero conviene llevar capas y un chubasquero. Para Guilin y zonas húmedas, revisa la previsión antes de reservar actividades al aire libre.
+- **Clima:** empieza la primavera; el norte aún puede ser frío por la noche.
+- **Multitudes:** menos gente que en verano y precios más contenidos.
+- **Ideal para:** ciudades y rutas culturales con menos calor.
+- **Ojo con:** lluvias en el sur; lleva capas y chubasquero.
 
 ### Abril
 
-Abril suele ser una muy buena época para muchas regiones: temperaturas agradables, paisajes verdes y menos calor que en verano. También puede haber festivos locales, como Qingming, que cambian de fecha.
-
-Es un buen mes para Pekín, Xi'an, Shanghái y rutas culturales. En el sur puede llover, así que incluye planes bajo techo y cierto margen en el itinerario.
+- **Clima:** temperaturas agradables en gran parte del país.
+- **Multitudes:** movimiento por Qingming y otros festivos locales.
+- **Ideal para:** Pekín, Xi'an, Shanghái y rutas clásicas.
+- **Ojo con:** reservar atracciones populares con antelación.
 
 ### Mayo
 
-Mayo es otro mes fuerte para viajar a China. El clima suele ser agradable en gran parte del país y los días son más largos. A principios de mes puede haber un puente festivo (Labor Day), con más turismo interno.
-
-Si viajas en mayo, reserva trenes y atracciones populares con antelación. Es una buena época para combinar ciudades con naturaleza, siempre que aceptes algo de lluvia en el sur.
+- **Clima:** suele ser cómodo, con días más largos.
+- **Multitudes:** puente de mayo y turismo interno.
+- **Ideal para:** combinar ciudades y naturaleza.
+- **Ojo con:** el sur puede tener lluvia; deja margen en el itinerario.
 
 ### Junio
 
-Junio trae calor y humedad en muchas zonas, especialmente en el sur y en las grandes ciudades. También empieza a notarse la temporada de lluvias en algunas regiones.
-
-Para el Tíbet, junio puede ser una buena ventana: temperaturas más suaves y paisajes verdes, aunque hay que contar con la altitud y los permisos. Para Guilin o Zhangjiajie, revisa el tiempo y evita días de lluvias fuertes.
+- **Clima:** calor y humedad en muchas zonas, especialmente en el sur.
+- **Multitudes:** empieza la temporada alta de verano.
+- **Ideal para:** Tíbet y zonas de montaña.
+- **Ojo con:** lluvias y tifones en la costa.
 
 ### Julio
 
-Julio es verano y coincide con las vacaciones escolares. Hay más turismo interno, calor en las ciudades y lluvias en el sur. En la costa pueden aparecer tifones.
-
-Si viajas en julio, madruga para las visitas, incluye pausas en interiores y no cargues demasiado el itinerario. Es una buena época para familias, pero requiere más planificación.
+- **Clima:** verano caluroso; días largos.
+- **Multitudes:** vacaciones escolares y turismo interno.
+- **Ideal para:** familias y viajes con ritmo flexible.
+- **Ojo con:** madrugar para visitas al aire libre y evitar las horas centrales.
 
 ### Agosto
 
-Agosto es similar a julio: calor, humedad y mucha gente en los destinos populares. En el sur, la temporada de tifones puede afectar vuelos y actividades.
-
-Para zonas de montaña o el Tíbet, agosto puede funcionar mejor que para ciudades costeras. Lleva ropa transpirable, protección solar y una botella de agua reutilizable.
+- **Clima:** similar a julio, con humedad y lluvias en el sur.
+- **Multitudes:** temporada alta.
+- **Ideal para:** montaña y Tíbet más que para ciudades costeras.
+- **Ojo con:** tifones y vuelos que pueden cambiar de horario.
 
 ### Septiembre
 
-Septiembre suele ser uno de los mejores meses para viajar a China: el calor baja, el aire puede estar más limpio y los paisajes empiezan a cambiar. Es una buena ventana antes de la Golden Week.
-
-Si puedes elegir, viaja en la primera quincena o después del 8 de octubre. Las dos primeras semanas de septiembre suelen ser más tranquilas que finales de mes.
+- **Clima:** baja el calor y empieza el otoño.
+- **Multitudes:** buena ventana antes de la Golden Week.
+- **Ideal para:** casi cualquier ruta, especialmente la primera visita.
+- **Ojo con:** la segunda quincena se acerca a los festivos de octubre.
 
 ### Octubre
 
-Octubre tiene dos caras. La **Golden Week** (1–7 de octubre) es una de las semanas de mayor turismo interno del año: trenes llenos, hoteles más caros y atracciones concurridas. Después del 8 de octubre, el clima suele ser excelente y hay menos gente.
-
-Si tu prioridad es el clima, octubre es un mes muy recomendable; si tu prioridad es evitar multitudes, elige la segunda mitad del mes.
+- **Clima:** excelente después de la Golden Week.
+- **Multitudes:** 1–7 de octubre es una de las semanas más concurridas del año.
+- **Ideal para:** viajar después del 8 de octubre si puedes elegir.
+- **Ojo con:** precios y disponibilidad durante la Golden Week.
 
 ### Noviembre
 
-Noviembre es otro mes muy bueno para muchas rutas: temperaturas más frescas, menos turistas y paisajes de otoño. En el norte puede hacer frío, pero es manejable con buena ropa.
-
-Es una buena época para Pekín, Xi'an, Shanghái y rutas culturales. En el sur, el clima sigue siendo agradable en muchas zonas.
+- **Clima:** fresco y agradable en muchas regiones; frío en el norte.
+- **Multitudes:** menos turistas que en octubre.
+- **Ideal para:** ciudades, fotografía y rutas culturales.
+- **Ojo con:** llevar ropa de abrigo si el itinerario incluye el norte.
 
 ### Diciembre
 
-Diciembre es invierno en el norte y más suave en el sur. Hay menos turistas y precios más bajos, salvo en fechas navideñas y cerca del Año Nuevo Chino.
-
-Si viajas a Pekín o a la Gran Muralla, prepárate para el frío. Si buscas temperaturas más suaves, mira el sur de China o Hainan. Es una buena época para ciudades, museos y comida.
+- **Clima:** invierno en el norte; más suave en el sur.
+- **Multitudes:** temporada baja, salvo Navidad y fechas cercanas al Año Nuevo Chino.
+- **Ideal para:** ciudades, museos y viajes con presupuesto ajustado.
+- **Ojo con:** algunas atracciones de montaña pueden cerrar o tener horarios reducidos.
 
 ## Mejor época por destino
 
