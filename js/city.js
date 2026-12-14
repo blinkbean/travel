@@ -52,10 +52,7 @@
 
   /* ---- URL 参数 ---- */
   var slug = new URLSearchParams(location.search).get('slug') || 'beijing';
-  // Canonical city URL: the server-rendered /city/<slug>/ page.
-  // /city.html?slug=... stays reachable for users and old links, but
-  // consolidates its signals to the canonical URL.
-  setPageCanonical('/city/' + encodeURIComponent(slug) + '/');
+  setPageCanonical('/city.html?slug=' + encodeURIComponent(slug));
 
   /* ---- Navbar ---- */
   var navbar = document.getElementById('navbar');

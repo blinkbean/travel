@@ -1878,9 +1878,3 @@ ul { list-style: none; }
     animation: none;
   }
 }
-
-/* Single-language site for now. The language switcher is hidden until
-   /en/ and /zh/ have their own URLs and hreflang annotations. */
-.lang-dropdown {
-  display: none !important;
-}

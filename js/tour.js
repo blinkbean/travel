@@ -284,21 +284,18 @@
         '<div class="container footer-inner">' +
           '<div class="footer-brand">' +
             '<span class="logo-icon" aria-hidden="true">&#9772;</span>' +
-            '<span class="footer-logo-text" data-i18n="logoText">ManTravel</span>' +
+            '<span class="footer-logo-text" data-i18n="logoText">漫旅世界·中国</span>' +
             '<p data-i18n-html="footerBrand">让每一次旅行<br>都成为生命中最美的故事</p>' +
           '</div>' +
           '<div class="footer-contact">' +
             '<h4 data-i18n="footerContactTitle">联系方式</h4>' +
             '<p>travel@mantravel.cn</p>' +
-            '<p><a href="index.html#contact-qr">WhatsApp / WeChat</a></p>' +
-            '<p><a href="/faq/">Preguntas frecuentes</a></p>' +
-            '<p><a href="/como-reservar/">Cómo reservar</a></p>' +
-            '<p><a href="/transporte/">Transporte</a></p>' +
-            '<p data-i18n="footerAddr">地址在确认预订后提供</p>' +
+            '<p>+86 138 0000 1234</p>' +
+            '<p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<p data-i18n="footerCopy">© 2026 ManTravel · 官方网站：worldtravelgo.cn</p>' +
+          '<p data-i18n="footerCopy">© 2025 漫旅世界·中国 ManTravel. 保留所有权利.</p>' +
         '</div>' +
       '</footer>';
 

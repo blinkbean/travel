@@ -29,19 +29,14 @@
 import http from 'node:http';
 import path from 'node:path';
 import vm from 'node:vm';
-import { createRequire } from 'node:module';
 import { readFile, stat } from 'node:fs/promises';
 import process from 'node:process';
-import { buildTourSlugMap, slugifyTourTitle } from './lib/tour-slug.mjs';
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 1338);
 const SITE_ROOT = path.resolve(process.env.SITE_ROOT || process.cwd());
 const API_BASE = (process.env.API_BASE || 'http://127.0.0.1:1337').replace(/\/+$/, '');
 const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://worldtravelgo.cn').replace(/\/+$/, '');
-
-const require = createRequire(import.meta.url);
-const marked = require(path.join(SITE_ROOT, 'js', 'vendor', 'marked.min.js'));
 
 /** AI search/answer crawlers. Googlebot and Bingbot are deliberately absent. */
 const BOT_UA =
@@ -223,185 +218,6 @@ async function loadCityTours(slug, fallbackImage) {
   };
 }
 
-async function fetchAllTours() {
-  const json = await fetchJson('/api/tours?scope=all&pagination[limit]=100&locale=es');
-  return Array.isArray(json.data) ? json.data : [];
-}
-
-function absoluteAssetUrl(value) {
-  const safe = safeImageUrl(value);
-  if (!safe) return `${SITE_ORIGIN}/images/beijing-1600.webp`;
-  if (/^https?:\/\//i.test(safe)) return safe;
-  if (safe.startsWith('/')) return `${SITE_ORIGIN}${safe}`;
-  return `${SITE_ORIGIN}/${safe}`;
-}
-
-function stripHtml(value) {
-  return String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
-function sanitizeRichHtml(html) {
-  return String(html || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<(iframe|object|embed|form|input|button|link|meta)[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(iframe|object|embed|form|input|button|link|meta)[^>]*\/?>/gi, '')
-    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
-    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
-    .replace(/\s(href|src)\s*=\s*"javascript:[^"]*"/gi, ' $1="#"')
-    .replace(/\s(href|src)\s*=\s*'javascript:[^']*'/gi, " $1='#'")
-    // The page hero already provides the single H1.
-    .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
-    .replace(/<\/h1>/gi, '</h2>');
-}
-
-function buildTourJsonLd(tour, slug, canonical, image, description) {
-  const graph = [
-    {
-      '@type': 'TouristTrip',
-      name: tour.title,
-      description,
-      image,
-      url: canonical,
-      inLanguage: 'es',
-      provider: { '@type': 'TravelAgency', name: 'ManTravel', url: `${SITE_ORIGIN}/` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Circuitos', item: `${SITE_ORIGIN}/#tours` },
-        { '@type': 'ListItem', position: 3, name: tour.title, item: canonical },
-      ],
-    },
-  ];
-
-  const price = Number(tour.price);
-  if (Number.isFinite(price) && price > 0) {
-    graph[0].offers = {
-      '@type': 'Offer',
-      price,
-      priceCurrency: 'CNY',
-      availability: 'https://schema.org/InStock',
-    };
-  }
-
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
-}
-
-async function renderTourPage(tour, slug) {
-  const data = await getFrontendData();
-  const title = String(tour.title || 'Circuito privado por China').trim();
-  const route = String(tour.route || '').trim();
-  const description = String(tour.description || '').trim();
-  const duration = formatDuration(tour.duration);
-  const highlights = Array.isArray(tour.highlights) ? tour.highlights : [];
-  const detailText = String(tour.detail || '').trim();
-  const cjkCount = (detailText.match(/[㐀-鿿]/g) || []).length;
-  const latinCount = (detailText.match(/[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]/g) || []).length;
-  const detailIsSpanish = detailText.length > 40 && cjkCount <= 5 && latinCount > cjkCount;
-  const detailHtml = detailIsSpanish ? sanitizeRichHtml(marked.parse(detailText)) : '';
-  const price = Number(tour.price);
-  const image = absoluteAssetUrl(tour.image);
-  const canonical = `${SITE_ORIGIN}/tour/${encodeURIComponent(slug)}/`;
-  const metaDescription = (description || stripHtml(detailHtml) || `Circuito privado por China: ${title}.`).slice(0, 160);
-  const priceHtml = Number.isFinite(price) && price > 0
-    ? `<span class="sidebar-price-from">Desde</span><span class="sidebar-price-num">¥${escapeHtml(price.toLocaleString('es-ES'))}</span><span class="sidebar-price-per">/pax</span>`
-    : '<span class="sidebar-price-from">Precio</span><span class="sidebar-price-num">A consultar</span>';
-  const highlightsHtml = highlights.length
-    ? `<ul class="tour-detail-highlights">${highlights
-        .map((item) => `<li><span class="hl-dot"></span>${escapeHtml(item)}</li>`)
-        .join('')}</ul>`
-    : '';
-
-  const content =
-    '<section class="tour-detail-hero">' +
-      `<div class="tour-detail-hero-bg" style="background-image:url('${escapeAttr(image)}')"></div>` +
-      '<div class="tour-detail-hero-overlay"></div>' +
-      '<div class="tour-detail-hero-content">' +
-        `<div class="tour-detail-meta-row"><span class="tour-detail-duration-tag">${escapeHtml(duration)}</span></div>` +
-        `<h1 class="tour-detail-title">${escapeHtml(title)}</h1>` +
-        (route ? `<p class="tour-detail-route-hero">${escapeHtml(route)}</p>` : '') +
-      '</div>' +
-    '</section>' +
-    '<div class="tour-detail-body container">' +
-      '<div class="tour-detail-main">' +
-        (description ? `<p class="tour-detail-desc">${escapeHtml(description)}</p>` : '') +
-        highlightsHtml +
-        (detailHtml ? `<div class="tour-detail-markdown">${detailHtml}</div>` : '') +
-      '</div>' +
-      '<aside class="tour-detail-sidebar">' +
-        '<div class="tour-sidebar-card">' +
-          `<div class="tour-sidebar-price">${priceHtml}</div>` +
-          '<div class="tour-sidebar-info">' +
-            `<div class="sidebar-info-row"><span class="sidebar-info-label">Duración</span><span class="sidebar-info-val">${escapeHtml(duration)}</span></div>` +
-            (route ? `<div class="sidebar-info-row"><span class="sidebar-info-label">Ruta</span><span class="sidebar-info-val">${escapeHtml(route)}</span></div>` : '') +
-            '<div class="sidebar-info-row"><span class="sidebar-info-label">Idioma</span><span class="sidebar-info-val">Guía bilingüe español-chino</span></div>' +
-          '</div>' +
-          '<a href="/#contact-qr" class="btn btn-primary tour-sidebar-cta">Solicitar propuesta</a>' +
-          '<div class="tour-sidebar-qr">' +
-            '<img src="/images/app.webp" alt="Código QR para contactar con ManTravel por WhatsApp" class="tour-sidebar-qr-img" width="340" height="340" loading="lazy" decoding="async" />' +
-            '<p class="tour-sidebar-qr-tip">Escanea para contactar por WhatsApp</p>' +
-          '</div>' +
-        '</div>' +
-      '</aside>' +
-    '</div>' +
-    '<section class="dest-detail-cta"><div class="container dest-detail-cta-inner">' +
-      '<h2 class="dest-detail-cta-title">¿Listo para explorar China?</h2>' +
-      '<p class="dest-detail-cta-desc">Cuéntanos tus fechas y preparamos una propuesta a medida, sin coste.</p><br>' +
-      '<a href="/#contact-qr" class="btn btn-primary">Solicitar propuesta</a>' +
-    '</div></section>' +
-    '<footer class="footer"><div class="container footer-inner">' +
-      '<div class="footer-brand"><span class="logo-icon" aria-hidden="true">&#9772;</span>' +
-      '<span class="footer-logo-text">ManTravel</span>' +
-      '<p>Viajes a China a medida.<br />Guías bilingües, conductores privados y atención 24/7.</p></div>' +
-      '<div class="footer-contact"><h4>Contacto</h4>' +
-      '<p><a href="mailto:travel@mantravel.cn">travel@mantravel.cn</a></p>' +
-      '<p><a href="/faq/">Preguntas frecuentes</a></p>' +
-      '<p><a href="/como-reservar/">Cómo reservar</a></p>' +
-      '<p><a href="/blog/">Guías de viaje</a></p></div>' +
-    '</div><div class="footer-bottom"><p>© 2026 ManTravel · Sitio oficial: worldtravelgo.cn</p></div></footer>';
-
-  let html = await readFile(path.join(SITE_ROOT, 'tour.html'), 'utf8');
-  html = html.replace(/<head>/i, '<head>\n  <base href="/" />');
-  html = translateStaticText(html, data.translations);
-  html = html.replace(
-    /<div class="lang-dropdown" id="langSwitcher">[\s\S]*?<button class="nav-toggle"/,
-    '<button class="nav-toggle"',
-  );
-  html = html.replace(
-    /<script[^>]+src="(?:\.\/)?js\/(?:tour|i18n|lang-menu)\.js[^"]*"[^>]*><\/script>\s*/gi,
-    '',
-  );
-  html = html.replace(
-    /<script[^>]+src="(?:\.\/)?js\/vendor\/marked\.min\.js[^"]*"[^>]*><\/script>\s*/gi,
-    '',
-  );
-  html = html.replace(
-    /<script[^>]+src="\/?js\/analytics\.js[^"]*"[^>]*><\/script>\s*/gi,
-    '',
-  );
-  html = html.replace(
-    /<div id="tourContent" style="display:none;"><\/div>/,
-    `<div id="tourContent">${content}</div>`,
-  );
-  html = html.replace(/<\/head>/i, '<style>#tourLoading{display:none!important}</style></head>');
-
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(`${title} | ManTravel`)}</title>`);
-  html = setMeta(html, 'name="description"', metaDescription);
-  html = setMeta(html, 'property="og:title"', `${title} | ManTravel`);
-  html = setMeta(html, 'property="og:description"', metaDescription);
-  html = setMeta(html, 'property="og:url"', canonical);
-  html = setMeta(html, 'property="og:image"', image);
-  html = setMeta(html, 'property="og:type"', 'product');
-  const headExtras =
-    `<link rel="canonical" href="${escapeAttr(canonical)}" />\n` +
-    `<script type="application/ld+json">${buildTourJsonLd(tour, slug, canonical, image, metaDescription)}</script>\n`;
-  html = html.replace(/<\/head>/i, `${headExtras}</head>`);
-
-  return { html };
-}
-
 function setMeta(html, selector, value) {
   const escaped = escapeAttr(value);
   if (selector === 'title') {
@@ -423,11 +239,6 @@ function translateStaticText(html, translations) {
       return value ? `<${tag}${attrs}>${escapeHtml(value)}</${tag}>` : whole;
     },
   );
-}
-
-function tourPublicPath(tour) {
-  const slug = slugifyTourTitle(tour.title) || `tour-${tour.id}`;
-  return `/tour/${encodeURIComponent(slug)}/`;
 }
 
 function renderTourCard(tour) {
@@ -467,7 +278,7 @@ function renderTourCard(tour) {
     highlights +
     '<div class="city-tour-footer">' +
     `<div class="city-tour-price">${price}</div>` +
-    `<a href="${escapeAttr(tourPublicPath(tour))}" class="btn btn-sm">Ver Detalles</a>` +
+    `<a href="tour.html?id=${encodeURIComponent(tour.id)}" class="btn btn-sm">Ver Detalles</a>` +
     '</div></div></div>'
   );
 }
@@ -664,57 +475,6 @@ async function handleRequest(req, res) {
     if (url.pathname === '/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true, apiBase: API_BASE }));
-      return;
-    }
-
-    // Semantic tour URL: /tour/<slug>/.
-    const tourMatch = /^\/tour\/([a-z0-9-]+)\/?$/.exec(url.pathname);
-    if (tourMatch) {
-      const requestedSlug = tourMatch[1];
-      const tours = await fetchAllTours();
-      const slugs = buildTourSlugMap(tours);
-      const match = [...slugs.entries()].find(([, value]) => value === requestedSlug);
-      const tour = match
-        ? tours.find((item) => String(item.documentId || item.id) === match[0])
-        : null;
-      if (!tour) {
-        send(res, 404, 'Not found', { 'Cache-Control': 'no-store' }, method);
-        return;
-      }
-      slug = requestedSlug;
-      const { html } = await renderTourPage(tour, requestedSlug);
-      console.log(`[bot-render] tour ${slug}: ${tour.title}`);
-      send(res, 200, html, {
-        'X-Bot-Render': 'tour',
-        'Cache-Control': 'private, no-store',
-      }, method);
-      return;
-    }
-
-    // Legacy tour URL: 301 to the semantic URL. If the API is unavailable,
-    // serve the existing JS shell so users can still use the page.
-    if (url.pathname === '/tour.html') {
-      const id = String(url.searchParams.get('id') || '').trim();
-      if (id) {
-        try {
-          const tours = await fetchAllTours();
-          const slugValue = buildTourSlugMap(tours).get(id);
-          if (slugValue) {
-            send(res, 301, '', {
-              Location: `${SITE_ORIGIN}/tour/${encodeURIComponent(slugValue)}/`,
-              'Cache-Control': 'public, max-age=300',
-            }, method);
-            return;
-          }
-        } catch (error) {
-          console.warn(`[bot-render] tour redirect ${id}: ${error.message}`);
-        }
-      }
-      const html = await readFile(path.join(SITE_ROOT, 'tour.html'), 'utf8');
-      send(res, 200, html, {
-        'X-Bot-Render': 'tour-fallback',
-        'Cache-Control': 'no-cache',
-      }, method);
       return;
     }
 

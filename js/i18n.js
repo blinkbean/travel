@@ -6,8 +6,8 @@
 const TRANSLATIONS = {
   zh: {
     /* ---- site ---- */
-    siteTitle: 'ManTravel · 中国旅行定制',
-    logoText: 'ManTravel',
+    siteTitle: '漫旅世界·中国 · ManTravel',
+    logoText: '漫旅世界·中国',
 
     /* ---- navbar ---- */
     navTours: '热门线路',
@@ -95,7 +95,7 @@ const TRANSLATIONS = {
     aboutTag: 'ABOUT US',
     aboutBadgeTxt: '年专注<br>中国旅游',
     aboutTitle: '您在中国的<br>专属旅行伙伴',
-    aboutIntro1: '您好！我是林晓梅，ManTravel的创始人兼首席领队。过去 15 年，我带领来自世界各地的旅行者深入体验真实的中国，不仅仅是走马观花，而是真正融入其中。',
+    aboutIntro1: '您好！我是林晓梅，漫旅世界·中国的创始人兼首席领队。过去 15 年，我带领来自世界各地的旅行者深入体验真实的中国，不仅仅是走马观花，而是真正融入其中。',
     aboutIntro2: '对我们而言，旅行不只是参观景点，更是一段深刻的文化相遇。因此，当您与我们同行，您将获得：',
     aboutL1: '市中心优质酒店，交通便利',
     aboutL2: '地道正宗的中国美食体验',
@@ -114,6 +114,16 @@ const TRANSLATIONS = {
     reviewsTag: 'TESTIMONIALS',
     reviewsTitle: '旅客真实评价',
     reviewsDesc: '每一条评价，都是一段难忘旅途的印记',
+    rev1Text: '"旅程中的每一个细节都安排得井井有条。导游晓梅老师知识渊博，带我们去了普通游客找不到的隐秘小巷，品尝到了最正宗的北京炸酱面。这是我旅行生涯中最特别的一次经历！"',
+    rev1Name: '张先生', rev1Tour: '北京-西安-上海 · 8天',
+    rev2Text: '"西藏之旅超出了我所有的期待。布达拉宫在夕阳下的金色让我至今难忘。全程高原反应的关照非常贴心，氧气、药品都提前准备好了。强烈推荐给所有想深度旅行的朋友！"',
+    rev2Name: '王女士', rev2Tour: '神秘西藏 · 13天',
+    rev3Text: '"作为外国人来中国旅行本来有些担心语言障碍，但全程双语导游解决了所有问题！桂林的山水美得像一幅水墨画，在漓江上漂流的那个清晨，我感觉自己进入了另一个世界。"',
+    rev3Name: '李先生', rev3Tour: '桂林漓江 · 11天',
+    rev4Text: '"张家界让我感觉自己置身阿凡达的世界！玻璃桥走到一半腿都软了，但那种震撼无法用语言描述。全程司机师傅非常专业，酒店选得非常好，早餐丰盛。完全物超所值！"',
+    rev4Name: '陈女士', rev4Tour: '壮美山河 · 12天',
+    rev5Text: '"14天的全景游真的很值！每个城市都有足够的时间深度游览。成都的大熊猫基地是孩子最喜欢的环节，晓梅老师特别为小朋友安排了喂食体验。太贴心了，下次还要带父母再来！"',
+    rev5Name: '赵先生一家', rev5Tour: '中国全景 · 14天',
 
     /* ---- contact ---- */
     contactTag: 'CONTACT US',
@@ -124,7 +134,7 @@ const TRANSLATIONS = {
     contactSupport: '联系客服',
     qrTip: '扫码添加 WhatsApp，直接联系客服',
     contactAddr: '办公地址',
-    contactAddrVal: '地址在确认预订后提供',
+    contactAddrVal: '北京市朝阳区建国路 88 号',
     formTitle: '发送咨询',
     labelName: '您的姓名 *', placeholderName: '请输入姓名',
     labelPhone: '联系电话 *', placeholderPhone: '请输入手机号',
@@ -149,8 +159,8 @@ const TRANSLATIONS = {
     footerDests: '热门目的地',
     footerContactTitle: '联系方式',
     footerGuides: '旅行攻略',
-    footerAddr: '地址在确认预订后提供',
-    footerCopy: '© 2026 ManTravel · 官方网站：worldtravelgo.cn',
+    footerAddr: '北京市朝阳区建国路 88 号',
+    footerCopy: '© 2025 漫旅世界·中国 ManTravel. 保留所有权利.',
 
     /* ---- notices ---- */
     destErrorTitle: '目的地未找到',
@@ -160,7 +170,7 @@ const TRANSLATIONS = {
     tourErrorDesc: '抱歉，您访问的线路页面不存在或已下线。',
     backToTours: '返回线路列表',
 
-    noticesPageTitle: '通知公告 - ManTravel',
+    noticesPageTitle: '通知公告 - 漫旅世界·中国',
     noticesTitle: '通知公告',
     noticesDesc: '最新活动资讯与重要通知，请及时查阅',
     noticesEmpty: '暂无公告内容',
@@ -291,6 +301,16 @@ const TRANSLATIONS = {
     reviewsTag: 'TESTIMONIALS',
     reviewsTitle: 'Real Traveler Reviews',
     reviewsDesc: 'Every review is the mark of an unforgettable journey',
+    rev1Text: '"Every detail of the trip was perfectly arranged. Our guide Xiaomei took us to hidden alleys tourists never find and we tasted the most authentic Beijing Zhajiangmian. This was the most special trip of my travel life!"',
+    rev1Name: 'Mr. Zhang', rev1Tour: 'Beijing–Xi\'an–Shanghai · 8 Days',
+    rev2Text: '"The Tibet trip exceeded all my expectations. The golden glow of the Potala Palace at sunset is something I\'ll never forget. The care for altitude sickness was so thoughtful — oxygen and medicine were prepared in advance. Highly recommended!"',
+    rev2Name: 'Ms. Wang', rev2Tour: 'Mysterious Tibet · 13 Days',
+    rev3Text: '"As a foreigner I was worried about the language barrier, but the bilingual guide solved everything! The scenery of Guilin is as beautiful as an ink painting. That morning on the Li River, I felt I had entered another world."',
+    rev3Name: 'Mr. Li', rev3Tour: 'Guilin Li River · 11 Days',
+    rev4Text: '"Zhangjiajie made me feel like I was inside Avatar! My legs went weak halfway across the Glass Bridge, but the shock is indescribable. The driver was superb, the hotel was excellent. Absolutely worth every penny!"',
+    rev4Name: 'Ms. Chen', rev4Tour: 'Majestic Landscapes · 12 Days',
+    rev5Text: '"The 14-day panorama tour was absolutely worth it! Each city had plenty of time for in-depth exploration. The kids loved the panda base — Xiaomei specially arranged a feeding experience. So thoughtful! We\'ll be back with our parents!"',
+    rev5Name: 'The Zhao Family', rev5Tour: 'China Panorama · 14 Days',
 
     contactTag: 'CONTACT US',
     contactTitle: 'Start Your<br>Exclusive Journey',
@@ -300,7 +320,7 @@ const TRANSLATIONS = {
     contactSupport: 'Contact support',
     qrTip: 'Scan to contact customer service on WhatsApp',
     contactAddr: 'Office Address',
-    contactAddrVal: 'Address shared after booking confirmation',
+    contactAddrVal: '88 Jianguo Road, Chaoyang District, Beijing',
     formTitle: 'Send Inquiry',
     labelName: 'Your Name *', placeholderName: 'Enter your name',
     labelPhone: 'Phone Number *', placeholderPhone: 'Enter your phone number',
@@ -324,8 +344,8 @@ const TRANSLATIONS = {
     footerDests: 'Top Destinations',
     footerContactTitle: 'Contact',
     footerGuides: 'Travel guides',
-    footerAddr: 'Address shared after booking confirmation',
-    footerCopy: '© 2026 ManTravel · Official site: worldtravelgo.cn',
+    footerAddr: '88 Jianguo Road, Chaoyang, Beijing',
+    footerCopy: '© 2025 ManTravel. All rights reserved.',
 
     /* ---- notices ---- */
     destErrorTitle: 'Destination not found',
@@ -466,6 +486,16 @@ const TRANSLATIONS = {
     reviewsTag: 'TESTIMONIOS',
     reviewsTitle: 'Opiniones Reales',
     reviewsDesc: 'Cada reseña es la huella de un viaje inolvidable',
+    rev1Text: '"Cada detalle del viaje estaba perfectamente organizado. Nuestra guía Xiaomei nos llevó a callejones escondidos que los turistas normales nunca encuentran y probamos el auténtico Zhajiangmian de Pekín. ¡Fue el viaje más especial de mi vida!"',
+    rev1Name: 'Sr. Zhang', rev1Tour: 'Pekín–Xi\'an–Shanghái · 8 Días',
+    rev2Text: '"El viaje al Tíbet superó todas mis expectativas. El brillo dorado del Palacio Potala al atardecer es algo que nunca olvidaré. La atención por el mal de altura fue muy detallista — oxígeno y medicamento preparados de antemano. ¡Muy recomendado!"',
+    rev2Name: 'Sra. Wang', rev2Tour: 'Tíbet Misterioso · 13 Días',
+    rev3Text: '"De viajero extranjero me preocupaba la barrera del idioma, ¡pero el guía bilingüe resolvió todo! Los paisajes de Guilin son tan hermosos como una pintura de tinta. Aquella mañana en el Río Li sentí que entraba en otro mundo."',
+    rev3Name: 'Sr. Li', rev3Tour: 'Río Li de Guilin · 11 Días',
+    rev4Text: '"¡Zhangjiajie me hizo sentir dentro de Avatar! A mitad del Puente de Cristal las piernas me temblaban, pero esa impresión es indescriptible. El conductor fue muy profesional, el hotel excelente. ¡Totalmente vale la pena!"',
+    rev4Name: 'Sra. Chen', rev4Tour: 'Paisajes Majestuosos · 12 Días',
+    rev5Text: '"¡El tour panorámico de 14 días mereció cada céntimo! Cada ciudad tuvo tiempo suficiente para explorar a fondo. A los niños les encantó la base de pandas — Xiaomei organizó una experiencia especial de alimentación. ¡Volveremos con los abuelos!"',
+    rev5Name: 'La Familia Zhao', rev5Tour: 'Panorama de China · 14 Días',
 
     contactTag: 'CONTACTO',
     contactTitle: 'Inicia Tu<br>Viaje Exclusivo',
@@ -475,7 +505,7 @@ const TRANSLATIONS = {
     contactSupport: 'Contactar con soporte',
     qrTip: 'Escanea para contactar al servicio al cliente por WhatsApp',
     contactAddr: 'Dirección',
-    contactAddrVal: 'Dirección disponible al confirmar la reserva',
+    contactAddrVal: 'Calle Jianguo 88, Chaoyang, Pekín',
     formTitle: 'Enviar Consulta',
     labelName: 'Tu Nombre *', placeholderName: 'Introduce tu nombre',
     labelPhone: 'Teléfono *', placeholderPhone: 'Introduce tu teléfono',
@@ -499,8 +529,8 @@ const TRANSLATIONS = {
     footerDests: 'Destinos Populares',
     footerContactTitle: 'Contacto',
     footerGuides: 'Guías de viaje',
-    footerAddr: 'Dirección disponible al confirmar la reserva',
-    footerCopy: '© 2026 ManTravel · Sitio oficial: worldtravelgo.cn',
+    footerAddr: 'Calle Jianguo 88, Chaoyang, Pekín',
+    footerCopy: '© 2025 ManTravel. Todos los derechos reservados.',
 
     /* ---- notices ---- */
     destErrorTitle: 'Destino no encontrado',
