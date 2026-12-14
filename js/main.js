@@ -1172,8 +1172,29 @@
     var data = (!useFallback && cached && cached.length) ? cached : null;
 
     if (!data) {
-      track.innerHTML = getFallbackReviewsHtml(lang);
+      // No verified reviews yet: hide the whole section instead of showing
+      // hardcoded sample testimonials. It reappears automatically when the
+      // reviews collection has published entries.
+      var section = document.getElementById('reviews');
+      if (section) {
+        section.hidden = true;
+        section.style.display = 'none';
+      }
+      document.querySelectorAll('[data-i18n="navReviews"]').forEach(function (link) {
+        link.hidden = true;
+        link.style.display = 'none';
+      });
+      return;
     } else {
+      var reviewsSection = document.getElementById('reviews');
+      if (reviewsSection) {
+        reviewsSection.hidden = false;
+        reviewsSection.style.display = '';
+      }
+      document.querySelectorAll('[data-i18n="navReviews"]').forEach(function (link) {
+        link.hidden = false;
+        link.style.display = '';
+      });
       track.innerHTML = data.map(function (item) {
         var text = pickLocalized(item, 'text', lang);
         var tourLabel = pickLocalized(item, 'tour_label', lang);
@@ -1257,54 +1278,11 @@
     }
   }
 
-  function getFallbackReviewsHtml(lang) {
-    var fallback = [
-      { avatar: '张', nameZh: '张先生', nameEn: 'Mr. Zhang', nameEs: 'Sr. Zhang', country: 'cn',
-        textZh: '旅程中的每一个细节都安排得井井有条。导游知识渊博，带我们去了普通游客找不到的隐秘小巷，品尝到了最正宗的北京炸酱面。这是我旅行生涯中最特别的一次经历！',
-        textEn: 'Every detail of the trip was meticulously arranged. The guide was knowledgeable and took us to hidden alleys ordinary tourists never find. Truly the most special trip of my life!',
-        textEs: 'Cada detalle del viaje estuvo perfectamente organizado. El guía nos llevó a callejones escondidos que los turistas normales no encuentran. ¡La experiencia más especial de mi vida!',
-        tourZh: '北京-西安-上海 · 8天', tourEn: 'Beijing-Xi\'an-Shanghai · 8 days', tourEs: 'Pekín-Xi\'an-Shanghai · 8 días' },
-      { avatar: '王', nameZh: '王女士', nameEn: 'Ms. Wang', nameEs: 'Sra. Wang', country: 'cn',
-        textZh: '西藏之旅超出了我所有的期待。布达拉宫在夕阳下的金色让我至今难忘。全程高原反应的关照非常贴心，氧气、药品都提前准备好了。强烈推荐！',
-        textEn: 'The Tibet journey exceeded all my expectations. The golden Potala Palace at sunset is unforgettable. The altitude care was very thoughtful. Highly recommended!',
-        textEs: 'El viaje al Tíbet superó todas mis expectativas. El Palacio Potala dorado al atardecer es inolvidable. ¡Muy recomendado!',
-        tourZh: '神秘西藏 · 13天', tourEn: 'Mystical Tibet · 13 days', tourEs: 'Tíbet Místico · 13 días' },
-      { avatar: '李', nameZh: '李先生', nameEn: 'Mr. Li', nameEs: 'Sr. Li', country: 'de',
-        textZh: '作为外国人来中国旅行本来有些担心语言障碍，但全程双语导游解决了所有问题！桂林的山水美得像一幅水墨画，在漓江上漂流的那个清晨令人终生难忘。',
-        textEn: 'I was worried about language barriers as a foreigner, but our bilingual guide solved everything! Guilin\'s landscapes look just like a Chinese ink painting. Unforgettable.',
-        textEs: 'Tenía miedo de la barrera del idioma, pero nuestro guía bilingüe resolvió todo. Los paisajes de Guilin parecen una pintura china. Inolvidable.',
-        tourZh: '桂林漓江 · 11天', tourEn: 'Guilin Li River · 11 days', tourEs: 'Río Li de Guilin · 11 días' },
-      { avatar: '陈', nameZh: '陈女士', nameEn: 'Ms. Chen', nameEs: 'Sra. Chen', country: 'us',
-        textZh: '张家界让我感觉自己置身阿凡达的世界！玻璃桥走到一半腿都软了，但那种震撼无法用语言描述。完全物超所值！',
-        textEn: 'Zhangjiajie made me feel like I was in the Avatar world! My legs went weak halfway across the glass bridge, but the view was indescribable. Absolutely worth every penny!',
-        textEs: '¡Zhangjiajie me hizo sentir en el mundo de Avatar! Las piernas me temblaron en el puente de cristal, pero la vista fue indescriptible. ¡Totalmente vale la pena!',
-        tourZh: '壮美山河 · 12天', tourEn: 'Grand Landscapes · 12 days', tourEs: 'Paisajes Magníficos · 12 días' },
-      { avatar: '赵', nameZh: '赵先生一家', nameEn: 'Zhao Family', nameEs: 'Familia Zhao', country: 'jp',
-        textZh: '14天的全景游真的很值！每个城市都有足够的时间深度游览。成都的大熊猫基地是孩子最喜欢的环节。太贴心了，下次还要带父母再来！',
-        textEn: 'The 14-day panoramic tour was truly worth it! Each city had enough time for in-depth exploration. The Chengdu Panda Base was the kids\' favorite. We\'ll definitely be back!',
-        textEs: '¡El tour panorámico de 14 días realmente valió la pena! La base de pandas de Chengdu fue la favorita de los niños. ¡Definitivamente volveremos!',
-        tourZh: '中国全景 · 14天', tourEn: 'China Panorama · 14 days', tourEs: 'Panorama de China · 14 días' }
-    ];
-
-    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
-    var moreLabel = (t && t.reviewMore) || 'Read full review';
-
-    return fallback.map(function (r) {
-      var name = lang === 'en' ? r.nameEn : lang === 'es' ? r.nameEs : r.nameZh;
-      var text = lang === 'en' ? r.textEn : lang === 'es' ? r.textEs : r.textZh;
-      var tour = lang === 'en' ? r.tourEn : lang === 'es' ? r.tourEs : r.tourZh;
-      var flagClass = r.country ? ' has-flag' : '';
-      var flagStyle = r.country ? ' style="--flag-url: url(\'https://flagcdn.com/w160/' + r.country + '.png\')"' : '';
-      return '<div class="review-card' + flagClass + '"' + flagStyle + '>' +
-        '<div class="review-stars" aria-hidden="true">★★★★★</div>' +
-        '<p class="review-text">"' + escapeHtml(text) + '"</p>' +
-        '<div class="review-author">' +
-          '<div class="review-avatar" aria-hidden="true">' + escapeHtml(r.avatar) + '</div>' +
-          '<div><strong>' + escapeHtml(name) + '</strong><span>' + escapeHtml(tour) + '</span></div>' +
-        '</div>' +
-        '<button type="button" class="review-more">' + escapeHtml(moreLabel) + '</button>' +
-      '</div>';
-    }).join('');
+  // Placeholder testimonials were removed on 2026-12-14. Reviews are now
+  // rendered only from published CMS entries; when there are none, the
+  // section is hidden by renderReviews().
+  function getFallbackReviewsHtml() {
+    return '';
   }
 
   _bindReviewModal();

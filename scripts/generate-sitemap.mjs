@@ -12,6 +12,7 @@
 import { readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { buildTourSlugMap } from './lib/tour-slug.mjs';
 
 const SITE_URL = (process.env.SITE_URL || 'https://worldtravelgo.cn').replace(/\/+$/, '');
 const API_URL = (process.env.API_URL || SITE_URL).replace(/\/+$/, '');
@@ -33,6 +34,9 @@ const CITY_SLUGS = [
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/blog/', changefreq: 'weekly', priority: '0.7' },
+  { path: '/faq/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/como-reservar/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/transporte/', changefreq: 'monthly', priority: '0.6' },
   { path: '/privacy/', changefreq: 'yearly', priority: '0.3' },
   { path: '/notices.html', changefreq: 'weekly', priority: '0.5' },
 ];
@@ -131,25 +135,24 @@ async function main() {
   await addBlogPages(entries, seen);
 
   for (const slug of CITY_SLUGS) {
-    addUrl(entries, seen, {
-      path: `/city.html?slug=${encodeURIComponent(slug)}`,
-      changefreq: 'weekly',
-      priority: '0.8',
-    });
-    // AI-facing clean URL: fully rendered HTML for crawlers that do not
-    // execute JS. Googlebot/Bingbot are disallowed from /city/ in robots.txt.
+    // Canonical city URL: fully rendered HTML at /city/<slug>/.
+    // /city.html?slug=... remains available for users and old links,
+    // but its canonical (set in city.js) points here.
     addUrl(entries, seen, {
       path: `/city/${encodeURIComponent(slug)}/`,
       changefreq: 'weekly',
-      priority: '0.6',
+      priority: '0.8',
     });
   }
 
+  const tourSlugs = buildTourSlugMap(tours);
   for (const tour of tours) {
     const id = tour.documentId || tour.id;
     if (!id) continue;
+    const slug = tourSlugs.get(String(id));
+    if (!slug) continue;
     addUrl(entries, seen, {
-      path: `/tour.html?id=${encodeURIComponent(id)}`,
+      path: `/tour/${encodeURIComponent(slug)}/`,
       lastmod: lastmod(tour.updatedAt),
       changefreq: 'weekly',
       priority: '0.9',
