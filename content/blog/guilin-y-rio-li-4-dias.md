@@ -193,7 +193,7 @@ No es imprescindible en Guilin y Yangshuo, pero fuera de las zonas turísticas e
 
 La ruta funciona porque combina tres escalas distintas sin cruzar medio país: la ciudad de Guilin, los arrozales de Longji y el río Li hasta Yangshuo. Si eliges bien la temporada y reservas el crucero con antelación, cuatro días son suficientes para entender por qué este paisaje aparece en tantas pinturas chinas.
 
-[**Ver circuitos por China**](https://worldtravelgo.cn/#tours) · [**Ver Guilin en nuestra web**](https://worldtravelgo.cn/city.html?slug=guilin) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
+[**Ver circuitos por China**](https://worldtravelgo.cn/#tours) · [**Ver Guilin en nuestra web**](https://worldtravelgo.cn/city/guilin/) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
 
 ---
 

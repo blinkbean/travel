@@ -13,36 +13,30 @@
   <meta property="og:locale" content="es_ES" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css?v=20261211b" />
+  <link rel="stylesheet" href="css/style.css?v=20261217" />
   <link rel="stylesheet" href="css/tour.css?v=20261208180428" />
   <script src="js/vendor/marked.min.js?v=20261208180428" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" /></noscript>
-  <script>
-    (function () {
-      var lang = localStorage.getItem('mantravel_lang') || 'es';
-      document.documentElement.lang = { zh: 'zh-CN', en: 'en', es: 'es' }[lang] || lang;
-    })();
-  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="skipToContent">跳到主要内容</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Saltar al contenido principal</a>
 
-  <!-- ===== 导航栏 ===== -->
+  
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="index.html" class="logo">
         <span class="logo-icon" aria-hidden="true">&#9772;</span>
-        <span class="logo-text" data-i18n="logoText">漫旅中国</span>
+        <span class="logo-text" data-i18n="logoText">ManTravel</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="index.html#tours" data-i18n="navTours">热门线路</a>
-        <a href="index.html#destinations" data-i18n="navDest">精选目的地</a>
-        <a href="index.html#about" data-i18n="navAbout">关于我们</a>
-        <a href="index.html#reviews" data-i18n="navReviews">旅客评价</a>
-        <a href="index.html#contact-qr" class="btn-nav" data-i18n="navContact">定制行程</a>
+        <a href="index.html#tours" data-i18n="navTours">Circuitos</a>
+        <a href="index.html#destinations" data-i18n="navDest">Destinos</a>
+        <a href="index.html#about" data-i18n="navAbout">Nosotros</a>
+        <a href="index.html#reviews" data-i18n="navReviews">Opiniones</a>
+        <a href="index.html#contact-qr" class="btn-nav" data-i18n="navContact">Viaje a Medida</a>
       </nav>
       <div class="lang-dropdown" id="langSwitcher">
         <button class="lang-current" id="langDropdownBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langOptions">
@@ -52,18 +46,16 @@
             <line x1="1.5" y1="7" x2="18.5" y2="7" stroke="currentColor" stroke-width="1.4"/>
             <line x1="1.5" y1="13" x2="18.5" y2="13" stroke="currentColor" stroke-width="1.4"/>
           </svg>
-          <span id="langLabel">中文</span>
+          <span id="langLabel">Español</span>
           <svg class="lang-chevron" viewBox="0 0 12 8" fill="none">
             <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <ul class="lang-options" id="langOptions" role="listbox" aria-label="Language">
-          <li class="lang-option active" data-lang="zh" role="option" tabindex="-1" aria-selected="false">中文</li>
-          <li class="lang-option" data-lang="en" role="option" tabindex="-1" aria-selected="false">English</li>
           <li class="lang-option" data-lang="es" role="option" tabindex="-1" aria-selected="true">Español</li>
         </ul>
       </div>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单" data-i18n-aria="navAriaMenu" aria-expanded="false" aria-controls="navLinks">
+      <button class="nav-toggle" id="navToggle" aria-label="Menú" data-i18n-aria="navAriaMenu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -71,7 +63,7 @@
 
   <main id="main-content" tabindex="-1">
 
-  <!-- ===== 加载中状态 ===== -->
+  
   <div class="tour-detail-loading" id="tourLoading">
     <div class="tour-loading-hero dest-skeleton-block"></div>
     <div class="tour-loading-body container">
@@ -83,26 +75,26 @@
     </div>
   </div>
 
-  <!-- ===== 错误状态 ===== -->
+  
   <div class="tour-detail-error" id="tourError" style="display:none;">
     <div class="tour-detail-error-inner">
       <p class="tour-detail-error-icon" aria-hidden="true">🗺️</p>
-      <h2 data-i18n="tourErrorTitle">线路未找到</h2>
-      <p data-i18n="tourErrorDesc">抱歉，您访问的线路页面不存在或已下线。</p>
-      <a href="index.html#tours" class="btn btn-primary" data-i18n="backToTours">返回线路列表</a>
+      <h2 data-i18n="tourErrorTitle">Circuito no encontrado</h2>
+      <p data-i18n="tourErrorDesc">Lo sentimos, la página del circuito que buscas no existe o ha sido retirada.</p>
+      <a href="index.html#tours" class="btn btn-primary" data-i18n="backToTours">Volver a circuitos</a>
     </div>
   </div>
 
-  <!-- ===== 主内容（由 JS 渲染） ===== -->
+  
   <div id="tourContent" style="display:none;"></div>
 
   </main>
 
-  <!-- ===== 回到顶部 ===== -->
-  <button class="back-to-top" id="backToTop" aria-label="回到顶部" data-i18n-aria="backToTop">&#8679;</button>
+  
+  <button class="back-to-top" id="backToTop" aria-label="Volver arriba" data-i18n-aria="backToTop">&#8679;</button>
 
-  <script src="js/i18n.js?v=20261211" defer></script>
-  <script src="js/tour.js?v=20261210c" defer></script>
+  <script src="js/i18n.js?v=20261217" defer></script>
+  <script src="js/tour.js?v=20261217" defer></script>
   <script src="js/lang-menu.js?v=20261208180428" defer></script>
   <script src="/js/analytics.js?v=20261211" defer></script>
 </body>

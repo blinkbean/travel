@@ -131,17 +131,11 @@ async function main() {
   await addBlogPages(entries, seen);
 
   for (const slug of CITY_SLUGS) {
-    addUrl(entries, seen, {
-      path: `/city.html?slug=${encodeURIComponent(slug)}`,
-      changefreq: 'weekly',
-      priority: '0.8',
-    });
-    // AI-facing clean URL: fully rendered HTML for crawlers that do not
-    // execute JS. Googlebot/Bingbot are disallowed from /city/ in robots.txt.
+    // Canonical city URL: fully rendered HTML at /city/<slug>/.
     addUrl(entries, seen, {
       path: `/city/${encodeURIComponent(slug)}/`,
       changefreq: 'weekly',
-      priority: '0.6',
+      priority: '0.8',
     });
   }
 

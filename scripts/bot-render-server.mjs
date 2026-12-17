@@ -157,6 +157,26 @@ function splitTourRoute(value) {
   return text.split('→').map((part) => part.trim()).filter(Boolean);
 }
 
+function localizeBadge(value) {
+  const text = String(value || '').trim();
+  const map = {
+    '热门': 'Popular',
+    '推荐': 'Recomendado',
+    'Hot ~': 'Popular',
+    'popular': 'Popular',
+    'new': 'Nuevo',
+  };
+  if (map[text]) return map[text];
+  return /[㐀-鿿]/.test(text) ? '' : text;
+}
+
+function cleanHighlights(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .map((item) => String(item == null ? '' : item).trim())
+    .filter((item) => item && !/[㐀-鿿]/.test(item));
+}
+
 function normalizeApiTour(item, fallbackImage) {
   const title = String(item.title || '').trim();
   const description = String(item.description || '').trim();
@@ -170,10 +190,10 @@ function normalizeApiTour(item, fallbackImage) {
     route,
     routeStops: splitTourRoute(route),
     duration: formatDuration(item.duration),
-    highlights: Array.isArray(item.highlights) ? item.highlights : [],
+    highlights: cleanHighlights(item.highlights),
     price: Number.isFinite(price) && price > 0 ? price : null,
     image,
-    badge: String(item.badge || '').trim(),
+    badge: localizeBadge(item.badge),
     tag: String(item.tag || '').trim(),
   };
 }
@@ -186,10 +206,10 @@ function normalizeStaticTour(item, fallbackImage) {
     route: (item.route && item.route.es) || '',
     routeStops: splitTourRoute((item.route && item.route.es) || ''),
     duration: item.days ? `${item.days} días` : 'Itinerario a medida',
-    highlights: Array.isArray(item.highlights) ? item.highlights : [],
+    highlights: cleanHighlights(item.highlights),
     price: Number.isFinite(Number(item.price)) && Number(item.price) > 0 ? Number(item.price) : null,
     image: fallbackImage,
-    badge: String(item.badge || '').trim(),
+    badge: localizeBadge(item.badge),
     tag: String(item.tag || '').trim(),
   };
 }
@@ -415,7 +435,7 @@ async function renderCityPage(slug, publicPath) {
   // Tour grid: replace skeleton cards up to the empty-state comment.
   const cards = tours.map(renderTourCard).join('');
   html = html.replace(
-    /(<div class="city-tours-grid" id="cityToursGrid">)[\s\S]*?(<\/div>\s*<!-- 无线路提示 -->)/,
+    /(<div class="city-tours-grid" id="cityToursGrid">)[\s\S]*?(<\/div>\s*<div class="city-empty")/,
     `$1${cards}$2`,
   );
   html = html.replace(

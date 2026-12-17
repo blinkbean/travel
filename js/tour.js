@@ -50,8 +50,8 @@
 
   /* ---- i18n ---- */
   var LANG_KEY = 'mantravel_lang';
-  var currentLang = localStorage.getItem(LANG_KEY) || 'es';
-  var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
+  var currentLang = 'es';
+  var LANG_LABELS = { es: 'Español' };
 
   function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
@@ -123,7 +123,7 @@
 
   function loadTourDetail() {
     if (!tourId) { showError(); return; }
-    var langs = ['zh', 'en', 'es'];
+    var langs = ['es'];
     Promise.all(langs.map(function (lang) {
       return fetch(localizedApiUrl(BASE_URL + '/api/tours/' + encodeURIComponent(tourId), lang))
         .then(function (res) { return res.json(); })
@@ -188,7 +188,7 @@
   function renderTourDetail(lang) {
     if (!_tourVersions) return;
 
-    var d = _tourVersions[lang] || _tourVersions.zh || _tourVersions.en || _tourVersions.es;
+    var d = _tourVersions[lang] || _tourVersions.es;
     if (!d) return;
     var title    = pickLocalized(d, 'title', lang);
     var route    = pickLocalized(d, 'route', lang);
@@ -223,13 +223,13 @@
     }).join('');
 
     /* ---- price label ---- */
-    var priceLabel = (t && t.priceFrom) || (lang === 'en' ? 'From' : lang === 'es' ? 'Desde' : '起价');
-    var perLabel = (t && t.pricePer) || (lang === 'en' ? '/person' : lang === 'es' ? '/persona' : '/人');
-    var ctaLabel = lang === 'en' ? 'Book This Tour' : lang === 'es' ? 'Reservar ahora' : '立即预订此线路';
-    var backLabel = (t && t.tourBack) || (lang === 'en' ? 'Back' : lang === 'es' ? 'Volver' : '返回');
-    var qrTip = (t && t.qrTip) || (lang === 'en' ? 'Scan to contact customer service on WhatsApp' : lang === 'es' ? 'Escanea para contactar al servicio al cliente por WhatsApp' : '扫码添加 WhatsApp，直接联系客服');
-    var supportLabel = (t && t.contactSupport) || (lang === 'en' ? 'Contact support' : lang === 'es' ? 'Contactar con soporte' : '联系客服');
-    var closeLabel = (t && t.closeDialog) || (lang === 'en' ? 'Close' : lang === 'es' ? 'Cerrar' : '关闭');
+    var priceLabel = (t && t.priceFrom) || 'Desde';
+    var perLabel = (t && t.pricePer) || '/persona';
+    var ctaLabel = 'Reservar ahora';
+    var backLabel = (t && t.tourBack) || 'Volver';
+    var qrTip = (t && t.qrTip) || 'Escanea para contactar al servicio al cliente por WhatsApp';
+    var supportLabel = (t && t.contactSupport) || 'Contactar con soporte';
+    var closeLabel = (t && t.closeDialog) || 'Cerrar';
 
     var html =
       /* Hero */
@@ -272,8 +272,8 @@
       /* CTA footer */
       '<section class="dest-detail-cta">' +
         '<div class="container dest-detail-cta-inner">' +
-          '<h2 class="dest-detail-cta-title">' + escapeHtml(lang === 'en' ? 'Ready to explore China?' : lang === 'es' ? '¿Listo para explorar China?' : '准备好踏上旅途了吗？') + '</h2>' +
-          '<p class="dest-detail-cta-desc">' + escapeHtml(lang === 'en' ? 'Tell us your travel dream and we\'ll create a tailor-made itinerary for you.' : lang === 'es' ? 'Cuéntanos tu sueño de viaje y crearemos un itinerario a medida.' : '告诉我们您的旅行梦想，我们将在 24 小时内为您量身定制专属行程') + '</p>' +
+          '<h2 class="dest-detail-cta-title">' + escapeHtml('¿Listo para explorar China?') + '</h2>' +
+          '<p class="dest-detail-cta-desc">' + escapeHtml('Cuéntanos tu sueño de viaje y crearemos un itinerario a medida.') + '</p>' +
           '<br>' +
           '<a href="index.html#contact-qr" class="btn btn-primary">' + escapeHtml(ctaLabel) + '</a>' +
         '</div>' +
@@ -284,18 +284,18 @@
         '<div class="container footer-inner">' +
           '<div class="footer-brand">' +
             '<span class="logo-icon" aria-hidden="true">&#9772;</span>' +
-            '<span class="footer-logo-text" data-i18n="logoText">漫旅世界·中国</span>' +
-            '<p data-i18n-html="footerBrand">让每一次旅行<br>都成为生命中最美的故事</p>' +
+            '<span class="footer-logo-text" data-i18n="logoText">ManTravel</span>' +
+            '<p data-i18n-html="footerBrand">Viajes a China a medida.<br />Guías bilingües, conductores privados y atención 24/7.</p>' +
           '</div>' +
           '<div class="footer-contact">' +
-            '<h4 data-i18n="footerContactTitle">联系方式</h4>' +
-            '<p>travel@mantravel.cn</p>' +
+            '<h4 data-i18n="footerContactTitle">Contacto</h4>' +
+            '<p><a href="mailto:travel@mantravel.cn">travel@mantravel.cn</a></p>' +
             '<p>+86 138 0000 1234</p>' +
-            '<p data-i18n="footerAddr">北京市朝阳区建国路 88 号</p>' +
+            '<p data-i18n="footerAddr">Dirección disponible al confirmar la reserva</p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<p data-i18n="footerCopy">© 2025 漫旅世界·中国 ManTravel. 保留所有权利.</p>' +
+          '<p data-i18n="footerCopy">© 2026 ManTravel · Sitio oficial: worldtravelgo.cn</p>' +
         '</div>' +
       '</footer>';
 

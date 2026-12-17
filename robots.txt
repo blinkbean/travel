@@ -1,9 +1,3 @@
-User-agent: Googlebot
-Disallow: /city/
-
-User-agent: Bingbot
-Disallow: /city/
-
 User-agent: *
 Allow: /
 Disallow: /admin

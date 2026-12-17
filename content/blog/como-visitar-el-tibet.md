@@ -204,7 +204,7 @@ Sí si toleras la altura y no te importa pasar dos días largos de coche. Si pre
 
 El Tíbet exige planificación, pero no es inaccesible. Con una agencia autorizada, el permiso tramitado con tiempo y una ruta que respete la aclimatación, ocho días dan para ver Lhasa, los lagos, Shigatse y el Everest sin convertir el viaje en una prueba física. La clave es aceptar el ritmo que impone la altura y la normativa, y dejar que el paisaje haga el resto.
 
-[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Lhasa en nuestra web**](https://worldtravelgo.cn/city.html?slug=lhasa) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
+[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Lhasa en nuestra web**](https://worldtravelgo.cn/city/lhasa/) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
 
 ---
 

@@ -137,13 +137,13 @@ Capital imperial, con la Ciudad Prohibida, la Plaza de Tiananmen, el Templo del 
 
 *La Ciudad Prohibida, el corazón imperial de Pekín.*
 
-[Ver guía de Pekín](https://worldtravelgo.cn/city.html?slug=beijing)
+[Ver guía de Pekín](https://worldtravelgo.cn/city/beijing/)
 
 ### Xi'an
 
 Antigua capital de la Ruta de la Seda y hogar de los guerreros de terracota. Su muralla urbana es una de las mejor conservadas del país.
 
-[Ver guía de Xi'an](https://worldtravelgo.cn/city.html?slug=xian)
+[Ver guía de Xi'an](https://worldtravelgo.cn/city/xian/)
 
 ### Shanghái
 
@@ -153,7 +153,7 @@ La China moderna: el Bund, Pudong, el jardín Yuyuan y los barrios de Xintiandi 
 
 *El skyline de Pudong desde el Bund, una de las vistas nocturnas más famosas de China.*
 
-[Ver guía de Shanghái](https://worldtravelgo.cn/city.html?slug=shanghai)
+[Ver guía de Shanghái](https://worldtravelgo.cn/city/shanghai/)
 
 ### Guilin y Yangshuo
 
@@ -163,7 +163,7 @@ Paisajes kársticos, el río Li y el campo alrededor de Yangshuo. Ideal para com
 
 *Una balsa tradicional en el río Li, cerca de Yangshuo.*
 
-[Ver guía de Guilin](https://worldtravelgo.cn/city.html?slug=guilin)
+[Ver guía de Guilin](https://worldtravelgo.cn/city/guilin/)
 
 ### Chengdu
 
@@ -173,7 +173,7 @@ Pandas, cocina picante y una cultura de té y calma. Una parada muy recomendable
 
 *Un panda gigante en Chengdu, uno de los grandes atractivos de la ciudad.*
 
-[Ver guía de Chengdu](https://worldtravelgo.cn/city.html?slug=chengdu)
+[Ver guía de Chengdu](https://worldtravelgo.cn/city/chengdu/)
 
 ### Zhangjiajie
 
@@ -183,13 +183,13 @@ Las montañas que inspiraron *Avatar*: pilares de piedra, niebla y rutas de send
 
 *Los pilares de arenisca de Zhangjiajie, entre la niebla.*
 
-[Ver guía de Zhangjiajie](https://worldtravelgo.cn/city.html?slug=zhangjiajie)
+[Ver guía de Zhangjiajie](https://worldtravelgo.cn/city/zhangjiajie/)
 
 ### Tíbet
 
 Lhasa, el Palacio Potala y paisajes de altura. Necesita permisos especiales y una planificación distinta al resto de China; no lo dejes para el final del viaje si no tienes experiencia en altitud.
 
-[Ver guía de Lhasa](https://worldtravelgo.cn/city.html?slug=lhasa)
+[Ver guía de Lhasa](https://worldtravelgo.cn/city/lhasa/)
 
 ## Cómo moverte por China
 
@@ -252,7 +252,7 @@ Algunos platos para no perderte:
 Consejos para pedir:
 
 - Si no hablas chino, usa el traductor con fotos o pide el menú con imágenes.
-- “No picante” se dice **bú là** (不辣). “Sin carne” es más complicado; pregunta por verduras y tofu.
+- “No picante” se dice **bú là**. “Sin carne” es más complicado; pregunta por verduras y tofu.
 - El agua del grifo no se bebe. Pide agua embotellada o hervida.
 - Si tienes alergias, lleva una tarjeta escrita en chino con tus restricciones.
 - En mercados y puestos, come donde haya movimiento local y comida recién hecha.
@@ -263,11 +263,11 @@ El idioma oficial es el **mandarín** (putonghua), aunque hay muchos dialectos. 
 
 Aprende algunas frases básicas:
 
-- **Nǐ hǎo** (你好): hola.
-- **Xièxie** (谢谢): gracias.
-- **Duìbuqǐ** (对不起): perdón.
-- **Duōshao qián?** (多少钱?): ¿cuánto cuesta?
-- **Bú yào** (不要): no lo quiero / sin eso.
+- **Nǐ hǎo** : hola.
+- **Xièxie** : gracias.
+- **Duìbuqǐ** : perdón.
+- **Duōshao qián?** : ¿cuánto cuesta?
+- **Bú yào** : no lo quiero / sin eso.
 
 Costumbres útiles:
 

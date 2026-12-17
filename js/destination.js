@@ -62,8 +62,8 @@
 
   /* ---- i18n ---- */
   var LANG_KEY = 'mantravel_lang';
-  var currentLang = localStorage.getItem(LANG_KEY) || 'es';
-  var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
+  var currentLang = 'es';
+  var LANG_LABELS = { es: 'Español' };
 
   function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
@@ -138,7 +138,7 @@
       showError();
       return;
     }
-    var langs = ['zh', 'en', 'es'];
+    var langs = ['es'];
     Promise.all(langs.map(function (lang) {
       return fetch(localizedApiUrl(BASE_URL + '/api/destinations?filters[dest_value][$eq]=' + encodeURIComponent(slug) + '&pagination[limit]=1', lang))
         .then(function (res) { return res.json(); })
@@ -161,7 +161,7 @@
   function renderDestDetail(lang) {
     if (!_destVersions) return;
 
-    var d = _destVersions[lang] || _destVersions.zh || _destVersions.en || _destVersions.es;
+    var d = _destVersions[lang] || _destVersions.es;
     if (!d) return;
     var name = pickLocalized(d, 'name', lang);
     var subtitle = pickLocalized(d, 'subtitle', lang);
@@ -174,11 +174,7 @@
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       var plain = String(subtitle || mdContent || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      var metaText = lang === 'es'
-        ? 'Guía de viaje de ' + name + ': ' + plain + '. Descubre qué ver, cuándo viajar y circuitos recomendados.'
-        : lang === 'en'
-          ? 'Travel guide to ' + name + ': ' + plain + '. Discover what to see, when to go and recommended tours.'
-          : name + '旅行指南：' + plain + '。了解景点、最佳旅行时间和推荐线路。';
+      var metaText = 'Guía de viaje de ' + name + ': ' + plain + '. Descubre qué ver, cuándo viajar y circuitos recomendados.';
       meta.setAttribute('content', metaText.slice(0, 160));
     }
 

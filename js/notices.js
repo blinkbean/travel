@@ -53,7 +53,7 @@
     card.className = 'notice-card';
 
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
-    var fallback = (t && t.noticesFallbackTitle) || '通知';
+    var fallback = (t && t.noticesFallbackTitle) || 'Aviso';
     var title = pickLocalized(notice, 'title', lang) || (fallback + ' #' + (idx + 1));
     var subtitle = pickLocalized(notice, 'subtitle', lang);
     var time = formatTime(notice.time || notice.publishedAt || notice.createdAt);
@@ -114,18 +114,18 @@
   }
 
   function loadNotices(lang) {
-    var requestedLang = lang || localStorage.getItem('mantravel_lang') || 'es';
+    var requestedLang = lang || 'es';
     fetch(localizedApiUrl(BASE_URL + '/api/notices/list', requestedLang))
       .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
       .then(function (json) {
-        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+        if (requestedLang !== ('es')) return;
         renderList(json && json.data, requestedLang);
       })
       .catch(function () {
         fetch(localizedApiUrl(BASE_URL + '/api/notices?sort[0]=time:desc&sort[1]=sort_order:asc&sort[2]=createdAt:desc&populate=img,qr_img', requestedLang))
           .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
           .then(function (json) {
-            if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+            if (requestedLang !== ('es')) return;
             renderList(json && json.data, requestedLang);
           })
           .catch(function () { renderList([], requestedLang); });
@@ -133,10 +133,10 @@
   }
 
   window.__mantravelRenderNotices = function () {
-    var lang = localStorage.getItem('mantravel_lang') || 'es';
+    var lang = 'es';
     if (_noticesLoaded[lang]) renderList(_noticesCache[lang], lang);
     else loadNotices(lang);
   };
 
-  loadNotices(localStorage.getItem('mantravel_lang') || 'es');
+  loadNotices('es');
 })();

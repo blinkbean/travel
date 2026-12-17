@@ -597,8 +597,8 @@
   function setLatestNoticeView(notice) {
     if (!notice) return;
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
-    var title = notice.title || (t && t.notifHeader) || '最新通知';
-    var desc = notice.subtitle || stripHtmlTags(notice.content || '') || (t && t.notifLink) || '点击查看完整通知内容。';
+    var title = notice.title || (t && t.notifHeader) || 'Último aviso';
+    var desc = notice.subtitle || stripHtmlTags(notice.content || '') || (t && t.notifLink) || 'Toca para ver el aviso completo.';
 
     if (latestNoticeTitle) latestNoticeTitle.textContent = title;
     if (latestNoticeDesc) latestNoticeDesc.textContent = desc.length > 80 ? desc.slice(0, 80) + '...' : desc;
@@ -623,14 +623,14 @@
   }
 
   function loadLatestNotice(lang) {
-    var requestedLang = lang || localStorage.getItem('mantravel_lang') || 'es';
+    var requestedLang = lang || 'es';
     fetch(localizedApiUrl(BASE_URL + '/api/notices/latest', requestedLang))
       .then(function (res) {
         if (!res.ok) throw new Error('latest request failed');
         return res.json();
       })
       .then(function (json) {
-        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+        if (requestedLang !== ('es')) return;
         var latest = normalizeNoticeEntity(json && json.data);
         if (latest) {
           revealNotice(latest);
@@ -643,7 +643,7 @@
             return res.json();
           })
           .then(function (listJson) {
-            if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+            if (requestedLang !== ('es')) return;
             var first = normalizeNoticeEntity(listJson && listJson.data && listJson.data[0]);
             if (first) {
               revealNotice(first);
@@ -653,7 +653,7 @@
           });
       })
       .catch(function () {
-        if (requestedLang !== (localStorage.getItem('mantravel_lang') || 'es')) return;
+        if (requestedLang !== ('es')) return;
         // 首次加载失败时保持隐藏；若已有内容（如切换语言失败），保留旧内容。
         if (!noticeReady) hideUnavailableNotice();
       });
@@ -672,12 +672,12 @@
       const phone = phoneInput.value.trim();
       const t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
       if (!name || !phone) {
-        showFormError(t ? t.errRequired : '请填写姓名和联系电话', [!name && nameInput, !phone && phoneInput].filter(Boolean));
+        showFormError(t ? t.errRequired : 'Introduce tu nombre y teléfono', [!name && nameInput, !phone && phoneInput].filter(Boolean));
         (!name ? nameInput : phoneInput).focus();
         return;
       }
       if (!/^[\d\s\+\-\(\)]{7,20}$/.test(phone)) {
-        showFormError(t ? t.errPhone : '请输入有效的手机号码', [phoneInput]);
+        showFormError(t ? t.errPhone : 'Introduce un teléfono válido', [phoneInput]);
         phoneInput.focus();
         return;
       }
@@ -701,7 +701,7 @@
             name: name,
             phone: phone,
             email: email || null,
-            message: [destination && ('目的地：' + destination), people && ('人数：' + people), message].filter(Boolean).join('\n') || null
+            message: [destination && ('Destino: ' + destination), people && ('Personas: ' + people), message].filter(Boolean).join('\n') || null
           }
         })
       })
@@ -746,7 +746,7 @@
       .catch(function () {
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
-        showFormError(t ? t.errNetwork || '提交失败，请稍后重试' : '提交失败，请稍后重试');
+        showFormError(t ? t.errNetwork || 'No se pudo enviar. Inténtalo de nuevo.' : 'No se pudo enviar. Inténtalo de nuevo.');
       });
     });
   }
@@ -789,7 +789,7 @@
      ================================================ */
 
   var LANG_KEY = 'mantravel_lang';
-  var currentLang = localStorage.getItem(LANG_KEY) || 'es';
+  var currentLang = 'es';
 
   function applyTranslations(lang, persist) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
@@ -842,7 +842,7 @@
   }
 
   // Language label map
-  var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
+  var LANG_LABELS = { es: 'Español' };
 
   // Update button label and active option
   function updateLangUI(lang) {
@@ -948,11 +948,11 @@
       return;
     }
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
-    var badgePopular = t ? t.tourBadgePopular : '最受欢迎';
-    var badgeNew = t ? t.tourBadgeNew : '新线路';
-    var priceFrom = t ? t.priceFrom : '起价';
-    var pricePer = t ? t.pricePer : '/人';
-    var btnDetail = t ? t.btnDetail : '了解详情';
+    var badgePopular = t ? t.tourBadgePopular : 'Más popular';
+    var badgeNew = t ? t.tourBadgeNew : 'Nueva ruta';
+    var priceFrom = t ? t.priceFrom : 'Desde';
+    var pricePer = t ? t.pricePer : '/pax';
+    var btnDetail = t ? t.btnDetail : 'Ver Detalles';
 
     var fallbackTours = ['beijing.webp', 'guilin.webp', 'tibet.webp', 'chengdu.webp', 'zhangjiajie.webp', 'xian.webp'];
 
@@ -980,7 +980,7 @@
 
       // 若存的是 unsplash.com/photos/... 页面链接，提示应改为 images.unsplash.com 直链
       if (/^https?:\/\/unsplash\.com\/photos\//.test(imageUrl)) {
-        console.warn('[travel] 图片字段请存 images.unsplash.com 直链，而非 Unsplash 页面链接：', imageUrl);
+        console.warn('[travel] Usa una URL directa de imagen (por ejemplo, images.unsplash.com), no una página de Unsplash:', imageUrl);
       }
 
       var imgHtml = imgSrc
@@ -1068,7 +1068,7 @@
     }
 
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
-    var exploreText = t ? t.destExplore : '探索 →';
+    var exploreText = t ? t.destExplore : 'Explorar →';
 
     grid.innerHTML = data.map(function (item, idx) {
       var name = pickLocalized(item, 'name', lang);
@@ -1080,7 +1080,7 @@
       // var sizeClass = idx === 0 ? ' dest-large' : '';
       var sizeClass = idx === 0 ? '' : '';
       var bgClass = (!imgSrc && safeValue) ? (' dest-' + safeValue) : '';
-      var href = 'city.html?slug=' + encodeURIComponent(destValue);
+      var href = '/city/' + encodeURIComponent(destValue) + '/';
       var imgHtml = imgSrc
         ? '<img class="dest-img" src="' + escapeAttr(imgSrc) + '" alt="' + escapeAttr(name) + '" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(imgSrc, 800, '(max-width: 768px) 100vw, 380px') + ' />'
@@ -1107,17 +1107,17 @@
 
   function getFallbackDestsHtml() {
     return [
-      { cls: 'dest-large', img: 'images/beijing.webp', value: 'beijing', nameZh: '北京', subZh: '故宫 · 长城 · 胡同', nameEn: 'Beijing', subEn: 'Palace · Great Wall · Hutong', nameEs: 'Pekín', subEs: 'Palacio · Gran Muralla · Hutong' },
-      { cls: '', img: 'images/shanghai.webp', value: 'shanghai', nameZh: '上海', subZh: '外滩 · 弄堂 · 摩登', nameEn: 'Shanghai', subEn: 'Bund · Alleys · Skyline', nameEs: 'Shanghái', subEs: 'Bund · Callejones · Modernidad' },
-      { cls: '', img: 'images/guilin.webp', value: 'guilin', nameZh: '桂林', subZh: '漓江 · 阳朔 · 山水', nameEn: 'Guilin', subEn: 'Li River · Karst · Nature', nameEs: 'Guilin', subEs: 'Río Li · Karst · Naturaleza' },
-      { cls: '', img: 'images/chengdu.webp', value: 'chengdu', nameZh: '成都', subZh: '熊猫 · 火锅 · 茶馆', nameEn: 'Chengdu', subEn: 'Pandas · Hotpot · Teahouse', nameEs: 'Chengdu', subEs: 'Pandas · Hotpot · Casa de Té' },
-      { cls: '', img: 'images/tibet.webp', value: 'lhasa', nameZh: '拉萨', subZh: '布达拉宫 · 圣湖 · 天空', nameEn: 'Lhasa', subEn: 'Potala · Holy Lake · Sky', nameEs: 'Lhasa', subEs: 'Potala · Lago Sagrado · Cielo' }
+      { cls: 'dest-large', img: 'images/beijing.webp', value: 'beijing', name: 'Pekín', sub: 'Palacio · Gran Muralla · Hutong' },
+      { cls: '', img: 'images/shanghai.webp', value: 'shanghai', name: 'Shanghái', sub: 'Bund · Callejones · Modernidad' },
+      { cls: '', img: 'images/guilin.webp', value: 'guilin', name: 'Guilin', sub: 'Río Li · Karst · Naturaleza' },
+      { cls: '', img: 'images/chengdu.webp', value: 'chengdu', name: 'Chengdu', sub: 'Pandas · Hotpot · Casa de Té' },
+      { cls: '', img: 'images/tibet.webp', value: 'lhasa', name: 'Lhasa', sub: 'Potala · Lago Sagrado · Cielo' }
     ].map(function (d) {
       var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
-      var exploreText = t ? t.destExplore : '探索 →';
-      var name = currentLang === 'en' ? d.nameEn : currentLang === 'es' ? d.nameEs : d.nameZh;
-      var sub = currentLang === 'en' ? d.subEn : currentLang === 'es' ? d.subEs : d.subZh;
-      var href = 'city.html?slug=' + encodeURIComponent(d.value);
+      var exploreText = t ? t.destExplore : 'Explorar →';
+      var name = d.name;
+      var sub = d.sub;
+      var href = '/city/' + encodeURIComponent(d.value) + '/';
       return '<a class="dest-card ' + d.cls + '" href="' + escapeAttr(href) + '" data-dest-value="' + escapeAttr(d.value) + '">' +
         '<img class="dest-img" src="' + escapeAttr(d.img) + '" alt="' + escapeAttr(name) + '" loading="lazy" decoding="async" fetchpriority="low"' +
           localImageSrcset(d.img, 800, '(max-width: 768px) 100vw, 380px') + ' />' +
@@ -1172,14 +1172,19 @@
     var data = (!useFallback && cached && cached.length) ? cached : null;
 
     if (!data) {
-      track.innerHTML = getFallbackReviewsHtml(lang);
+      var section = document.getElementById('reviews');
+      if (section) { section.hidden = true; section.style.display = 'none'; }
+      document.querySelectorAll('[data-i18n="navReviews"]').forEach(function (link) {
+        link.hidden = true; link.style.display = 'none';
+      });
+      return;
     } else {
       track.innerHTML = data.map(function (item) {
         var text = pickLocalized(item, 'text', lang);
         var tourLabel = pickLocalized(item, 'tour_label', lang);
         var stars = Math.min(5, Math.max(1, item.stars || 5));
         var starsHtml = '★'.repeat(stars) + '☆'.repeat(5 - stars);
-        var avatarChar = item.avatar_char || (item.author_name ? item.author_name.charAt(0) : '旅');
+        var avatarChar = item.avatar_char || (item.author_name ? item.author_name.charAt(0) : 'V');
         var countryCode = item.country_code ? String(item.country_code).toLowerCase() : '';
         var hasFlag = /^[a-z]{2}$/.test(countryCode);
         var flagClass = hasFlag ? ' has-flag' : '';
@@ -1257,54 +1262,8 @@
     }
   }
 
-  function getFallbackReviewsHtml(lang) {
-    var fallback = [
-      { avatar: '张', nameZh: '张先生', nameEn: 'Mr. Zhang', nameEs: 'Sr. Zhang', country: 'cn',
-        textZh: '旅程中的每一个细节都安排得井井有条。导游知识渊博，带我们去了普通游客找不到的隐秘小巷，品尝到了最正宗的北京炸酱面。这是我旅行生涯中最特别的一次经历！',
-        textEn: 'Every detail of the trip was meticulously arranged. The guide was knowledgeable and took us to hidden alleys ordinary tourists never find. Truly the most special trip of my life!',
-        textEs: 'Cada detalle del viaje estuvo perfectamente organizado. El guía nos llevó a callejones escondidos que los turistas normales no encuentran. ¡La experiencia más especial de mi vida!',
-        tourZh: '北京-西安-上海 · 8天', tourEn: 'Beijing-Xi\'an-Shanghai · 8 days', tourEs: 'Pekín-Xi\'an-Shanghai · 8 días' },
-      { avatar: '王', nameZh: '王女士', nameEn: 'Ms. Wang', nameEs: 'Sra. Wang', country: 'cn',
-        textZh: '西藏之旅超出了我所有的期待。布达拉宫在夕阳下的金色让我至今难忘。全程高原反应的关照非常贴心，氧气、药品都提前准备好了。强烈推荐！',
-        textEn: 'The Tibet journey exceeded all my expectations. The golden Potala Palace at sunset is unforgettable. The altitude care was very thoughtful. Highly recommended!',
-        textEs: 'El viaje al Tíbet superó todas mis expectativas. El Palacio Potala dorado al atardecer es inolvidable. ¡Muy recomendado!',
-        tourZh: '神秘西藏 · 13天', tourEn: 'Mystical Tibet · 13 days', tourEs: 'Tíbet Místico · 13 días' },
-      { avatar: '李', nameZh: '李先生', nameEn: 'Mr. Li', nameEs: 'Sr. Li', country: 'de',
-        textZh: '作为外国人来中国旅行本来有些担心语言障碍，但全程双语导游解决了所有问题！桂林的山水美得像一幅水墨画，在漓江上漂流的那个清晨令人终生难忘。',
-        textEn: 'I was worried about language barriers as a foreigner, but our bilingual guide solved everything! Guilin\'s landscapes look just like a Chinese ink painting. Unforgettable.',
-        textEs: 'Tenía miedo de la barrera del idioma, pero nuestro guía bilingüe resolvió todo. Los paisajes de Guilin parecen una pintura china. Inolvidable.',
-        tourZh: '桂林漓江 · 11天', tourEn: 'Guilin Li River · 11 days', tourEs: 'Río Li de Guilin · 11 días' },
-      { avatar: '陈', nameZh: '陈女士', nameEn: 'Ms. Chen', nameEs: 'Sra. Chen', country: 'us',
-        textZh: '张家界让我感觉自己置身阿凡达的世界！玻璃桥走到一半腿都软了，但那种震撼无法用语言描述。完全物超所值！',
-        textEn: 'Zhangjiajie made me feel like I was in the Avatar world! My legs went weak halfway across the glass bridge, but the view was indescribable. Absolutely worth every penny!',
-        textEs: '¡Zhangjiajie me hizo sentir en el mundo de Avatar! Las piernas me temblaron en el puente de cristal, pero la vista fue indescriptible. ¡Totalmente vale la pena!',
-        tourZh: '壮美山河 · 12天', tourEn: 'Grand Landscapes · 12 days', tourEs: 'Paisajes Magníficos · 12 días' },
-      { avatar: '赵', nameZh: '赵先生一家', nameEn: 'Zhao Family', nameEs: 'Familia Zhao', country: 'jp',
-        textZh: '14天的全景游真的很值！每个城市都有足够的时间深度游览。成都的大熊猫基地是孩子最喜欢的环节。太贴心了，下次还要带父母再来！',
-        textEn: 'The 14-day panoramic tour was truly worth it! Each city had enough time for in-depth exploration. The Chengdu Panda Base was the kids\' favorite. We\'ll definitely be back!',
-        textEs: '¡El tour panorámico de 14 días realmente valió la pena! La base de pandas de Chengdu fue la favorita de los niños. ¡Definitivamente volveremos!',
-        tourZh: '中国全景 · 14天', tourEn: 'China Panorama · 14 days', tourEs: 'Panorama de China · 14 días' }
-    ];
-
-    var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
-    var moreLabel = (t && t.reviewMore) || 'Read full review';
-
-    return fallback.map(function (r) {
-      var name = lang === 'en' ? r.nameEn : lang === 'es' ? r.nameEs : r.nameZh;
-      var text = lang === 'en' ? r.textEn : lang === 'es' ? r.textEs : r.textZh;
-      var tour = lang === 'en' ? r.tourEn : lang === 'es' ? r.tourEs : r.tourZh;
-      var flagClass = r.country ? ' has-flag' : '';
-      var flagStyle = r.country ? ' style="--flag-url: url(\'https://flagcdn.com/w160/' + r.country + '.png\')"' : '';
-      return '<div class="review-card' + flagClass + '"' + flagStyle + '>' +
-        '<div class="review-stars" aria-hidden="true">★★★★★</div>' +
-        '<p class="review-text">"' + escapeHtml(text) + '"</p>' +
-        '<div class="review-author">' +
-          '<div class="review-avatar" aria-hidden="true">' + escapeHtml(r.avatar) + '</div>' +
-          '<div><strong>' + escapeHtml(name) + '</strong><span>' + escapeHtml(tour) + '</span></div>' +
-        '</div>' +
-        '<button type="button" class="review-more">' + escapeHtml(moreLabel) + '</button>' +
-      '</div>';
-    }).join('');
+  function getFallbackReviewsHtml() {
+    return '';
   }
 
   _bindReviewModal();
@@ -1318,14 +1277,14 @@
 
   // 静态兜底数据（与 index.html 硬编码一致）
   var FALLBACK_MOMENTS = [
-    { image: 'images/beijing.webp',     name_zh: '北京',      name_en: 'Beijing',     name_es: 'Pekín',       taken_at: null },
-    { image: 'images/shanghai.webp',    name_zh: '上海',      name_en: 'Shanghai',    name_es: 'Shanghái',    taken_at: null },
-    { image: 'images/guilin.webp',      name_zh: '桂林',      name_en: 'Guilin',      name_es: 'Guilin',      taken_at: null },
-    { image: 'images/chengdu.webp',     name_zh: '成都',      name_en: 'Chengdu',     name_es: 'Chengdu',     taken_at: null },
-    { image: 'images/zhangjiajie.webp', name_zh: '张家界',    name_en: 'Zhangjiajie', name_es: 'Zhangjiajie', taken_at: null },
-    { image: 'images/tibet.webp',       name_zh: '西藏拉萨',  name_en: 'Lhasa',       name_es: 'Lhasa',       taken_at: null },
-    { image: 'images/xian.webp',        name_zh: '西安',      name_en: "Xi'an",       name_es: "Xi'an",       taken_at: null },
-    { image: 'images/silkroad.webp',    name_zh: '敦煌丝路',  name_en: 'Dunhuang',    name_es: 'Dunhuang',    taken_at: null },
+    { image: 'images/beijing.webp',     name: 'Pekín',       taken_at: null },
+    { image: 'images/shanghai.webp',    name: 'Shanghái',    taken_at: null },
+    { image: 'images/guilin.webp',      name: 'Guilin',      taken_at: null },
+    { image: 'images/chengdu.webp',     name: 'Chengdu',     taken_at: null },
+    { image: 'images/zhangjiajie.webp', name: 'Zhangjiajie', taken_at: null },
+    { image: 'images/tibet.webp',       name: 'Lhasa',       taken_at: null },
+    { image: 'images/xian.webp',        name: "Xi'an",       taken_at: null },
+    { image: 'images/silkroad.webp',    name: 'Dunhuang',    taken_at: null },
   ];
 
   var PW_SIZE_CYCLE = ['pw-md','pw-lg','pw-sm','pw-md','pw-lg','pw-sm','pw-md','pw-lg','pw-sm','pw-md','pw-lg','pw-sm','pw-md','pw-lg','pw-sm','pw-md'];

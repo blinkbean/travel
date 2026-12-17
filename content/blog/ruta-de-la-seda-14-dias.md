@@ -220,7 +220,7 @@ Ropa en capas, calzado cómodo, protector solar, gafas de sol, chubasquero liger
 
 Catorce días por la Ruta de la Seda china no son un viaje relajado, pero sí uno de los más variados que se pueden hacer en el país. Xi'an aporta la historia imperial, Gansu el desierto y los oasis, y Kashgar la sensación de estar en otro mundo. La clave es aceptar las distancias, reservar lo que se agota y dejar margen para los controles y los cambios de horario.
 
-[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Xi'an en nuestra web**](https://worldtravelgo.cn/city.html?slug=xian) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
+[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Xi'an en nuestra web**](https://worldtravelgo.cn/city/xian/) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
 
 ---
 

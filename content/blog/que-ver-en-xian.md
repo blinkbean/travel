@@ -178,7 +178,7 @@ Sí, si el tiempo acompaña. La vuelta completa son unos 14 km y se hace en hora
 
 Xi'an funciona porque concentra historia monumental y vida de barrio en un centro que se recorre a pie. Reserva los Guerreros con antelación, dedica una tarde a la muralla y deja tiempo para comer en el barrio musulmán. Es la mejor forma de entender por qué esta ciudad fue durante siglos la puerta de China hacia el oeste.
 
-[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Qué ver en Pekín**](https://worldtravelgo.cn/blog/que-ver-en-pekin/) · [**Ver Xi'an en nuestra web**](https://worldtravelgo.cn/city.html?slug=xian) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
+[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Qué ver en Pekín**](https://worldtravelgo.cn/blog/que-ver-en-pekin/) · [**Ver Xi'an en nuestra web**](https://worldtravelgo.cn/city/xian/) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
 
 ---
 

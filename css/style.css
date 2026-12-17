@@ -1878,3 +1878,8 @@ ul { list-style: none; }
     animation: none;
   }
 }
+
+/* El sitio es solo en español; el selector de idioma queda oculto. */
+.lang-dropdown {
+  display: none !important;
+}

@@ -194,7 +194,7 @@ Tianmen es más completo y espectacular; el puente es más corto y muy visual. S
 
 Zhangjiajie no se ve en una tarde. El parque premia a quien madruga, camina y acepta que la niebla forma parte del espectáculo. Con cuatro días, una base en Wulingyuan y las entradas reservadas, puedes recorrer los miradores principales sin pasar el viaje en autobuses y colas. El resto lo pone la piedra.
 
-[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Zhangjiajie en nuestra web**](https://worldtravelgo.cn/city.html?slug=zhangjiajie) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
+[**Ver el itinerario de 10 días por China**](https://worldtravelgo.cn/blog/itinerario-china-10-dias/) · [**Ver Zhangjiajie en nuestra web**](https://worldtravelgo.cn/city/zhangjiajie/) · [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr)
 
 ---
 

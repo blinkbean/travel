@@ -6,7 +6,7 @@
 
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
   var LANG_KEY = 'mantravel_lang';
-  var currentLang = localStorage.getItem(LANG_KEY) || 'es';
+  var currentLang = 'es';
 
   /* ---- 城市静态数据（fallback） ---- */
   var CITY_DATA = {
@@ -52,7 +52,7 @@
 
   /* ---- URL 参数 ---- */
   var slug = new URLSearchParams(location.search).get('slug') || 'beijing';
-  setPageCanonical('/city.html?slug=' + encodeURIComponent(slug));
+  setPageCanonical('/city/' + encodeURIComponent(slug) + '/');
 
   /* ---- Navbar ---- */
   var navbar = document.getElementById('navbar');
@@ -75,7 +75,7 @@
   });
 
   /* ---- i18n ---- */
-  var LANG_LABELS = { zh: '中文', en: 'English', es: 'Español' };
+  var LANG_LABELS = { es: 'Español' };
 
   function applyTranslations(lang) {
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
@@ -123,8 +123,8 @@
 
   function renderPage() {
     var city = CITY_DATA[slug] || CITY_DATA.beijing;
-    var name = city[currentLang] || city.zh;
-    var sub  = city.sub[currentLang] || city.sub.zh;
+    var name = city.es || city.en || '';
+    var sub  = city.sub.es || city.sub.en || '';
 
     // Hero
     var heroImage = safeCssImage(city.img);
@@ -136,11 +136,7 @@
     document.title = name + ' · ' + ((t && t.siteTitle) || 'ManTravel');
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
-      var metaText = currentLang === 'es'
-        ? 'Circuitos privados en ' + name + ': ' + sub + '. Itinerarios a medida con guía bilingüe y conductor privado.'
-        : currentLang === 'en'
-          ? 'Private tours in ' + name + ': ' + sub + '. Tailor-made itineraries with a bilingual guide and private driver.'
-          : name + '私人定制线路：' + sub + '。双语导游与私人司机，行程按需定制。';
+      var metaText = 'Circuitos privados en ' + name + ': ' + sub + '. Itinerarios a medida con guía bilingüe y conductor privado.';
       meta.setAttribute('content', metaText);
     }
 
@@ -153,11 +149,11 @@
   function renderFilters(tours) {
     var tags = ['all'];
     tours.forEach(function (t) { if (t.tag && tags.indexOf(t.tag) === -1) tags.push(t.tag); });
-    var labels = { all: { zh: '全部线路', en: 'All Tours', es: 'Todos' }, '经典': { zh: '经典线路', en: 'Classic', es: 'Clásico' }, '深度': { zh: '深度游', en: 'In-depth', es: 'Profundo' } };
+    var labels = { all: { es: 'Todos' }, '经典': { es: 'Clásico' }, '深度': { es: 'Profundo' } };
     var container = document.getElementById('cityFilters');
     if (tags.length <= 2) { container.style.display = 'none'; return; }
     container.innerHTML = tags.map(function (tag) {
-      var label = (labels[tag] && labels[tag][currentLang]) || tag;
+      var label = (labels[tag] && labels[tag].es) || 'Circuito';
       return '<button class="city-filter-btn' + (tag === activeTag ? ' active' : '') + '" data-tag="' + escapeAttr(tag) + '">' + escapeHtml(label) + '</button>';
     }).join('');
     container.querySelectorAll('.city-filter-btn').forEach(function (btn) {
@@ -181,16 +177,20 @@
       return;
     }
     empty.style.display = 'none';
-    var priceLabel = { zh: '起价', en: 'From', es: 'Desde' }[currentLang] || '起价';
-    var perLabel   = { zh: '/人', en: '/pax', es: '/pax' }[currentLang] || '/人';
-    var detailLabel = { zh: '了解详情', en: 'View Details', es: 'Ver Detalles' }[currentLang] || '了解详情';
-    var durationUnit = { zh: '天', en: ' days', es: ' días' }[currentLang] || '天';
+    var priceLabel = 'Desde';
+    var perLabel   = '/pax';
+    var detailLabel = 'Ver Detalles';
+    var durationUnit = ' días';
     grid.innerHTML = filtered.map(function (tour) {
-      var title = tour.title[currentLang] || tour.title.zh;
-      var route = tour.route[currentLang] || tour.route.zh;
-      var desc  = tour.desc[currentLang]  || tour.desc.zh;
-      var durationText = (tour.duration && tour.duration[currentLang]) || (String(tour.days) + durationUnit);
-      var badge = tour.badge ? '<span class="city-tour-badge">' + escapeHtml(tour.badge) + '</span>' : '';
+      var title = tour.title.es || tour.title.en || '';
+      var route = tour.route.es || tour.route.en || '';
+      var desc  = tour.desc.es || tour.desc.en || '';
+      var durationText = (tour.duration && tour.duration.es) || (String(tour.days) + durationUnit);
+      var badgeText = tour.badge || '';
+      var badgeMap = { '热门': 'Popular', '推荐': 'Recomendado', 'Hot ~': 'Popular', 'new': 'Nuevo', 'popular': 'Popular' };
+      if (badgeMap[badgeText]) badgeText = badgeMap[badgeText];
+      if (/[㐀-鿿]/.test(badgeText)) badgeText = '';
+      var badge = badgeText ? '<span class="city-tour-badge">' + escapeHtml(badgeText) + '</span>' : '';
       var highlights = (tour.highlights || []).map(function (h) { return '<span>' + escapeHtml(h) + '</span>'; }).join('');
       var img = safeCssImage(tour.image || (CITY_DATA[slug] ? CITY_DATA[slug].img : ''));
       return '<div class="city-tour-card">' +
@@ -212,7 +212,7 @@
 
   /* ---- 尝试从 API 加载线路（三种 locale 一次拉取，合并成多语言对象） ---- */
   function loadFromAPI() {
-    var langs = ['zh', 'en', 'es'];
+    var langs = ['es'];
     Promise.all(langs.map(function (lang) {
       return fetch(localizedApiUrl(BASE_URL + '/api/tours?filters[destinations][dest_value][$eq]=' + encodeURIComponent(slug) + '&sort=sort_order:asc&pagination[limit]=20', lang))
         .then(function (r) { return r.json(); })
