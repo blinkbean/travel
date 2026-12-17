@@ -1,5 +1,5 @@
 ---
-title: "Zhangjiajie: las montañas de Avatar | ManTravel"
+title: "Zhangjiajie: las montañas de Avatar | ChinaCercana"
 description: "Ruta de 4 días por Zhangjiajie: Parque Nacional de Wulingyuan, Yuanjiajie, Tianzi, Tianmen y puente de cristal. Transporte, entradas y consejos."
 slug: "zhangjiajie-montanas-de-avatar"
 primary_keyword: "Zhangjiajie"
@@ -9,7 +9,7 @@ secondary_keywords:
   - "Wulingyuan"
   - "Tianmen"
   - "puente de cristal"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

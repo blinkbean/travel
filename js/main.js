@@ -1,5 +1,5 @@
 /* ================================================
-   漫旅中国 ManTravel — Main JavaScript
+   ChinaCercana — Main JavaScript
    ================================================ */
 
 (function () {
@@ -499,7 +499,7 @@
 
   // 同一个通知只自动弹出一次；用户关闭后只能点 FAB 重新打开。
   // 通知 ID 变化（发布新公告）时会重新自动弹出一次。
-  var NOTICE_AUTOSHOW_KEY = 'mantravel_notice_autoshow_id';
+  var NOTICE_AUTOSHOW_KEY = 'chinacercana_notice_autoshow_id';
   var noticeReady = false;
   var noticeAutoShownThisLoad = false;
 
@@ -788,7 +788,7 @@
      i18n Language Switcher
      ================================================ */
 
-  var LANG_KEY = 'mantravel_lang';
+  var LANG_KEY = 'chinacercana_lang';
   var currentLang = 'es';
 
   function applyTranslations(lang, persist) {

@@ -1,5 +1,5 @@
 /* ================================================
-   漫旅中国 ManTravel — Destination Detail Page JS
+   ChinaCercana — Destination Detail Page JS
    ================================================ */
 
 (function () {
@@ -61,7 +61,7 @@
   }
 
   /* ---- i18n ---- */
-  var LANG_KEY = 'mantravel_lang';
+  var LANG_KEY = 'chinacercana_lang';
   var currentLang = 'es';
   var LANG_LABELS = { es: 'Español' };
 
@@ -170,7 +170,7 @@
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[lang];
 
     // 更新页面标题
-    document.title = name + ' — ' + ((t && t.siteTitle) || 'ManTravel');
+    document.title = name + ' — ' + ((t && t.siteTitle) || 'ChinaCercana');
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       var plain = String(subtitle || mdContent || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

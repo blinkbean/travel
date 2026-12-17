@@ -132,7 +132,7 @@
       });
   }
 
-  window.__mantravelRenderNotices = function () {
+  window.__chinacercanaRenderNotices = function () {
     var lang = 'es';
     if (_noticesLoaded[lang]) renderList(_noticesCache[lang], lang);
     else loadNotices(lang);

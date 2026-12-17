@@ -1,5 +1,5 @@
 ---
-title: "Qué ver en Xi'an: guerreros de terracota y muralla | ManTravel"
+title: "Qué ver en Xi'an: guerreros de terracota y muralla | ChinaCercana"
 description: "Guía de Xi'an en tres días: Guerreros de Terracota, muralla, barrio musulmán, Gran Pagoda del Ganso y qué comer. Transporte, alojamiento y consejos."
 slug: "que-ver-en-xian"
 primary_keyword: "qué ver en Xi'an"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "Guerreros de Terracota"
   - "muralla de Xi'an"
   - "viajar a Xi'an"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

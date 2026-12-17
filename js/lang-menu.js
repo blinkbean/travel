@@ -1,5 +1,5 @@
 /* ================================================
-   漫旅中国 ManTravel — Language menu keyboard support
+   ChinaCercana — Language menu keyboard support
    Enhances the existing dropdown without changing
    the per-page language-switching logic.
    ================================================ */

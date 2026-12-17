@@ -1,5 +1,5 @@
 [Unit]
-Description=ManTravel AI bot renderer (city pages)
+Description=ChinaCercana AI bot renderer (city pages)
 After=network-online.target travel-backend.service
 Wants=network-online.target
 

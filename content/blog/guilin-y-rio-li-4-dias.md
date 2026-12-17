@@ -1,5 +1,5 @@
 ---
-title: "Guilin y el río Li: ruta de 4 días | ManTravel"
+title: "Guilin y el río Li: ruta de 4 días | ChinaCercana"
 description: "Ruta de 4 días por Guilin, el río Li y Yangshuo: crucero, arrozales de Longji, pueblos kársticos, transporte, alojamiento y consejos prácticos."
 slug: "guilin-y-rio-li-4-dias"
 primary_keyword: "Guilin y el río Li en 4 días"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "crucero río Li"
   - "arrozales de Longji"
   - "qué ver en Guilin"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

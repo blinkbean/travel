@@ -1,5 +1,5 @@
 ---
-title: "Cómo visitar el Tíbet: permisos y ruta | ManTravel"
+title: "Cómo visitar el Tíbet: permisos y ruta | ChinaCercana"
 description: "Cómo visitar el Tíbet: permiso obligatorio, agencia local, mejor época, ruta de 8 días por Lhasa, Shigatse y el Everest, altura y transporte."
 slug: "como-visitar-el-tibet"
 primary_keyword: "cómo visitar el Tíbet"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "viajar al Tíbet"
   - "Tibet Travel Permit"
   - "ruta Tíbet 8 días"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

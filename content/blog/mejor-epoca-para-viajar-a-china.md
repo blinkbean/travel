@@ -1,5 +1,5 @@
 ---
-title: "Mejor época para viajar a China, mes a mes | ManTravel"
+title: "Mejor época para viajar a China, mes a mes | ChinaCercana"
 description: "Descubre la mejor época para viajar a China según el clima, las multitudes y el presupuesto. Guía mes a mes para Pekín, Shanghái, Guilin, Tíbet y Zhangjiajie."
 slug: "mejor-epoca-para-viajar-a-china"
 primary_keyword: "mejor época para viajar a China"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "clima en China"
   - "China por meses"
   - "mejor mes para visitar China"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 
@@ -212,7 +212,7 @@ De mayo a octubre, cuando las temperaturas son más suaves y los accesos están 
 
 No hay una única mejor época para viajar a China: hay una mejor época **para tu ruta**. Si tu viaje combina Pekín, Xi'an y Shanghái, apunta a primavera u otoño. Si buscas naturaleza, evita el verano más lluvioso. Y si quieres evitar multitudes, revisa el calendario de festivos antes de reservar.
 
-En ManTravel diseñamos itinerarios privados por China con guías bilingües y conductores. Cuéntanos tus fechas y te ayudamos a elegir la mejor ruta según el clima, tu presupuesto y el ritmo que buscas.
+En ChinaCercana diseñamos itinerarios privados por China con guías bilingües y conductores. Cuéntanos tus fechas y te ayudamos a elegir la mejor ruta según el clima, tu presupuesto y el ritmo que buscas.
 
 [**Solicitar itinerario a medida**](https://worldtravelgo.cn/#contact-qr) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
 

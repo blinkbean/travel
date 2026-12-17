@@ -147,7 +147,7 @@ function renderJsonLd({ title, description, h1, slug, dateIso, author, faqs, ima
       author: { '@type': 'Organization', name: author },
       publisher: {
         '@type': 'Organization',
-        name: 'ManTravel',
+        name: 'ChinaCercana',
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/favicon.svg` },
       },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
@@ -210,7 +210,7 @@ async function main() {
     const markdown = h1Match ? body.replace(h1Match[0], '') : body;
     const html = addHeadingIds(enhanceImages(marked.parse(markdown)));
     const description = data.description || '';
-    const author = data.author || 'Equipo editorial de ManTravel';
+    const author = data.author || 'Equipo editorial de ChinaCercana';
     const dateIso = data.last_updated || new Date().toISOString().slice(0, 10);
     const date = new Date(`${dateIso}T00:00:00Z`);
     const dateText = new Intl.DateTimeFormat('es-ES', {

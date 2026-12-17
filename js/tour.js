@@ -1,5 +1,5 @@
 /* ================================================
-   漫旅中国 ManTravel — Tour Detail Page JS
+   ChinaCercana — Tour Detail Page JS
    ================================================ */
 
 (function () {
@@ -49,7 +49,7 @@
   });
 
   /* ---- i18n ---- */
-  var LANG_KEY = 'mantravel_lang';
+  var LANG_KEY = 'chinacercana_lang';
   var currentLang = 'es';
   var LANG_LABELS = { es: 'Español' };
 
@@ -160,10 +160,10 @@
       description: plainDesc,
       url: url,
       image: image,
-      inLanguage: lang === 'zh' ? 'zh-Hans' : lang,
+      inLanguage: 'es',
       provider: {
-        '@type': 'TravelAgency',
-        name: 'ManTravel',
+        '@type': 'Person',
+        name: 'ChinaCercana',
         url: SITE_ORIGIN + '/'
       }
     };
@@ -284,18 +284,16 @@
         '<div class="container footer-inner">' +
           '<div class="footer-brand">' +
             '<span class="logo-icon" aria-hidden="true">&#9772;</span>' +
-            '<span class="footer-logo-text" data-i18n="logoText">ManTravel</span>' +
+            '<span class="footer-logo-text" data-i18n="logoText">ChinaCercana</span>' +
             '<p data-i18n-html="footerBrand">Viajes a China a medida.<br />Guías bilingües, conductores privados y atención 24/7.</p>' +
           '</div>' +
           '<div class="footer-contact">' +
             '<h4 data-i18n="footerContactTitle">Contacto</h4>' +
             '<p><a href="mailto:travel@mantravel.cn">travel@mantravel.cn</a></p>' +
-            '<p>+86 138 0000 1234</p>' +
-            '<p data-i18n="footerAddr">Dirección disponible al confirmar la reserva</p>' +
           '</div>' +
         '</div>' +
         '<div class="footer-bottom">' +
-          '<p data-i18n="footerCopy">© 2026 ManTravel · Sitio oficial: worldtravelgo.cn</p>' +
+          '<p data-i18n="footerCopy">© 2026 ChinaCercana · Sitio oficial: worldtravelgo.cn</p>' +
         '</div>' +
       '</footer>';
 
@@ -312,7 +310,7 @@
 
     // Translate the freshly injected footer/sidebar strings.
     applyTranslations(lang);
-    document.title = title + ' — ' + ((t && t.siteTitle) || 'ManTravel');
+    document.title = title + ' — ' + ((t && t.siteTitle) || 'ChinaCercana');
 
     document.getElementById('tourLoading').style.display = 'none';
 

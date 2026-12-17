@@ -8,7 +8,7 @@ secondary_keywords:
   - "ruta China 10 días"
   - "Pekín Xi'an Shanghái"
   - "viaje a China 10 días"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

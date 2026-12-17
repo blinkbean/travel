@@ -1,5 +1,5 @@
 ---
-title: "Ruta de la Seda: itinerario de 14 días | ManTravel"
+title: "Ruta de la Seda: itinerario de 14 días | ChinaCercana"
 description: "Itinerario de 14 días por la Ruta de la Seda china: Xi'an, Lanzhou, Zhangye, Jiayuguan, Dunhuang, Turpan y Kashgar. Trenes, visitas y consejos."
 slug: "ruta-de-la-seda-14-dias"
 primary_keyword: "ruta de la Seda 14 días"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "viaje por la Ruta de la Seda"
   - "Xi'an Dunhuang Kashgar"
   - "China noroeste"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

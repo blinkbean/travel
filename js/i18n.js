@@ -1,12 +1,12 @@
 /* ================================================
-   漫旅中国 ManTravel — i18n Translations
-   Supported: zh (中文), en (English), es (Español)
+   ChinaCercana — i18n Translations
+   Supported: en (English), es (Español)
    ================================================ */
 
 const TRANSLATIONS = {
   en: {
-    siteTitle: 'ManTravel · Discover China',
-    logoText: 'ManTravel',
+    siteTitle: 'ChinaCercana · Discover China',
+    logoText: 'ChinaCercana',
 
     navTours: 'Tours',
     navDest: 'Destinations',
@@ -87,11 +87,11 @@ const TRANSLATIONS = {
     aboutTag: 'ABOUT US',
     aboutBadgeTxt: 'Years Dedicated<br>to China Travel',
     aboutTitle: 'Your Exclusive<br>China Travel Partner',
-    aboutIntro1: 'Hello! I\'m Lin Xiaomei, founder and chief guide of ManTravel. For the past 15 years I have led travelers from around the world to experience the real China — not just sightseeing, but truly immersing themselves.',
+    aboutIntro1: 'Hello! I\'m Lin Xiaomei, founder and chief guide of ChinaCercana. For the past 15 years I have led travelers from around the world to experience the real China — not just sightseeing, but truly immersing themselves.',
     aboutIntro2: 'For us, travel is not merely visiting places; it\'s a profound cultural encounter. When you travel with us, you will receive:',
     aboutL1: 'Centrally located quality hotels',
     aboutL2: 'Authentic, delicious Chinese cuisine',
-    aboutL3: 'Dedicated licensed bilingual guide',
+    aboutL3: 'Licensed bilingual Spanish-Chinese guide',
     aboutL4: 'Private driver & comfortable vehicle',
     aboutL5: 'Professional care from first inquiry to safe return',
     aboutL6: '24/7 × 365 customer support',
@@ -114,7 +114,7 @@ const TRANSLATIONS = {
     contactSupport: 'Contact support',
     qrTip: 'Scan to contact customer service on WhatsApp',
     contactAddr: 'Office Address',
-    contactAddrVal: '88 Jianguo Road, Chaoyang District, Beijing',
+    contactAddrVal: '',
     formTitle: 'Send Inquiry',
     labelName: 'Your Name *', placeholderName: 'Enter your name',
     labelPhone: 'Phone Number *', placeholderPhone: 'Enter your phone number',
@@ -138,8 +138,8 @@ const TRANSLATIONS = {
     footerDests: 'Top Destinations',
     footerContactTitle: 'Contact',
     footerGuides: 'Travel guides',
-    footerAddr: '88 Jianguo Road, Chaoyang, Beijing',
-    footerCopy: '© 2025 ManTravel. All rights reserved.',
+    footerAddr: '',
+    footerCopy: '© 2026 ChinaCercana. All rights reserved.',
 
     /* ---- notices ---- */
     destErrorTitle: 'Destination not found',
@@ -149,7 +149,7 @@ const TRANSLATIONS = {
     tourErrorDesc: 'Sorry, the tour page you are looking for does not exist or has been removed.',
     backToTours: 'Back to tours',
 
-    noticesPageTitle: 'Notices - ManTravel',
+    noticesPageTitle: 'Notices - ChinaCercana',
     noticesTitle: 'Notices',
     noticesDesc: 'Latest updates and important announcements',
     noticesEmpty: 'No notices available',
@@ -180,8 +180,8 @@ const TRANSLATIONS = {
   },
 
   es: {
-    siteTitle: 'ManTravel · Viajes a China a medida',
-    logoText: 'ManTravel',
+    siteTitle: 'ChinaCercana · Viajes a China a medida',
+    logoText: 'ChinaCercana',
 
     navTours: 'Circuitos',
     navDest: 'Destinos',
@@ -262,11 +262,11 @@ const TRANSLATIONS = {
     aboutTag: 'SOBRE NOSOTROS',
     aboutBadgeTxt: 'Años Dedicados<br>al Turismo en China',
     aboutTitle: 'Tu Compañero Exclusivo<br>de Viaje en China',
-    aboutIntro1: '¡Hola! Soy Lin Xiaomei, fundadora y guía principal de ManTravel. Durante los últimos 15 años he guiado a viajeros de todo el mundo para que experimenten la auténtica China, no solo viendo lugares, sino sumergiéndose de verdad.',
+    aboutIntro1: '¡Hola! Soy Lin Xiaomei, fundadora y guía principal de ChinaCercana. Durante los últimos 15 años he guiado a viajeros de todo el mundo para que experimenten la auténtica China, no solo viendo lugares, sino sumergiéndose de verdad.',
     aboutIntro2: 'Para nosotros, viajar no es solo visitar lugares; es un encuentro cultural profundo. Cuando viajas con nosotros, recibirás:',
     aboutL1: 'Hoteles de calidad en el centro de la ciudad',
     aboutL2: 'Auténtica y deliciosa gastronomía china',
-    aboutL3: 'Guía bilingüe titulado y exclusivo',
+    aboutL3: 'Guía bilingüe titulado español-chino',
     aboutL4: 'Conductor privado y vehículo cómodo',
     aboutL5: 'Atención profesional desde la consulta hasta el regreso',
     aboutL6: 'Atención al cliente 24/7 × 365',
@@ -289,7 +289,7 @@ const TRANSLATIONS = {
     contactSupport: 'Contactar con soporte',
     qrTip: 'Escanea para contactar al servicio al cliente por WhatsApp',
     contactAddr: 'Dirección',
-    contactAddrVal: 'Calle Jianguo 88, Chaoyang, Pekín',
+    contactAddrVal: '',
     formTitle: 'Enviar Consulta',
     labelName: 'Tu Nombre *', placeholderName: 'Introduce tu nombre',
     labelPhone: 'Teléfono *', placeholderPhone: 'Introduce tu teléfono',
@@ -313,8 +313,8 @@ const TRANSLATIONS = {
     footerDests: 'Destinos Populares',
     footerContactTitle: 'Contacto',
     footerGuides: 'Guías de viaje',
-    footerAddr: 'Calle Jianguo 88, Chaoyang, Pekín',
-    footerCopy: '© 2025 ManTravel. Todos los derechos reservados.',
+    footerAddr: '',
+    footerCopy: '© 2026 ChinaCercana. Todos los derechos reservados.',
 
     /* ---- notices ---- */
     destErrorTitle: 'Destino no encontrado',
@@ -324,7 +324,7 @@ const TRANSLATIONS = {
     tourErrorDesc: 'Lo sentimos, la página del circuito que buscas no existe o ha sido retirada.',
     backToTours: 'Volver a circuitos',
 
-    noticesPageTitle: 'Avisos - ManTravel',
+    noticesPageTitle: 'Avisos - ChinaCercana',
     noticesTitle: 'Avisos',
     noticesDesc: 'Últimas novedades y avisos importantes',
     noticesEmpty: 'No hay avisos disponibles',

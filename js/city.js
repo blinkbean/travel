@@ -1,11 +1,11 @@
 /* ================================================
-   漫旅中国 ManTravel — City Tours Page JS
+   ChinaCercana — City Tours Page JS
    ================================================ */
 (function () {
   'use strict';
 
   var BASE_URL = location.hostname === 'localhost' ? 'http://localhost:1337' : '';
-  var LANG_KEY = 'mantravel_lang';
+  var LANG_KEY = 'chinacercana_lang';
   var currentLang = 'es';
 
   /* ---- 城市静态数据（fallback） ---- */
@@ -133,7 +133,7 @@
     document.getElementById('citySub').textContent  = sub;
     var bc = document.getElementById('breadcrumbCity'); if (bc) bc.textContent = name;
     var t = (typeof TRANSLATIONS !== 'undefined') && TRANSLATIONS[currentLang];
-    document.title = name + ' · ' + ((t && t.siteTitle) || 'ManTravel');
+    document.title = name + ' · ' + ((t && t.siteTitle) || 'ChinaCercana');
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       var metaText = 'Circuitos privados en ' + name + ': ' + sub + '. Itinerarios a medida con guía bilingüe y conductor privado.';

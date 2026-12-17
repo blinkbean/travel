@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AI-bot renderer for ManTravel city pages.
+ * AI-bot renderer for ChinaCercana city pages.
  *
  * Why this exists:
  *   city.html is a static shell whose content is loaded by JS from Strapi.
@@ -331,7 +331,7 @@ function buildJsonLd(city, canonical, tours) {
           name: tour.title,
           description: tour.description,
           url: `${SITE_ORIGIN}/tour.html?id=${encodeURIComponent(tour.id)}`,
-          provider: { '@type': 'TravelAgency', name: 'ManTravel', url: `${SITE_ORIGIN}/` },
+          provider: { '@type': 'Person', name: 'ChinaCercana', url: `${SITE_ORIGIN}/` },
         };
         if (tour.image) item.image = tour.image.startsWith('http') ? tour.image : `${SITE_ORIGIN}/${tour.image}`;
         if (tour.price) {

@@ -1,5 +1,5 @@
 ---
-title: "Qué ver en Shanghái en 3 días | ManTravel"
+title: "Qué ver en Shanghái en 3 días | ChinaCercana"
 description: "Itinerario de 3 días en Shanghái: Bund, Pudong, Yuyuan, la Concesión Francesa y Zhujiajiao. Con transporte, barrios, comida y consejos prácticos."
 slug: "que-ver-en-shanghai-en-3-dias"
 primary_keyword: "qué ver en Shanghái en 3 días"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "itinerario Shanghái"
   - "qué visitar en Shanghái"
   - "guía de Shanghái"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

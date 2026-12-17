@@ -1,5 +1,5 @@
 ---
-title: "Qué ver en Pekín: 12 imprescindibles | ManTravel"
+title: "Qué ver en Pekín: 12 imprescindibles | ChinaCercana"
 description: "Los 12 lugares que merecen la pena en Pekín, con consejos prácticos de transporte, reservas y tiempo necesario. Una guía para organizar tu primera visita."
 slug: "que-ver-en-pekin"
 primary_keyword: "qué ver en Pekín"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "qué visitar en Pekín"
   - "Pekín en 3 días"
   - "guía de Pekín"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

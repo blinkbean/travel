@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="noticesPageTitle">Avisos - ManTravel</title>
-  <meta name="description" content="Avisos, novedades y ofertas de ManTravel: información útil para tu viaje a China." />
+  <title data-i18n="noticesPageTitle">Avisos - ChinaCercana</title>
+  <meta name="description" content="Avisos, novedades y ofertas de ChinaCercana: información útil para tu viaje a China." />
   <link rel="canonical" href="https://worldtravelgo.cn/notices.html" />
-  <meta property="og:title" content="Avisos y novedades | ManTravel" />
+  <meta property="og:title" content="Avisos y novedades | ChinaCercana" />
   <meta property="og:description" content="Avisos, novedades y ofertas para tu viaje a China." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://worldtravelgo.cn/notices.html" />
@@ -29,7 +29,7 @@
     <div class="nav-inner">
       <a href="index.html" class="logo">
         <span class="logo-icon" aria-hidden="true">&#9772;</span>
-        <span class="logo-text" data-i18n="logoText">ManTravel</span>
+        <span class="logo-text" data-i18n="logoText">ChinaCercana</span>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="index.html#tours" data-i18n="navTours">Circuitos</a>
@@ -97,25 +97,23 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="logo-icon" aria-hidden="true">&#9772;</span>
-        <span class="footer-logo-text" data-i18n="logoText">ManTravel</span>
+        <span class="footer-logo-text" data-i18n="logoText">ChinaCercana</span>
         <p data-i18n-html="footerBrand">Haciendo de cada viaje<br>la historia más bella de tu vida</p>
       </div>
       <div class="footer-contact">
         <h3 data-i18n="footerContactTitle">Contacto</h3>
-        <p>travel@mantravel.cn</p>
-        <p>+86 138 0000 1234</p>
-        <p data-i18n="footerAddr">Calle Jianguo 88, Chaoyang, Pekín</p>
+        <p><a href="mailto:travel@mantravel.cn">travel@mantravel.cn</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p data-i18n="footerCopy">© 2025 ManTravel. Todos los derechos reservados.</p>
+      <p data-i18n="footerCopy">© 2026 ChinaCercana. Todos los derechos reservados.</p>
     </div>
   </footer>
 
   <button class="back-to-top" id="backToTop" aria-label="Volver arriba" data-i18n-aria="backToTop">↑</button>
 
-  <script src="js/i18n.js?v=20261217"></script>
-  <script src="js/notices.js?v=20261217"></script>
+  <script src="js/i18n.js?v=20261217d"></script>
+  <script src="js/notices.js?v=20261217d"></script>
   <script>
     // Navbar scroll
     var navbar = document.getElementById('navbar');
@@ -148,7 +146,7 @@
   <script>
     // i18n for notices page
     (function () {
-      var LANG_KEY = 'mantravel_lang';
+      var LANG_KEY = 'chinacercana_lang';
       var currentLang = 'es';
       var LANG_LABELS = { es: 'Español' };
 
@@ -191,7 +189,7 @@
       function setLang(lang, persist) {
         applyTranslations(lang, persist);
         updateLangUI(lang);
-        if (window.__mantravelRenderNotices) window.__mantravelRenderNotices();
+        if (window.__chinacercanaRenderNotices) window.__chinacercanaRenderNotices();
       }
 
       var langBtn = document.getElementById('langDropdownBtn');
@@ -212,7 +210,7 @@
       setLang(currentLang);
     })();
   </script>
-  <script src="js/lang-menu.js?v=20261208180428"></script>
+  <script src="js/lang-menu.js?v=20261217d"></script>
   <script src="/js/analytics.js?v=20261211" defer></script>
 </body>
 </html>

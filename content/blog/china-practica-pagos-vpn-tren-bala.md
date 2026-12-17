@@ -1,5 +1,5 @@
 ---
-title: "China práctica: pagos, VPN y tren bala | ManTravel"
+title: "China práctica: pagos, VPN y tren bala | ChinaCercana"
 description: "Cómo pagar en China con Alipay y WeChat Pay, cómo funciona internet y la VPN, y cómo reservar trenes bala con el pasaporte. Guía práctica actualizada."
 slug: "china-practica-pagos-vpn-tren-bala"
 primary_keyword: "cómo pagar en China"
@@ -9,7 +9,7 @@ secondary_keywords:
   - "VPN China"
   - "tren bala China"
   - "12306 pasaporte"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

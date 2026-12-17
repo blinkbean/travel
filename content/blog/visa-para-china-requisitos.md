@@ -1,5 +1,5 @@
 ---
-title: "Visa para China: requisitos por nacionalidad | ManTravel"
+title: "Visa para China: requisitos por nacionalidad | ChinaCercana"
 description: "Quién necesita visado para China: países sin visado, tránsito de 240 horas, visado L, documentos, plazos y errores frecuentes. Guía actualizada 2026."
 slug: "visa-para-china-requisitos"
 primary_keyword: "visa para China"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "requisitos visa China"
   - "China sin visado"
   - "tránsito 240 horas"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 

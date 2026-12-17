@@ -1,5 +1,5 @@
 ---
-title: "Guía completa para viajar a China | ManTravel"
+title: "Guía completa para viajar a China | ChinaCercana"
 description: "Visado, mejor época, itinerarios, transporte, pagos, internet, comida y consejos prácticos para viajar a China por primera vez. Guía para hispanohablantes."
 slug: "guia-completa-para-viajar-a-china"
 primary_keyword: "viajar a China"
@@ -8,7 +8,7 @@ secondary_keywords:
   - "viaje a China"
   - "consejos para viajar a China"
   - "cuánto cuesta viajar a China"
-author: "Equipo editorial de ManTravel"
+author: "Equipo editorial de ChinaCercana"
 last_updated: "2026-12-11"
 ---
 
@@ -125,7 +125,7 @@ Tienes el itinerario detallado en [Itinerario China 10 días: Pekín, Xi'an y Sh
 
 Con dos semanas puedes añadir **Guilin y el río Li**, **Chengdu y los pandas**, **Zhangjiajie** o una extensión al **Tíbet**. También puedes plantearte la **Ruta de la Seda**, pero requiere más vuelos internos o trayectos largos.
 
-Si quieres una ruta privada adaptada a tus fechas, en ManTravel diseñamos itinerarios a medida; puedes contarnos tu idea [aquí](https://worldtravelgo.cn/#contact-qr).
+Si quieres una ruta privada adaptada a tus fechas, en ChinaCercana diseñamos itinerarios a medida; puedes contarnos tu idea [aquí](https://worldtravelgo.cn/#contact-qr).
 
 ## Las ciudades imprescindibles
 
@@ -363,7 +363,7 @@ Depende de tu nacionalidad. Algunos países tienen exención o regímenes especi
 
 Viajar a China por primera vez es más fácil cuando entiendes cuatro cosas: **visado, época del año, transporte y pagos**. El resto —la Gran Muralla, los pandas, los paisajes de Guilin o la comida de Xi'an— llega solo.
 
-Si quieres convertir esta guía en un viaje real, cuéntanos tus fechas, tu presupuesto y el tipo de experiencia que buscas. En ManTravel preparamos itinerarios privados por China con guías bilingües, conductores y atención en español.
+Si quieres convertir esta guía en un viaje real, cuéntanos tus fechas, tu presupuesto y el tipo de experiencia que buscas. En ChinaCercana preparamos itinerarios privados por China con guías bilingües, conductores y atención en español.
 
 [**Solicita tu itinerario a medida**](https://worldtravelgo.cn/#contact-qr) · [**Ver circuitos por China**](https://worldtravelgo.cn/#tours)
 
